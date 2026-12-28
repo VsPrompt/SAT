@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A 40-question interactive SAT Math practice test with review, scoring, explanations, and timestamped wrong-answer export.">
+<title>SAT Math Practice #2</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--blue2:#dbeafe;--ink:#182230;--muted:#64748b;--line:#dbe2ea;--paper:#fff;--bg:#f3f6fb;--green:#15803d;--red:#b91c1c;--amber:#a16207;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.topbar{background:var(--navy);color:white;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0f172a22}
+.brand{font-weight:750;letter-spacing:.2px}.brand small{display:block;color:#cbd5e1;font-weight:450;font-size:12px}
+.timer{font-variant-numeric:tabular-nums;font-weight:750;background:#ffffff18;border:1px solid #ffffff30;border-radius:10px;padding:7px 12px;white-space:nowrap}
+.wrap{max-width:1180px;margin:24px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px}.intro h1{margin:0;font-size:clamp(23px,3vw,32px);letter-spacing:-.7px}.intro p{margin:5px 0 0;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:white;border-radius:999px;padding:6px 11px;color:#475569;font-size:12px;font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.main{padding:clamp(18px,3vw,30px);min-height:520px}.side{padding:20px;position:sticky;top:88px}.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}.track{height:7px;background:#e8edf4;border-radius:20px;overflow:hidden;margin-bottom:23px}.fill{height:100%;width:0;background:var(--blue);transition:width .2s}
+.qmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:13px}.qnum{font-size:13px;font-weight:750;color:var(--blue)}.topic{font-size:12px;color:#475569;background:#f1f5f9;border-radius:6px;padding:3px 8px}.difficulty{font-size:12px;color:var(--muted)}
+.question{font-size:19px;line-height:1.55;font-weight:620;margin:0 0 20px;white-space:pre-line}.math{font-family:Georgia,"Times New Roman",serif;font-size:1.08em}
+.choices{display:grid;gap:10px}.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:white;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--ink);transition:.15s}.choice:hover{border-color:#93c5fd;background:#f8fbff}.choice.selected{border-color:var(--blue);background:#eff6ff;box-shadow:0 0 0 1px var(--blue)}.letter{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f1f5f9;color:#475569;font-weight:750;font-size:13px}.choice.selected .letter{background:var(--blue);color:white}.choice-text{padding-top:1px}
+.entry-wrap{max-width:340px}.entry{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:17px}.hint{font-size:12px;color:var(--muted);margin-top:7px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:18px}.btn{border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:white;color:#334155;font-weight:650}.btn:hover{background:#f8fafc}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.primary:hover{background:#1d4ed8}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.warn{color:var(--amber)}.mark{background:white;border:0;color:#475569;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;font-size:13px}
+.side h3{font-size:15px;margin:0 0 5px}.side p{font-size:12px;color:var(--muted);margin:0 0 15px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:#e2e8f0}.dot.done{background:var(--blue)}.dot.flag{background:#f59e0b}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.qjump{height:37px;border:1px solid var(--line);background:#f8fafc;border-radius:8px;color:#475569;font-size:12px;font-weight:700;position:relative}.qjump.done{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}.qjump.flagged:after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#f59e0b}.qjump.current{outline:2px solid var(--navy);outline-offset:1px}.side-actions{display:grid;gap:9px;margin-top:18px}.side-actions .btn{width:100%}
+.hidden{display:none!important}.result{padding:clamp(18px,3vw,32px)}.result h2{margin:0 0 6px;font-size:26px}.scoreline{color:var(--muted);margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{padding:15px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:25px;letter-spacing:-.5px}.stat span{font-size:12px;color:var(--muted)}.result h3{margin:25px 0 10px}.wrong-list{display:grid;gap:12px}.wrong-card{border:1px solid #fecaca;background:#fffafa;border-radius:12px;padding:14px}.wrong-card h4{margin:0 0 7px;font-size:14px}.wrong-card p{margin:5px 0;font-size:13px}.correct{color:var(--green);font-weight:700}.incorrect{color:var(--red);font-weight:700}.explain{color:#475569}.empty{padding:18px;border:1px dashed #94a3b8;border-radius:12px;color:var(--green);background:#f0fdf4}
+.modal-back{position:fixed;inset:0;background:#0f172a88;display:grid;place-items:center;padding:18px;z-index:10}.modal{background:white;border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:14px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;order:-1;padding:14px}.side .grid{grid-template-columns:repeat(10,1fr)}.side-actions{grid-template-columns:1fr 1fr}.main{min-height:0}.intro{align-items:flex-start;flex-direction:column}.topbar{padding:12px 15px}}
+@media(max-width:480px){.side .grid{grid-template-columns:repeat(8,1fr)}.stats{grid-template-columns:1fr 1fr}.question{font-size:17px}.nav{flex-wrap:wrap}.nav .btn{flex:1}.mark{order:3;width:100%}}
+@media print{.topbar,.side,.nav,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:0}.wrap{margin:0;max-width:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">SAT PRACTICE <small>Math · Practice Set #2 · 40 Questions</small></div>
+  <div class="timer" id="timer" aria-live="polite">70:00</div>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <div><h1>Math Practice #2</h1><p>Work carefully. You can move between questions and review your answers before submitting.</p></div>
+    <span class="pill">Digital-test style · 40 questions</span>
+  </div>
+  <div id="testView" class="layout">
+    <main class="panel main">
+      <div class="progress-head"><span id="progressLabel">Question 1 of 40</span><span id="answeredLabel">0 answered</span></div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <div class="qmeta"><span class="qnum" id="qNumber">QUESTION 1</span><span class="topic" id="topic">Algebra</span><span class="difficulty" id="difficulty">Medium</span></div>
+      <h2 class="question" id="questionText"></h2>
+      <div id="answerArea"></div>
+      <div class="nav">
+        <button class="btn" id="prevBtn">← Previous</button>
+        <button class="mark" id="flagBtn">☆ Mark for review</button>
+        <button class="btn primary" id="nextBtn">Next →</button>
+      </div>
+    </main>
+    <aside class="panel side">
+      <h3>Question navigator</h3><p>Select any question to jump directly to it.</p>
+      <div class="legend"><span><i class="dot done"></i>Answered</span><span><i class="dot flag"></i>Review</span></div>
+      <div class="grid" id="questionGrid"></div>
+      <div class="side-actions">
+        <button class="btn" id="clearBtn">Clear answer</button>
+        <button class="btn primary" id="submitBtn">Submit test</button>
+      </div>
+    </aside>
+  </div>
+  <section id="resultView" class="panel result hidden" aria-live="polite"></section>
+</div>
+<div class="modal-back hidden" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><h3 id="modalTitle">Submit your test?</h3><p id="modalText">Once submitted, your score and review will appear.</p><div class="modal-actions"><button class="btn" id="cancelSubmit">Keep working</button><button class="btn primary" id="confirmSubmit">Submit now</button></div></div>
+</div>
+<footer>Independent practice material · Not an official College Board test</footer>
+<script>
+const questions = [
+{topic:"Exponential Growth & Decay",level:"Medium",type:"mc",q:"A bacteria culture begins with 240 cells and doubles every 3 hours. Which function gives the number of cells, N, after t hours?",c:["N = 240(2)^(3t)","N = 240(2)^(t/3)","N = 240(3)^(t/2)","N = 240 + 2t"],a:1,e:"The culture doubles once per 3-hour interval. The number of intervals after t hours is t/3, so N = 240·2^(t/3)."},
+{topic:"Literal Equations",level:"Medium",type:"mc",q:"The equation V = lwh gives the volume of a rectangular prism. Which expression is equivalent to w in terms of V, l, and h?",c:["V − l − h","V/(l + h)","V/(lh)","lh/V"],a:2,e:"Divide both sides by lh: w = V/(lh)."},
+{topic:"Conditional Probability",level:"Medium",type:"mc",q:"A club has 30 students. Of these, 18 play a sport, 12 play an instrument, and 7 do both. If a student who plays a sport is selected at random, what is the probability that the student also plays an instrument?",c:["7/30","7/18","12/30","18/30"],a:1,e:"The condition restricts the sample space to the 18 students who play a sport. Of those, 7 also play an instrument, so the probability is 7/18."},
+{topic:"Lines & Angles",level:"Medium",type:"mc",q:"Two parallel lines are cut by a transversal. One of the acute angles formed measures 64°. What is the measure of an obtuse angle formed at either intersection?",c:["64°","90°","116°","126°"],a:2,e:"An acute angle and its adjacent obtuse angle form a linear pair, so 180° − 64° = 116°."},
+{topic:"Linear Equations",level:"Easy",type:"mc",q:"If 5x − 8 = 27, what is the value of x?",c:["5","7","9","11"],a:1,e:"Add 8 to get 5x = 35, then divide by 5. x = 7."},
+{topic:"Quadratics",level:"Medium",type:"mc",q:"Which expression is equivalent to (x + 4)(x − 3)?",c:["x² + x − 12","x² − x + 12","x² + 7x − 12","x² − 7x + 12"],a:0,e:"Multiply: x² − 3x + 4x − 12 = x² + x − 12."},
+{topic:"Exponential Growth & Decay",level:"Medium",type:"mc",q:"A car is worth $18,000 and loses 15% of its value each year. Which expression represents its value after 2 years?",c:["18,000(0.15)²","18,000(0.85)²","18,000(1.15)²","18,000 − 0.15(2)"],a:1,e:"A 15% decrease means 85% remains each year. Multiply by 0.85 for each of the 2 years."},
+{topic:"Literal Equations",level:"Medium",type:"mc",q:"The formula C = 5/9(F − 32) converts Fahrenheit temperature F to Celsius temperature C. Which expression solves for F?",c:["F = 9C/5 − 32","F = 5C/9 + 32","F = 9C/5 + 32","F = 5(C − 32)/9"],a:2,e:"Multiply by 9/5: 9C/5 = F − 32. Add 32 to both sides."},
+{topic:"Data & Two-Way Tables",level:"Medium",type:"mc",q:"In a survey of 80 students, 46 take art, 38 take music, and 20 take both. How many take neither art nor music?",c:["12","14","16","18"],a:2,e:"At least one = 46 + 38 − 20 = 64. Neither = 80 − 64 = 16. Correct choice C."},
+{topic:"Triangle Angles",level:"Easy",type:"mc",q:"A triangle has angle measures 48° and 67°. What is the measure of its third angle?",c:["55°","65°","75°","85°"],a:1,e:"The angles in a triangle sum to 180°. The third angle is 180 − 48 − 67 = 65°."},
+{topic:"Systems of Equations",level:"Medium",type:"mc",q:"If x + y = 13 and x − y = 5, what is the value of x?",c:["4","6","8","9"],a:3,e:"Add the equations: 2x = 18, so x = 9. Correct choice D."},
+{topic:"Exponential Growth & Decay",level:"Medium",type:"entry",q:"A town has a population of 12,000. Its population increases by 4% each year. According to the model, what is the population after 1 year? Enter a whole number.",a:"12480",e:"12,000 × 1.04 = 12,480."},
+{topic:"Literal Equations",level:"Medium",type:"mc",q:"The equation d = rt describes distance d, rate r, and time t. Which expression gives t in terms of d and r?",c:["dr","r/d","d/r","d − r"],a:2,e:"Divide both sides of d = rt by r to isolate t: t = d/r."},
+{topic:"Conditional Probability",level:"Medium",type:"mc",q:"A bag contains 5 red, 3 blue, and 2 green tiles. One tile is selected. Given that the selected tile is not green, what is the probability it is blue?",c:["3/10","3/8","1/3","1/2"],a:1,e:"Not green means the sample space has 5 + 3 = 8 tiles. Three are blue, so the probability is 3/8."},
+{topic:"Parallel Lines & Triangles",level:"Medium",type:"mc",q:"A triangle has an exterior angle measuring 132°. One remote interior angle measures 58°. What is the other remote interior angle?",c:["64°","70°","74°","80°"],a:2,e:"An exterior angle equals the sum of the two remote interior angles. 132 − 58 = 74°. Correct choice C."},
+{topic:"Linear Functions",level:"Easy",type:"mc",q:"A line passes through (2, 7) and (6, 19). What is its slope?",c:["2","3","4","6"],a:1,e:"Slope = (19 − 7)/(6 − 2) = 12/4 = 3."},
+{topic:"Exponential Growth & Decay",level:"Medium",type:"mc",q:"A substance has a mass of 96 grams and its mass is cut in half every 5 days. How many grams remain after 15 days?",c:["6","12","24","48"],a:1,e:"15 days contains three 5-day half-life periods: 96(1/2)^3 = 12 grams."},
+{topic:"Literal Equations",level:"Hard",type:"entry",q:"The formula A = (1/2)bh gives the area of a triangle. If A = 42 and b = 12, what is h?",a:"7",e:"Substitute: 42 = (1/2)(12)h = 6h. Therefore h = 7."},
+{topic:"Two-Way Tables",level:"Medium",type:"mc",q:"A school records 50 students. 28 are in grade 9, 22 are in grade 10, and 15 grade 9 students are in band. If 9 grade 10 students are in band, how many students are not in band?",c:["20","24","26","28"],a:2,e:"There are 15 + 9 = 24 students in band. Not in band = 50 − 24 = 26."},
+{topic:"Triangle Angles",level:"Medium",type:"entry",q:"The angles of a triangle measure x°, (x + 20)°, and (2x)°. What is the value of x?",a:"40",e:"x + (x + 20) + 2x = 180, so 4x = 160 and x = 40."},
+{topic:"Exponential Functions",level:"Hard",type:"mc",q:"Which function represents exponential growth?",c:["f(x) = 7(0.8)^x","f(x) = 7(1.03)^x","f(x) = 7x + 3","f(x) = 7/x"],a:1,e:"For an exponential function a·b^x, growth occurs when the base b is greater than 1. Only 1.03 is greater than 1."},
+{topic:"Literal Equations",level:"Medium",type:"mc",q:"The equation y = mx + b is solved for m. Which expression is correct?",c:["m = (y − b)/x","m = (y + b)/x","m = x/(y − b)","m = y − bx"],a:0,e:"Subtract b from both sides, then divide by x: m = (y − b)/x."},
+{topic:"Conditional Probability",level:"Hard",type:"mc",q:"Of 40 students, 24 own a bicycle and 16 own a skateboard. Eight own both. If a student who owns a bicycle is selected, what is the probability the student also owns a skateboard?",c:["1/5","1/3","1/2","2/3"],a:1,e:"Given bicycle ownership, the sample space is 24 students. Eight also own a skateboard, so 8/24 = 1/3."},
+{topic:"Parallel Lines",level:"Medium",type:"entry",q:"Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (3x + 10)° and (5x + 10)°. Find x.",a:"20",e:"Same-side interior angles are supplementary: (3x + 10) + (5x + 10) = 180. Thus 8x = 160 and x = 20."},
+{topic:"Quadratic Equations",level:"Medium",type:"mc",q:"What are the solutions to x² − 9 = 0?",c:["x = 9 only","x = −3 only","x = 3 or x = −3","x = 0 or x = 9"],a:2,e:"x² = 9, so x = ±3."},
+{topic:"Ratios & Proportions",level:"Easy",type:"mc",q:"A recipe uses 3 cups of flour for every 2 cups of oats. If 12 cups of flour are used, how many cups of oats are needed?",c:["6","8","9","18"],a:1,e:"The scale factor is 12/3 = 4. Multiply oats by 4: 2 × 4 = 8."},
+{topic:"Exponential Growth & Decay",level:"Hard",type:"mc",q:"A savings account starts with $500 and earns 6% interest compounded annually. Which expression gives the balance after n years?",c:["500 + 0.06n","500(1.06)^n","500(0.94)^n","500(0.06)^n"],a:1,e:"Annual growth by 6% uses a multiplier of 1.06, repeated n times."},
+{topic:"Literal Equations",level:"Hard",type:"mc",q:"The equation P = 2l + 2w gives the perimeter of a rectangle. Which expression gives l in terms of P and w?",c:["P − 2w","(P − 2w)/2","P/2 − w","Both B and C"],a:3,e:"Subtract 2w and divide by 2: l = (P − 2w)/2 = P/2 − w. Both B and C are equivalent."},
+{topic:"Data Analysis",level:"Medium",type:"mc",q:"A data set has values 4, 6, 7, 7, 11. If 20 is added to the data set, which measure changes the most?",c:["Mean","Median","Mode","Minimum"],a:0,e:"The mean is affected by every value. The median remains 7, mode remains 7, and minimum remains 4."},
+{topic:"Triangle Geometry",level:"Medium",type:"mc",q:"An isosceles triangle has a vertex angle of 36°. What is the measure of each base angle?",c:["36°","54°","72°","144°"],a:2,e:"The two base angles are equal and sum to 180 − 36 = 144°. Each is 72°."},
+{topic:"Linear Equations",level:"Medium",type:"entry",q:"A gym charges a $25 sign-up fee plus $18 per month. After how many months will the total cost be $151?",a:"7",e:"Set 25 + 18m = 151. Then 18m = 126 and m = 7."},
+{topic:"Exponential Growth & Decay",level:"Medium",type:"entry",q:"A quantity decreases from 800 to 200 through repeated halving. How many halving periods have passed?",a:"2",e:"800 → 400 after one period, then 400 → 200 after two periods."},
+{topic:"Literal Equations",level:"Medium",type:"mc",q:"The formula F = (9/5)C + 32 is solved for C. Which expression is correct?",c:["C = (5/9)(F − 32)","C = (9/5)(F − 32)","C = 5F/9 + 32","C = (F + 32)(5/9)"],a:0,e:"Subtract 32, then multiply by 5/9: C = (5/9)(F − 32)."},
+{topic:"Conditional Probability",level:"Medium",type:"mc",q:"A class has 14 students who prefer fiction and 10 who prefer nonfiction. Of the fiction readers, 6 also enjoy poetry. If one fiction reader is chosen, what is the probability that the student enjoys poetry?",c:["1/4","3/7","3/5","6/24"],a:1,e:"The condition limits the group to 14 fiction readers. Six of them enjoy poetry: 6/14 = 3/7."},
+{topic:"Parallel Lines & Angles",level:"Hard",type:"mc",q:"Two parallel lines are cut by a transversal. A pair of alternate interior angles measure (4x + 8)° and (6x − 22)°. What is x?",c:["10","12","15","18"],a:2,e:"Alternate interior angles are congruent: 4x + 8 = 6x − 22. Thus 30 = 2x and x = 15. Correct choice C."},
+{topic:"Systems of Equations",level:"Medium",type:"entry",q:"If 2x + y = 17 and x − y = 1, what is the value of x?",a:"6",e:"Add the equations: 3x = 18, so x = 6."},
+{topic:"Functions",level:"Medium",type:"mc",q:"For f(x) = 3x² − 2, what is f(−2)?",c:["−14","2","10","14"],a:2,e:"f(−2) = 3(−2)² − 2 = 12 − 2 = 10."},
+{topic:"Exponential Models",level:"Hard",type:"mc",q:"A video receives 200 views in its first hour. The number of views doubles each hour. How many views does the model predict during the fourth hour if the first hour is 200?",c:["800","1,200","1,600","3,200"],a:2,e:"The sequence by hour is 200, 400, 800, 1,600. The fourth-hour value is 1,600."},
+{topic:"Geometry",level:"Medium",type:"mc",q:"A circle has a radius of 5. What is its area?",c:["10π","20π","25π","50π"],a:2,e:"Area = πr² = π(5²) = 25π."},
+{topic:"Data & Probability",level:"Medium",type:"entry",q:"A box contains 4 yellow, 5 purple, and 1 orange ball. What is the probability of selecting a purple ball? Enter your answer as a simplified fraction.",a:"1/2",e:"There are 10 balls total and 5 are purple. The probability is 5/10 = 1/2."}
+];
+
+let current=0, answers=Array(questions.length).fill(null), flagged=Array(questions.length).fill(false), submitted=false;
+let remaining=70*60, timerHandle=null, startedAt=new Date();
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function answeredCount(){return answers.filter(v=>v!==null&&String(v).trim()!=="").length;}
+function render(){
+ const q=questions[current]; $("progressLabel").textContent=`Question ${current+1} of ${questions.length}`;
+ $("answeredLabel").textContent=`${answeredCount()} answered`; $("progressFill").style.width=`${answeredCount()/questions.length*100}%`;
+ $("qNumber").textContent=`QUESTION ${current+1}`; $("topic").textContent=q.topic; $("difficulty").textContent=q.level;
+ $("questionText").textContent=q.q; $("answerArea").innerHTML="";
+ if(q.type==="mc"){
+   const box=document.createElement("div");box.className="choices";
+   q.c.forEach((choice,i)=>{const b=document.createElement("button");b.type="button";b.className="choice"+(answers[current]===i?" selected":"");b.setAttribute("aria-pressed",answers[current]===i?"true":"false");b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span class="choice-text">${esc(choice)}</span>`;b.onclick=()=>{answers[current]=i;render();};box.appendChild(b);});
+   $("answerArea").appendChild(box);
+ }else{
+   const wrap=document.createElement("div");wrap.className="entry-wrap";
+   wrap.innerHTML=`<label for="studentEntry"><strong>Enter your answer</strong></label><input class="entry" id="studentEntry" inputmode="decimal" autocomplete="off" placeholder="Type your answer" value="${answers[current]===null?"":esc(answers[current])}"><div class="hint">Enter a number or simplified fraction, as requested.</div>`;
+   $("answerArea").appendChild(wrap);
+   $("studentEntry").addEventListener("input",e=>{answers[current]=e.target.value;updateStatus();});
+ }
+ $("prevBtn").disabled=current===0;$("nextBtn").textContent=current===questions.length-1?"Last question":"Next →";
+ $("flagBtn").textContent=flagged[current]?"★ Marked for review":"☆ Mark for review";
+ renderGrid();updateStatus();
+}
+function updateStatus(){ $("answeredLabel").textContent=`${answeredCount()} answered`; $("progressFill").style.width=`${answeredCount()/questions.length*100}%`;renderGrid();}
+function renderGrid(){
+ const grid=$("questionGrid");grid.innerHTML="";
+ questions.forEach((q,i)=>{const b=document.createElement("button");b.className="qjump"+(answers[i]!==null&&String(answers[i]).trim()!==""?" done":"")+(flagged[i]?" flagged":"")+(i===current?" current":"");b.textContent=i+1;b.title=`Question ${i+1}${flagged[i]?", marked for review":""}`;b.onclick=()=>{current=i;render();};grid.appendChild(b);});
+}
+function normalize(v){return String(v??"").trim().replace(/\s+/g,"").replace(/,/g,"").toLowerCase();}
+function isCorrect(q,ans){if(q.type==="mc")return ans===q.a;const accepted=String(q.a).split("|").map(normalize);return accepted.includes(normalize(ans));}
+function formatAnswer(q){return q.type==="mc"?`${"ABCD"[q.a]}. ${q.c[q.a]}`:q.a;}
+function formatUserAnswer(q,ans){if(ans===null||String(ans).trim()==="")return "No answer";return q.type==="mc"?`${"ABCD"[ans]}. ${q.c[ans]}`:String(ans);}
+function submit(){
+ if(submitted)return;submitted=true;clearInterval(timerHandle);
+ let correct=0,wrong=[];
+ questions.forEach((q,i)=>{if(isCorrect(q,answers[i]))correct++;else wrong.push({i,q,ans:answers[i]});});
+ const pct=Math.round(correct/questions.length*100),elapsed=70*60-remaining;
+ $("testView").classList.add("hidden");$("resultView").classList.remove("hidden");
+ let list=wrong.length?wrong.map(({i,q,ans})=>`<article class="wrong-card"><h4>Question ${i+1} · ${esc(q.topic)}</h4><p>${esc(q.q)}</p><p class="incorrect">Your answer: ${esc(formatUserAnswer(q,ans))}</p><p class="correct">Correct answer: ${esc(formatAnswer(q))}</p><p class="explain"><strong>Explanation:</strong> ${esc(q.e)}</p></article>`).join(""):`<div class="empty">Excellent work — no incorrect answers. You answered all 40 questions correctly.</div>`;
+ $("resultView").innerHTML=`<h2>Test complete</h2><p class="scoreline">Your results are ready. Review the explanations below to reinforce the concepts.</p><div class="stats"><div class="stat"><strong>${correct}/40</strong><span>Correct answers</span></div><div class="stat"><strong>${pct}%</strong><span>Score</span></div><div class="stat"><strong>${wrong.length}</strong><span>Questions to review</span></div></div><p><strong>Time used:</strong> ${formatTime(elapsed)} &nbsp;·&nbsp; <strong>Submitted:</strong> ${new Date().toLocaleString()}</p><h3>Incorrect answers and explanations</h3><div class="wrong-list">${list}</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn primary" id="downloadWrong">Download wrong-answer report</button><button class="btn" id="downloadAll">Download full answer review</button><button class="btn" onclick="window.print()">Print results</button></div><p class="hint">A timestamped report is also downloaded automatically when you submit. If there are no missed questions, the report records a perfect score.</p>`;
+ $("downloadWrong").onclick=()=>downloadReport(wrong,correct,pct,false);
+ $("downloadAll").onclick=()=>downloadReport(wrong,correct,pct,true);
+ downloadReport(wrong,correct,pct,false);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function formatTime(s){s=Math.max(0,s);return `${Math.floor(s/60)}m ${String(s%60).padStart(2,"0")}s`;}
+function downloadReport(wrong,correct,pct,all){
+ const stamp=new Date().toISOString().replace(/:/g,"-").replace(/\.\d{3}Z$/,"Z");
+ let lines=[`SAT Math Practice #2 — ${all?"Full Answer Review":"Wrong-Answer Report"}`,`Submitted: ${new Date().toLocaleString()}`,`Score: ${correct}/40 (${pct}%)`,`Incorrect: ${wrong.length}`,`Time used: ${formatTime(70*60-remaining)}`,""];
+ const indexes=all?questions.map((q,i)=>({i,q,ans:answers[i]})):wrong;
+ if(!indexes.length)lines.push("No incorrect answers. Perfect score!");
+ indexes.forEach(({i,q,ans})=>{lines.push(`QUESTION ${i+1} — ${q.topic}`,q.q,`Your answer: ${formatUserAnswer(q,ans)}`,`Correct answer: ${formatAnswer(q)}`,`Explanation: ${q.e}`,"");});
+ const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=`SAT_Math_Practice_2_${all?"Full_Review":"Wrong_Answers"}_${stamp}.txt`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function showSubmit(){const blank=answers.filter(v=>v===null||String(v).trim()==="").length;$("modalText").textContent=blank?`You have ${blank} unanswered question${blank===1?"":"s"}. You can submit now or keep working.`:"All questions have an answer. Submit to see your score and explanations.";$("submitModal").classList.remove("hidden");}
+$("prevBtn").onclick=()=>{if(current>0){current--;render();}};
+$("nextBtn").onclick=()=>{if(current<questions.length-1){current++;render();}};
+$("flagBtn").onclick=()=>{flagged[current]=!flagged[current];render();};
+$("clearBtn").onclick=()=>{answers[current]=null;render();};
+$("submitBtn").onclick=showSubmit;$("cancelSubmit").onclick=()=>$("submitModal").classList.add("hidden");
+$("confirmSubmit").onclick=()=>{$("submitModal").classList.add("hidden");submit();};
+function tick(){remaining--;if(remaining<=0){remaining=0;updateTimer();submit();return;}updateTimer();}
+function updateTimer(){$("timer").textContent=formatClock(remaining);if(remaining<=300)$("timer").style.background="#991b1b";}
+function formatClock(s){return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;}
+render();updateTimer();timerHandle=setInterval(tick,1000);
+</script>
+</body>
+</html>

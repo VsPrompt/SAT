@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Math Practice — Grade 9</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e5e9f0;--bg:#f4f6fb;--card:#fff;--blue:#2457d6;--blue2:#eaf0ff;--green:#16804a;--red:#bd3434;--amber:#9a6500}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#15284b;color:white;padding:22px max(20px,calc((100% - 1080px)/2))}
+header h1{margin:0;font-size:clamp(1.35rem,3vw,2rem)}header p{margin:5px 0 0;color:#d8e2ff}
+main{max-width:1080px;margin:24px auto;padding:0 18px 50px}.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.pill{background:#e8edfa;color:#294477;padding:6px 11px;border-radius:99px;font-size:.85rem;font-weight:650}
+.progress{height:9px;background:#e2e7f0;border-radius:99px;overflow:hidden;flex:1;min-width:130px}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.panel,.question-card,.result-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #182b4a0a}
+.sidebar{padding:18px;height:max-content;position:sticky;top:14px}.sidebar h2{font-size:1rem;margin:0 0 12px}.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.qnav{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 0;cursor:pointer;font-weight:650;color:var(--ink)}.qnav.current{background:var(--blue);color:white;border-color:var(--blue)}.qnav.answered{border-color:#8ba6ef;background:#f0f4ff}.legend{font-size:.82rem;color:var(--muted);margin-top:13px}
+.question-card{padding:clamp(18px,4vw,34px)}.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tag{font-size:.78rem;background:#f0f2f6;padding:4px 9px;border-radius:7px;color:#4e5a70;font-weight:650}.qnum{font-weight:750;color:var(--blue)}
+h2.question{font-size:clamp(1.15rem,2.3vw,1.45rem);line-height:1.4;margin:0 0 22px}.math{font-family:Georgia,serif;font-size:1.08em;background:#f7f8fb;padding:2px 5px;border-radius:4px;white-space:normal}
+.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;cursor:pointer;transition:.15s}.option:hover{border-color:#9bb0e8;background:#f8faff}.option.selected{border-color:var(--blue);background:var(--blue2)}.option input{margin-top:5px;accent-color:var(--blue);transform:scale(1.12)}.letter{font-weight:750;min-width:22px}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:25px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:.95rem}.primary{background:var(--blue);color:white}.secondary{background:#edf0f6;color:#29364e}.btn:disabled{opacity:.45;cursor:not-allowed}.hint{color:var(--muted);font-size:.88rem;margin-top:15px}
+.intro{padding:20px;margin-bottom:18px}.intro h2{margin:0 0 6px;font-size:1.1rem}.intro p{margin:4px 0;color:var(--muted)}.hidden{display:none!important}
+.results{display:grid;gap:15px}.score{font-size:2rem;font-weight:800;color:var(--blue)}.result-card{padding:20px}.result-card h2,.result-card h3{margin:0 0 8px}.review{padding:15px 0;border-top:1px solid var(--line)}.review:first-of-type{border-top:0}.correct{color:var(--green);font-weight:700}.incorrect{color:var(--red);font-weight:700}.explain{color:#455166;margin:8px 0 0}.small{font-size:.88rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static;order:2}.qgrid{grid-template-columns:repeat(10,1fr)}.question-card{order:1}.sidebar h2{display:inline-block;margin-right:10px}}
+@media(max-width:430px){.qgrid{grid-template-columns:repeat(6,1fr)}.btn{flex:1}}
+</style>
+</head>
+<body>
+<header><h1>SAT Math Practice · Grade 9</h1><p>30-question practice test · Focused skill-building · Untimed practice</p></header>
+<main>
+<section id="start" class="panel intro">
+<h2>Before you begin</h2>
+<p>This practice set emphasizes exponential growth and decay, literal equations, conditional probability, and triangle angle relationships, with additional algebra, data, and geometry review.</p>
+<p><strong>Test mode:</strong> Select one answer per question. You can move between questions and change answers. Your results and explanations appear after you submit.</p>
+<button class="btn primary" id="begin">Start practice test</button>
+</section>
+<section id="test" class="hidden">
+<div class="topbar"><span class="pill" id="counter">Question 1 of 30</span><div class="progress"><span id="bar"></span></div><span class="pill">No time limit</span></div>
+<div class="layout">
+<aside class="panel sidebar"><h2>Question navigator</h2><div class="qgrid" id="qgrid"></div><div class="legend">Blue = current · Light blue = answered</div></aside>
+<section class="question-card">
+<div class="meta"><span class="qnum" id="qnum">QUESTION 1</span><span class="tag" id="domain"></span><span class="tag" id="skill"></span></div>
+<h2 class="question" id="prompt"></h2><div class="options" id="options"></div>
+<div class="actions"><button class="btn secondary" id="prev">← Previous</button><button class="btn primary" id="next">Next question →</button><button class="btn primary hidden" id="submit">Submit test</button></div>
+<p class="hint">You may return to any question before submitting. Unanswered questions are marked incorrect.</p>
+</section>
+</div></section>
+<section id="results" class="hidden results">
+<div class="result-card"><h2>Practice test complete</h2><div class="score" id="score"></div><p id="scoreline"></p><p class="small" id="completedAt"></p><button class="btn primary" id="download">Download missed-question report</button> <button class="btn secondary" id="retry">Retake test</button><p class="small">The report is a timestamped .txt file containing only missed or unanswered questions, your selected answers, correct answers, and explanations. If all answers are correct, the report will say so.</p></div>
+<div class="result-card"><h2>Review your answers</h2><div id="review"></div></div>
+</section>
+<footer>Independent practice material · Not an official College Board test</footer>
+</main>
+<script>
+const questions = [
+{d:"Advanced Math",s:"Exponential Growth & Decay",q:"A savings account starts with $800 and grows by 5% each year. Which function models the balance B(t) after t years, assuming annual compounding?",o:["B(t) = 800(1.05t)","B(t) = 800(1.05)^t","B(t) = 800(5)^t","B(t) = 800 + 1.05^t"],a:1,e:"The initial amount is 800 and the annual growth factor is 1 + 0.05 = 1.05. Because growth compounds once per year, the factor is raised to the number of years: B(t) = 800(1.05)^t."},
+{d:"Advanced Math",s:"Literal Equations",q:"The distance formula is d = rt. Which equation solves for time t?",o:["t = d/r","t = dr","t = r/d","t = d − r"],a:0,e:"Divide both sides by r (assuming r ≠ 0): t = d/r."},
+{d:"Problem-Solving & Data Analysis",s:"Conditional Probability",q:"Of 60 students who ride the bus, 18 also participate in a club. If one bus rider is selected, what is the probability that the student participates in a club?",o:["18/60","18/42","42/60","60/18"],a:0,e:"The condition limits the sample space to the 60 bus riders. Of those, 18 participate in a club, so the probability is 18/60 = 3/10."},
+{d:"Geometry & Trigonometry",s:"Triangle Exterior Angles",q:"In a triangle, two remote interior angles measure 38° and 67°. What is the exterior angle adjacent to the third interior angle?",o:["55°","91°","105°","143°"],a:2,e:"A triangle's exterior angle equals the sum of its two remote interior angles: 38° + 67° = 105°."},
+{d:"Advanced Math",s:"Exponential Growth & Decay",q:"A population of 240 cells doubles every 6 hours. Which function gives the population P(t) after t hours?",o:["P(t) = 240(2)^(6t)","P(t) = 240(2)^(t/6)","P(t) = 240(6)^(t/2)","P(t) = 240 + 2t/6"],a:1,e:"There are t/6 six-hour periods in t hours. The population doubles each period, so P(t) = 240(2)^(t/6)."},
+{d:"Advanced Math",s:"Literal Equations",q:"The area of a rectangle is A = lw. Which equation expresses w in terms of A and l?",o:["w = Al","w = A/l","w = l/A","w = A − l"],a:1,e:"Divide both sides by l: w = A/l, assuming l ≠ 0."},
+{d:"Problem-Solving & Data Analysis",s:"Conditional Probability",q:"A group has 40 students. Twelve are in band, and 5 of those also play soccer. Given that a student is in band, what is the probability they play soccer?",o:["5/40","5/12","12/5","7/12"],a:1,e:"The condition makes the 12 band students the sample space. Five of them play soccer, so the probability is 5/12."},
+{d:"Geometry & Trigonometry",s:"Triangle Angles",q:"Two angles of a triangle are 51° and 64°. What is the measure of the third interior angle?",o:["55°","65°","75°","115°"],a:1,e:"Interior angles in a triangle sum to 180°. The third angle is 180° − 51° − 64° = 65°."},
+{d:"Advanced Math",s:"Exponential Decay",q:"A 300-gram sample loses 10% of its mass each hour. Which function models its mass M(t) after t hours?",o:["M(t) = 300(0.10)^t","M(t) = 300(1.10)^t","M(t) = 300(0.90)^t","M(t) = 300 − 0.90t"],a:2,e:"Losing 10% means 90% remains each hour. The decay factor is 0.90, so M(t) = 300(0.90)^t."},
+{d:"Advanced Math",s:"Literal Equations",q:"The formula F = (9/5)C + 32 converts Celsius to Fahrenheit. Which equation solves for C?",o:["C = (5/9)(F − 32)","C = (9/5)(F − 32)","C = (5/9)F + 32","C = F − 32/5"],a:0,e:"Subtract 32: F − 32 = (9/5)C. Multiply by 5/9: C = (5/9)(F − 32)."},
+{d:"Problem-Solving & Data Analysis",s:"Two-Way Tables",q:"A survey records 80 students: 30 take art, 20 take music, and 8 take both. How many take art but not music?",o:["8","20","22","30"],a:2,e:"Of the 30 art students, 8 also take music. Art only = 30 − 8 = 22."},
+{d:"Geometry & Trigonometry",s:"Parallel Lines & Angles",q:"Two parallel lines are cut by a transversal. One acute angle measures 58°. What is the measure of an adjacent obtuse angle?",o:["58°","90°","122°","148°"],a:2,e:"Adjacent angles on a straight line are supplementary: 180° − 58° = 122°."},
+{d:"Advanced Math",s:"Exponential Growth",q:"A town has 2,000 residents and grows by 3% per year. Which expression gives its population after 4 years?",o:["2000(0.03)^4","2000(1.03)^4","2000(3)(4)","2000 + 1.03(4)"],a:1,e:"A 3% increase gives a growth factor of 1.03. After 4 years, the model is 2000(1.03)^4."},
+{d:"Advanced Math",s:"Literal Equations",q:"Given y = 3x − 7, which equation expresses x in terms of y?",o:["x = (y + 7)/3","x = (y − 7)/3","x = 3(y + 7)","x = y/3 − 7"],a:0,e:"Add 7 to both sides: y + 7 = 3x. Divide by 3: x = (y + 7)/3."},
+{d:"Problem-Solving & Data Analysis",s:"Conditional Probability",q:"In a class, 16 students study French and 10 study both French and Spanish. If a French student is chosen, what is the probability they also study Spanish?",o:["10/16","10/26","16/10","6/16"],a:0,e:"The condition is that the student studies French, so the denominator is 16. Ten of those also study Spanish: 10/16 = 5/8."},
+{d:"Geometry & Trigonometry",s:"Triangle Exterior Angles",q:"A triangle has interior angles A = 42° and B = 73°. What is the exterior angle adjacent to angle C?",o:["65°","107°","115°","138°"],a:2,e:"The exterior angle equals the sum of the two remote interior angles: 42° + 73° = 115°."},
+{d:"Advanced Math",s:"Exponential Growth & Decay",q:"A quantity begins at 150 and is multiplied by 4 every 3 days. Which model represents the quantity Q(t) after t days?",o:["Q(t) = 150(4)^(3t)","Q(t) = 150(4)^(t/3)","Q(t) = 150(3)^(t/4)","Q(t) = 150 + 4t/3"],a:1,e:"The number of 3-day periods in t days is t/3. Multiply by 4 for each period: Q(t) = 150(4)^(t/3)."},
+{d:"Advanced Math",s:"Literal Equations",q:"The kinetic energy formula is K = (1/2)mv², where v > 0. Which equation expresses v in terms of K and m?",o:["v = √(2K/m)","v = 2√(K/m)","v = √(K/2m)","v = 2K/m"],a:0,e:"Multiply by 2: 2K = mv². Divide by m: v² = 2K/m. Since v > 0, take the positive square root: v = √(2K/m)."},
+{d:"Problem-Solving & Data Analysis",s:"Conditional Probability",q:"In a survey of 90 students, 50 play a sport, 36 play an instrument, and 15 do both. Given that a student plays a sport, what is the probability they play an instrument?",o:["15/36","15/50","36/90","50/15"],a:1,e:"The condition restricts the sample space to the 50 students who play a sport. Of those, 15 also play an instrument, so the probability is 15/50 = 3/10."},
+{d:"Geometry & Trigonometry",s:"Triangle Angles",q:"The angles of a triangle are x°, (x + 20)°, and (2x)°. What is x?",o:["30","35","40","45"],a:1,e:"Set the angle sum to 180: x + (x + 20) + 2x = 180. Thus 4x = 160 and x = 40. Correct choice: C."},
+{d:"Advanced Math",s:"Exponential Decay",q:"A machine is worth $12,000 and depreciates by 15% each year. Which expression models its value after n years?",o:["12000(1.15)^n","12000(0.85)^n","12000(0.15)^n","12000 − 0.85n"],a:1,e:"After a 15% decrease, 85% remains. The decay factor is 0.85, so value = 12000(0.85)^n."},
+{d:"Advanced Math",s:"Literal Equations",q:"The circumference of a circle is C = 2πr. Which equation solves for r?",o:["r = 2πC","r = C/(2π)","r = C − 2π","r = 2C/π"],a:1,e:"Divide both sides by 2π to isolate r: r = C/(2π)."},
+{d:"Problem-Solving & Data Analysis",s:"Two-Way Tables",q:"A survey finds 28 students own a cat, 19 own a dog, and 7 own both. How many own a cat or a dog (or both)?",o:["40","47","54","21"],a:0,e:"Use the inclusive-or count: 28 + 19 − 7 = 40. Subtract the overlap once because it was counted twice."},
+{d:"Geometry & Trigonometry",s:"Parallel Lines & Triangle Angles",q:"A triangle has angles 48° and 72°. What is the exterior angle adjacent to the third angle?",o:["60°","108°","120°","132°"],a:2,e:"The exterior angle equals the sum of the two remote interior angles: 48° + 72° = 120°."},
+{d:"Advanced Math",s:"Exponential Growth",q:"A video has 100 views and the number of views increases by a factor of 1.5 every day. Which model gives views after d days?",o:["100(1.5)^d","100(0.5)^d","100 + 1.5d","100(1.5d)"],a:0,e:"The starting value is 100 and the daily multiplier is 1.5. After d daily periods, the model is 100(1.5)^d."},
+{d:"Advanced Math",s:"Literal Equations",q:"The formula A = P(1 + rt) describes simple interest. Solve for t.",o:["t = (A − P)/(Pr)","t = (A + P)/(Pr)","t = Pr/(A − P)","t = A − P/r"],a:0,e:"Divide by P: A/P = 1 + rt. Subtract 1 and divide by r: t = (A − P)/(Pr), assuming P and r are nonzero."},
+{d:"Problem-Solving & Data Analysis",s:"Conditional Probability",q:"There are 24 students on a team; 9 are ninth-graders, and 6 of the ninth-graders are left-handed. Given that a student is a ninth-grader, what is the probability they are left-handed?",o:["6/24","6/9","9/6","15/24"],a:1,e:"The condition restricts the sample space to 9 ninth-graders. Six are left-handed, so the probability is 6/9 = 2/3."},
+{d:"Geometry & Trigonometry",s:"Triangle Exterior Angles",q:"The two remote interior angles of a triangle are 55° and 61°. Find the exterior angle adjacent to the third angle.",o:["64°","106°","116°","124°"],a:2,e:"By the exterior angle theorem, the exterior angle is 55° + 61° = 116°."},
+{d:"Advanced Math",s:"Exponential Growth & Decay",q:"A colony of 500 bacteria triples in population every 4 hours. Which function P(t) models the population after t hours?",o:["P(t) = 500(3)^(4t)","P(t) = 500(3)^(t/4)","P(t) = 500(4)^(t/3)","P(t) = 500 + 3t/4"],a:1,e:"The initial amount is 500, the growth factor is 3, and the number of 4-hour periods in t hours is t/4. Thus P(t) = 500(3)^(t/4)."},
+{d:"Advanced Math",s:"Literal Equations",q:"The formula v = u + at gives final velocity v. Which equation solves for acceleration a?",o:["a = (v − u)/t","a = (v + u)/t","a = t(v − u)","a = v − u − t"],ans:0,e:"Subtract u: v − u = at. Divide by t: a = (v − u)/t, assuming t ≠ 0."}
+];
+const letters=["A","B","C","D"];let current=0,answers=Array(questions.length).fill(null),missed=[],stamp="";
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[current];$("counter").textContent=`Question ${current+1} of ${questions.length}`;$("bar").style.width=((current+1)/questions.length*100)+"%";
+ $("qnum").textContent=`QUESTION ${current+1}`;$("domain").textContent=q.d;$("skill").textContent=q.s;$("prompt").textContent=q.q;
+ $("options").innerHTML=q.o.map((v,i)=>`<label class="option ${answers[current]===i?"selected":""}"><input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""}><span class="letter">${letters[i]}.</span><span>${v}</span></label>`).join("");
+ document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener("change",e=>{answers[current]=Number(e.target.value);renderNav();renderOptions();}));
+ $("prev").disabled=current===0;$("next").classList.toggle("hidden",current===questions.length-1);$("submit").classList.toggle("hidden",current!==questions.length-1);
+ renderNav();
+}
+function renderOptions(){document.querySelectorAll(".option").forEach((el,i)=>el.classList.toggle("selected",answers[current]===i));}
+function renderNav(){$("qgrid").innerHTML=questions.map((_,i)=>`<button class="qnav ${i===current?"current":""} ${answers[i]!==null?"answered":""}" data-i="${i}" aria-label="Go to question ${i+1}">${i+1}</button>`).join("");document.querySelectorAll(".qnav").forEach(b=>b.addEventListener("click",()=>{current=Number(b.dataset.i);render();}));}
+function finish(){
+ missed=questions.map((q,i)=>({q,i,chosen:answers[i]})).filter(x=>x.chosen!==x.q.a);
+ const score=questions.length-missed.length;stamp=new Date().toLocaleString();
+ $("test").classList.add("hidden");$("results").classList.remove("hidden");
+ $("score").textContent=`${score} / ${questions.length}`;$("scoreline").textContent=`${Math.round(score/questions.length*100)}% correct · ${missed.length} question${missed.length===1?"":"s"} to review.`;
+ $("completedAt").textContent="Completed: "+stamp;
+ $("review").innerHTML=questions.map((q,i)=>`<div class="review"><strong>Question ${i+1} · ${q.s}</strong><div class="${answers[i]===q.a?"correct":"incorrect"}">${answers[i]===q.a?"Correct":"Incorrect / unanswered"} · Your answer: ${answers[i]===null?"No answer":letters[answers[i]]+". "+q.o[answers[i]]}</div><div><strong>Correct answer:</strong> ${letters[q.a]}. ${q.o[q.a]}</div><p class="explain">${q.e}</p></div>`).join("");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function reportText(){
+ let out=["SAT MATH PRACTICE — GRADE 9","MISSED-QUESTION REVIEW REPORT",`Completed: ${stamp}`,`Score: ${questions.length-missed.length}/${questions.length}`,`Missed or unanswered: ${missed.length}`,"","========================================",""];
+ if(!missed.length)out.push("Excellent work! No missed or unanswered questions.");
+ missed.forEach(({q,i,chosen},n)=>{out.push(`${n+1}. QUESTION ${i+1} — ${q.s}`,`Domain: ${q.d}`,`Question: ${q.q}`,`Your answer: ${chosen===null?"No answer":letters[chosen]+") "+q.o[chosen]}`,`Correct answer: ${letters[q.a]+") "+q.o[q.a]}`,`Explanation: ${q.e}`,"----------------------------------------","");});
+ out.push("End of report.");return out.join("\n");
+}
+$("begin").addEventListener("click",()=>{$("start").classList.add("hidden");$("test").classList.remove("hidden");render();});
+$("prev").addEventListener("click",()=>{if(current>0){current--;render();}});
+$("next").addEventListener("click",()=>{if(current<questions.length-1){current++;render();}});
+$("submit").addEventListener("click",()=>{const blank=answers.filter(x=>x===null).length;if(blank&&!confirm(`You have ${blank} unanswered question(s). Submit anyway?`))return;finish();});
+$("download").addEventListener("click",()=>{const d=new Date(),pad=n=>String(n).padStart(2,"0");const ts=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;const blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`SAT_Math_Grade9_Missed_Questions_${ts}.txt`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
+$("retry").addEventListener("click",()=>{current=0;answers=Array(questions.length).fill(null);missed=[];$("results").classList.add("hidden");$("test").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});});
+</script>
+</body>
+</html>

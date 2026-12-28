@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAT Math Study Guide: Problem Solving &amp; Data Analysis</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --accent: #0d9488;
+      --accent-bg: #f0fdfa;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem 2.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 740px;
+      font-size: 1.05rem;
+    }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-inner a:hover {
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-num {
+      background: var(--primary);
+      color: #ffffff;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Topic Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--primary-bg);
+      color: var(--primary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .formula-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary-light);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #0f172a;
+      overflow-x: auto;
+    }
+
+    .formula-box strong {
+      color: var(--primary);
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    ul.clean-list li strong {
+      color: var(--text);
+    }
+
+    .example-box {
+      background: var(--accent-bg);
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    .example-box .ex-label {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Callouts & Tips */
+    .callout {
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1rem;
+      border: 1px solid transparent;
+    }
+
+    .callout-tip {
+      background: var(--accent-bg);
+      border-color: #99f6e4;
+    }
+
+    .callout-tip h4 {
+      color: #0f766e;
+      margin-bottom: 0.35rem;
+      font-size: 1.02rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: #fde68a;
+    }
+
+    .callout-warn h4 {
+      color: var(--warn);
+      margin-bottom: 0.35rem;
+      font-size: 1.02rem;
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+    }
+
+    .callout-danger h4 {
+      color: var(--danger);
+      margin-bottom: 0.35rem;
+      font-size: 1.02rem;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .check-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--primary-light);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item label {
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+
+    @media print {
+      nav { display: none; }
+      header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
+      .card, .stat-card, .callout { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Digital SAT Math</span>
+        <span class="badge">Domain 3: ~15% of Test</span>
+        <span class="badge">5–7 Questions</span>
+      </div>
+      <h1>Problem Solving &amp; Data Analysis Study Guide</h1>
+      <p>A complete breakdown of core SAT quantitative reasoning concepts, high-yield formulas, Desmos shortcuts, and trap-avoidance strategies to maximize your score.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Study Guide Sections">
+    <div class="nav-inner">
+      <a href="#overview">Overview</a>
+      <a href="#ratios-percents">1. Ratios, Rates &amp; Percents</a>
+      <a href="#models-graphs">2. Models &amp; Scatterplots</a>
+      <a href="#statistics">3. Center, Spread &amp; Shape</a>
+      <a href="#probability">4. Two-Way Tables &amp; Probability</a>
+      <a href="#inference">5. Sampling &amp; Inference</a>
+      <a href="#tips-tricks">Score-Boosting Tips &amp; Traps</a>
+      <a href="#checklist">Mastery Checklist</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <div class="section-header">
+        <span class="section-num">0</span>
+        <h2>Digital SAT Domain Snapshot</h2>
+      </div>
+      <div class="overview-grid">
+        <div class="stat-card">
+          <div class="stat-label">Test Weight</div>
+          <div class="stat-value">~15%</div>
+          <div class="stat-desc">5 to 7 questions across Modules 1 &amp; 2 (out of 44 total Math items).</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Calculator Policy</div>
+          <div class="stat-value">100% Allowed</div>
+          <div class="stat-desc">Built-in Desmos graphing calculator is available on every single question.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Primary Skill</div>
+          <div class="stat-value">Reading Precision</div>
+          <div class="stat-desc">Most errors come from misreading units, denominators, or wording—not hard algebra.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Core Subtopics</div>
+          <div class="stat-value">7 Areas</div>
+          <div class="stat-desc">Ratios, Percentages, Units, Scatterplots, Statistics, Probability, and Study Design.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. RATIOS, RATES, PROPORTIONS & PERCENTS -->
+    <section id="ratios-percents">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2>Ratios, Rates, Proportions &amp; Percentages</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">
+            <h3>Ratios &amp; Proportions</h3>
+            <span class="tag">High Frequency</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Part-to-Part vs. Part-to-Whole:</strong> If the ratio of red to blue marbles is <code>3 : 5</code>, red is <code>3/8</code> of the total—not <code>3/5</code>.</li>
+            <li><strong>Multiplier Method:</strong> Represent a ratio <code>a : b</code> as <code>ax</code> and <code>bx</code>. Set up an equation using the total or difference to solve for <code>x</code>.</li>
+            <li><strong>Direct vs. Inverse Variation:</strong> Direct: <code>y = kx</code> (both rise together). Inverse: <code>xy = k</code> (as one rises, the other falls).</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Quick Example</span>
+            Ratio of cats to dogs is <code>2 : 7</code>. If there are 45 animals total: <code>2x + 7x = 45 &rarr; 9x = 45 &rarr; x = 5</code>. Cats = <code>2(5) = 10</code>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Percentages &amp; Percent Change</h3>
+            <span class="tag">Must Know</span>
+          </div>
+          <div class="formula-box">
+            <strong>Percent Change</strong> = ((New - Old) / Old) &times; 100%<br>
+            <strong>Increase by p%</strong>: Original &times; (1 + p/100)<br>
+            <strong>Decrease by p%</strong>: Original &times; (1 - p/100)
+          </div>
+          <ul class="clean-list">
+            <li><strong>Always divide by the ORIGINAL ("than" / "from") value:</strong> "A is what percent greater than B?" &rarr; <code>(A - B) / B</code>.</li>
+            <li><strong>Successive Percents Don't Add:</strong> A 20% increase followed by a 20% decrease is <code>1.20 &times; 0.80 = 0.96</code> (a net 4% decrease).</li>
+            <li><strong>"p% of x" vs. "p% more than x":</strong> <code>150% of x = 1.5x</code>, whereas <code>150% more than x = x + 1.5x = 2.5x</code>.</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Quick Example</span>
+            A jacket costs $68 after a 15% discount. Original price: <code>0.85x = 68 &rarr; x = 68 / 0.85 = $80</code>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Unit Conversions &amp; Rates</h3>
+            <span class="tag">Trap Alert</span>
+          </div>
+          <div class="formula-box">
+            <strong>Dimensional Analysis:</strong><br>
+            Given Unit &times; (Desired Unit / Given Unit) = Desired Unit
+          </div>
+          <ul class="clean-list">
+            <li><strong>Cancel Units Diagonally:</strong> Write fractions explicitly so unwanted units cross out cleanly.</li>
+            <li><strong>Squared &amp; Cubed Units:</strong> When converting area or volume, square or cube the conversion factor!
+              <br><code>1 ft = 12 in</code> &rarr; <code>1 ft&sup2; = 144 in&sup2;</code> &rarr; <code>1 ft&sup3; = 1,728 in&sup3;</code>.
+            </li>
+            <li><strong>Compound Rates:</strong> Convert numerator and denominator one step at a time (e.g., miles/hour &rarr; feet/second).</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Quick Example</span>
+            Convert <code>5 yd&sup2;</code> to <code>ft&sup2;</code>: Since <code>1 yd = 3 ft</code>, <code>1 yd&sup2; = 3&sup2; = 9 ft&sup2;</code>. Thus, <code>5 &times; 9 = 45 ft&sup2;</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MODELS & SCATTERPLOTS -->
+    <section id="models-graphs">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2>Two-Variable Data: Models &amp; Scatterplots</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">
+            <h3>Linear vs. Exponential Growth</h3>
+            <span class="tag">Core Concept</span>
+          </div>
+          <div class="formula-box">
+            <strong>Linear:</strong> y = mx + b &nbsp;(Constant difference +m)<br>
+            <strong>Exponential:</strong> y = a(b)<sup>x</sup> &nbsp;(Constant ratio &times;b)
+          </div>
+          <ul class="clean-list">
+            <li><strong>Linear Clues:</strong> "increases by 15 each year", "decreases at a constant rate of $4 per mile".</li>
+            <li><strong>Exponential Clues:</strong> "increases by 8% each year", "doubles every 3 hours", "half-life of 10 days".</li>
+            <li><strong>Time-Adjusted Exponents:</strong> If a quantity triples every <code>4</code> years, the model is <code>y = a(3)<sup>t/4</sup></code>.</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Interpretation Rule</span>
+            In <code>P(t) = 400(1.06)<sup>t</sup></code>: <code>400</code> is the initial value at <code>t = 0</code>, and <code>1.06</code> means a <strong>6% increase</strong> per unit of <code>t</code>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Line of Best Fit &amp; Residuals</h3>
+            <span class="tag">Graph Reading</span>
+          </div>
+          <div class="formula-box">
+            <strong>Residual</strong> = Actual y-value - Predicted y-value<br>
+            (Point on graph) - (Value on line of best fit)
+          </div>
+          <ul class="clean-list">
+            <li><strong>Positive Residual:</strong> Actual data point lies <em>above</em> the line of best fit (model underestimated).</li>
+            <li><strong>Negative Residual:</strong> Actual data point lies <em>below</em> the line of best fit (model overestimated).</li>
+            <li><strong>Slope &amp; Y-Intercept in Context:</strong> Always attach units! Slope = change in <code>y</code>-units per <strong>1</strong> <code>x</code>-unit. Y-intercept = predicted <code>y</code> when <code>x = 0</code>.</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Quick Example</span>
+            Line predicts <code>y = 72</code> when <code>x = 4</code>. Actual dot at <code>x = 4</code> is at <code>y = 78</code>. Residual = <code>78 - 72 = +6</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ONE-VARIABLE DATA: STATISTICS -->
+    <section id="statistics">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2>One-Variable Data: Center, Spread &amp; Shape</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Statistic</th>
+              <th>Definition &amp; How to Find</th>
+              <th>Sensitivity to Outliers</th>
+              <th>SAT Key Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mean (Average)</strong></td>
+              <td><code>Sum of all values / Total count</code></td>
+              <td><strong>High</strong> (pulled toward extreme values)</td>
+              <td><code>Sum = Mean &times; Count</code>. Use this to find a missing value or combine two groups!</td>
+            </tr>
+            <tr>
+              <td><strong>Median</strong></td>
+              <td>Middle value when ordered least to greatest (average of two middle values if count is even)</td>
+              <td><strong>Low / Resistant</strong> (barely changes with outliers)</td>
+              <td>For <code>n</code> ordered items, position is <code>(n + 1) / 2</code>. Best measure of center for skewed data.</td>
+            </tr>
+            <tr>
+              <td><strong>Range</strong></td>
+              <td><code>Maximum value - Minimum value</code></td>
+              <td><strong>High</strong> (depends solely on extremes)</td>
+              <td>Measures total span, not how clustered the middle data is.</td>
+            </tr>
+            <tr>
+              <td><strong>Standard Deviation (SD)</strong></td>
+              <td>Average distance of data points from the mean</td>
+              <td><strong>High</strong></td>
+              <td>You will <strong>never</strong> compute SD by hand. Compare spread visually: tighter cluster = smaller SD; wider spread = larger SD.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cards-grid" style="margin-top: 1.25rem;">
+        <div class="card">
+          <div class="card-title">
+            <h3>Distribution Shapes &amp; Box Plots</h3>
+            <span class="tag">Visual Data</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Symmetric Distribution:</strong> <code>Mean &approx; Median</code>.</li>
+            <li><strong>Skewed Right (tail points right):</strong> Extreme high values pull the mean up &rarr; <code>Mean &gt; Median</code>.</li>
+            <li><strong>Skewed Left (tail points left):</strong> Extreme low values pull the mean down &rarr; <code>Mean &lt; Median</code>.</li>
+            <li><strong>Box Plot Anatomy:</strong> Five-number summary: <code>Min | Q1 | Median (Q2) | Q3 | Max</code>. Each section holds <strong>25%</strong> of the data. <code>IQR = Q3 - Q1</code> (middle 50%).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Transformation Effects on Data</h3>
+            <span class="tag">Guaranteed Question</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Adding/Subtracting a constant <code>c</code> to every value:</strong>
+              <br>&bull; Mean, Median, Min, Max all shift by <code>&plusmn;c</code>.
+              <br>&bull; Range, IQR, and Standard Deviation <strong>stay unchanged</strong>.
+            </li>
+            <li><strong>Multiplying/Dividing every value by <code>k</code> (&gt; 0):</strong>
+              <br>&bull; Center (Mean, Median) AND Spread (Range, IQR, SD) are all multiplied/divided by <code>k</code>.
+            </li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Outlier Effect Rule</span>
+            If you remove the single largest outlier from a dataset: <strong>Mean decreases</strong>, <strong>Range &amp; SD decrease</strong>, and <strong>Median stays nearly the same</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROBABILITY & TWO-WAY TABLES -->
+    <section id="probability">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2>Probability &amp; Two-Way Frequency Tables</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">
+            <h3>Conditional Probability</h3>
+            <span class="tag">#1 Most Tested</span>
+          </div>
+          <div class="formula-box">
+            <strong>P(A | B)</strong> = (Count of A and B) / (Total Count of B)
+          </div>
+          <ul class="clean-list">
+            <li><strong>Identify the Denominator First:</strong> Words like <em>"given that"</em>, <em>"if a student is chosen from..."</em>, or <em>"among those who..."</em> restrict your denominator to ONLY that specific row or column.</li>
+            <li><strong>Unconditional Probability:</strong> <em>"If a person is selected at random from all participants..."</em> &rarr; Denominator is the grand total in the bottom-right corner.</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Wording Contrast</span>
+            &bull; "Probability a randomly chosen <strong>student</strong> plays soccer" &rarr; <code>Soccer / All Students</code>.<br>
+            &bull; "Probability a randomly chosen <strong>soccer player</strong> is a senior" &rarr; <code>Senior Soccer / All Soccer Players</code>.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Independent &amp; Combined Events</h3>
+            <span class="tag">Concepts</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Mutually Exclusive ("OR" with no overlap):</strong> <code>P(A or B) = P(A) + P(B)</code>.</li>
+            <li><strong>General Addition Rule ("OR" with overlap):</strong> <code>P(A or B) = P(A) + P(B) - P(A and B)</code>.</li>
+            <li><strong>Independent Events ("AND"):</strong> <code>P(A and B) = P(A) &times; P(B)</code> (e.g., flipping a coin, drawing <em>with</em> replacement).</li>
+            <li><strong>Complement Rule:</strong> <code>P(at least one) = 1 - P(none)</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STATISTICAL INFERENCE -->
+    <section id="inference">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2>Sampling, Margin of Error &amp; Study Design</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">
+            <h3>Generalization vs. Causation</h3>
+            <span class="tag">Logic Rules</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Random Sample &rarr; Generalize to Population:</strong> You can ONLY generalize results to the exact group from which the random sample was drawn (e.g., randomly surveying 200 students at Lincoln High generalizes ONLY to Lincoln High students, not all high schoolers).</li>
+            <li><strong>Random Assignment &rarr; Cause and Effect:</strong> Only a controlled experiment with random assignment to treatment/control groups proves causation. Observational studies only show association/correlation.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Margin of Error (MOE)</h3>
+            <span class="tag">Estimation</span>
+          </div>
+          <div class="formula-box">
+            <strong>Plausible Population Interval:</strong><br>
+            [Sample Estimate - MOE, &nbsp;Sample Estimate + MOE]
+          </div>
+          <ul class="clean-list">
+            <li><strong>Sample Size Effect:</strong> Increasing sample size <strong>decreases</strong> the margin of error (more data = higher precision).</li>
+            <li><strong>Interpreting Plausibility:</strong> Any value inside <code>Estimate &plusmn; MOE</code> is plausible; any value outside is not plausible based on the study.</li>
+          </ul>
+          <div class="example-box">
+            <span class="ex-label">Quick Example</span>
+            Poll shows <code>42%</code> support with a <code>3.5%</code> margin of error. Plausible range is <code>38.5%</code> to <code>45.5%</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCORE-BOOSTING TIPS & TRICKS -->
+    <section id="tips-tricks">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h2>Score-Boosting Tips, Desmos Tricks &amp; Common Traps</h2>
+      </div>
+
+      <div class="callout callout-tip">
+        <h4>Tip 1: Use Desmos Built-In Stats &amp; Regression Functions</h4>
+        <p>You don't need to calculate means, medians, or lines of best fit manually. In Desmos, define a list like <code>L = [12, 15, 18, 22, 30]</code> and type <code>mean(L)</code>, <code>median(L)</code>, or <code>stdev(L)</code>. For scatterplot equations, add a table (<code>+</code> &rarr; Table), enter two points, and type <code>y1 ~ mx1 + b</code> (linear) or <code>y1 ~ ab^x1</code> (exponential) to get exact parameters immediately.</p>
+      </div>
+
+      <div class="callout callout-tip">
+        <h4>Tip 2: Plug In Smart Numbers for Abstract Percent/Ratio Problems</h4>
+        <p>When a question gives variables instead of numbers (e.g., <em>"If x is increased by 25% and then decreased by 20%..."</em>), pick <strong>100</strong> for the starting value. <code>100 &rarr; 125 &rarr; 100</code> makes the answer obvious in 5 seconds without algebra.</p>
+      </div>
+
+      <div class="callout callout-warn">
+        <h4>Tip 3: Read the Last Sentence First (Underline What They Ask For)</h4>
+        <p>SAT Data Analysis questions are wordy. Before doing math, underline the exact target: Did they ask for <strong>red</strong> marbles or <strong>blue</strong>? <strong>Percent increase</strong> or <strong>new total</strong>? <strong>Hours</strong> or <strong>minutes</strong>? Write the target next to your scratch work.</p>
+      </div>
+
+      <div class="callout callout-danger">
+        <h4>Top 4 SAT Traps to Watch Out For</h4>
+        <ul class="clean-list" style="margin-top: 0.4rem;">
+          <li><strong>Trap 1 — Wrong Denominator in Two-Way Tables:</strong> Always highlight the condition group first so you don't divide by the grand total by accident.</li>
+          <li><strong>Trap 2 — Misreading Axis Scales &amp; Units:</strong> Check if axes start at 0 or have a break, and check labels like <em>"(in thousands)"</em> or <em>"(in millions)"</em>.</li>
+          <li><strong>Trap 3 — Linear vs. Exponential Confusion:</strong> "Increases by 5%" is exponential (<code>&times; 1.05</code>), NOT linear (<code>+ 0.05</code>).</li>
+          <li><strong>Trap 4 — Over-Generalizing Survey Results:</strong> Eliminate any answer choice that claims causation from a survey or generalizes beyond the sampled population.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MASTERY CHECKLIST -->
+    <section id="checklist">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        <h2>Pre-Test Mastery Checklist</h2>
+      </div>
+      <div class="checklist">
+        <div class="check-item">
+          <input type="checkbox" id="c1" />
+          <label for="c1">I can convert part-to-part ratios into part-to-whole fractions.</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c2" />
+          <label for="c2">I can calculate percent increase/decrease and reverse-solve for an original price.</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c3" />
+          <label for="c3">I remember to square or cube unit conversion factors for area and volume.</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c4" />
+          <label for="c4">I can interpret slope, y-intercept, and residuals in real-world contexts.</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c5" />
+          <label for="c5">I know how outliers and shifting/scaling affect mean, median, range, and SD.</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c6" />
+          <label for="c6">I can accurately find conditional probabilities from two-way tables.</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c7" />
+          <label for="c7">I know the difference between random sampling (generalization) and random assignment (causation).</label>
+        </div>
+        <div class="check-item">
+          <input type="checkbox" id="c8" />
+          <label for="c8">I know how to use Desmos functions (<code>mean</code>, <code>median</code>, <code>y1 ~ mx1 + b</code>) to save time.</label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      SAT Math Study Guide &bull; Problem Solving &amp; Data Analysis &bull; Self-Contained Offline Reference
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+focus on below list of wrongly answered question type(s):
+
+Question #16 • Exponential Growth & Decay
+Advanced Math
+A colony of 500 bacteria triples in population every 4 hours. Which function P(t) models the population after t hours?
+Your Answer: A) P(t) = 500(3)^(4t)
+Correct Answer: B) P(t) = 500(3)^(t/4)
+Step-by-Step Solution: Initial amount is 500, growth factor is 3, and the number of 4-hour periods in t hours is t/4. Thus P(t) = 500(3)^(t/4).
+Question #19 • Isolating Quantities (Literal Equations)
+Advanced Math
+The kinetic energy formula is K = (1/2)mv², where v > 0. Which equation expresses v in terms of K and m?
+Your Answer: B) v = 2√(K / m)
+Correct Answer: A) v = √(2K / m)
+Step-by-Step Solution: Multiply both sides by 2: 2K = mv². Divide by m: v² = 2K / m. Take the positive square root: v = √(2K / m).
+Question #24 • Two-Way Tables & Conditional Probability
+Problem-Solving & Data Analysis
+In a survey of 120 9th-grade students, 70 play a sport, 45 play a musical instrument, and 25 do both. If a student who plays a sport is selected at random, what is the probability that the student also plays a musical instrument?
+Your Answer: C) 25/45
+Correct Answer: B) 25/70
+Step-by-Step Solution: The condition restricts the sample space to the 70 students who play a sport. Of those 70, 25 also play an instrument, giving 25/70.
+Question #29 • Parallel Lines & Triangle Angles
+Geometry & Trigonometry
+In triangle ABC, the measure of angle A is 42° and the measure of angle B is 73°. What is the measure of the exterior angle adjacent to angle C?
+Your Answer: A) 65°
+Correct Answer: C) 115°
+Step-by-Step Solution: The exterior angle of a triangle equals the sum of the two non-adjacent interior angles: 42° + 73° = 115°.

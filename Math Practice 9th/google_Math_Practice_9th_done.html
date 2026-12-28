@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9th Grade SAT Math Practice & Concept Guide</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --primary: #1a56db;
+    --primary-hover: #1e429f;
+    --primary-light: #ebf5ff;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --border: #d1d5db;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --radius: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Bluebook-inspired Header */
+  header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .badge {
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .timer-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-toggle {
+    background: transparent;
+    border: 1px solid #64748b;
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .timer-toggle:hover {
+    background: #334155;
+    color: #fff;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .btn-outline:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+
+  .btn-header {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .btn-header:hover {
+    background: #334155;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .btn-danger:hover {
+    background: #b91c1c;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 960px;
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 16px;
+    flex: 1;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    margin-bottom: 8px;
+    color: #0f172a;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    margin-bottom: 22px;
+    font-size: 0.98rem;
+  }
+
+  /* Concept Summary Grid */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .concept-card {
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 18px;
+    background: #fafbfc;
+  }
+
+  .concept-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .weight-pill {
+    font-size: 0.75rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .concept-card ul {
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .concept-card li {
+    margin-bottom: 5px;
+  }
+
+  .formula-bar {
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+  }
+
+  .formula-bar strong {
+    color: #0f172a;
+  }
+
+  /* Test Environment UI */
+  .test-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .q-number-badge {
+    background: #0f172a;
+    color: #fff;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+
+  .domain-tag {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .flag-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+  }
+
+  .flag-btn.flagged {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: #92400e;
+  }
+
+  .question-text {
+    font-size: 1.12rem;
+    font-weight: 500;
+    margin-bottom: 22px;
+    color: #111827;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .option-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .option-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    transition: all 0.12s ease;
+  }
+
+  .option-btn:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-btn.eliminated {
+    opacity: 0.45;
+    text-decoration: line-through;
+    background: #f3f4f6;
+  }
+
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+    color: #374151;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .elim-btn {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    color: #4b5563;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .elim-btn:hover {
+    background: #e5e7eb;
+  }
+
+  /* Bottom Navigation Bar */
+  .test-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-pill-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .nav-pill-btn:hover {
+    background: #e2e8f0;
+  }
+
+  /* Question Navigator Drawer / Grid */
+  .navigator-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .nav-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 8px;
+  }
+
+  .q-grid-btn {
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .q-grid-btn.current {
+    outline: 2px solid #0f172a;
+    outline-offset: 1px;
+  }
+
+  .q-grid-btn.answered {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .q-grid-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 1px solid #fff;
+  }
+
+  /* Scratchpad / Quick Calculator */
+  .scratchpad-box {
+    margin-top: 16px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .scratchpad-box textarea {
+    width: 100%;
+    height: 75px;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+    background: #ffffff;
+  }
+
+  /* Results & Wrongly Answered Questions */
+  .score-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .domain-breakdown {
+    margin-bottom: 28px;
+  }
+
+  .domain-bar-row {
+    margin-bottom: 12px;
+  }
+
+  .domain-bar-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .bar-track {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+  }
+
+  .wrong-item {
+    border: 1px solid #fecaca;
+    border-left: 5px solid var(--danger);
+    background: #fffafa;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .wrong-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wrong-q-title {
+    font-weight: 700;
+    color: #991b1b;
+    font-size: 0.95rem;
+  }
+
+  .answer-comparison {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+
+  .ans-pill-wrong {
+    background: var(--danger-light);
+    color: #991b1b;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .ans-pill-right {
+    background: var(--success-light);
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .explanation-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: #374151;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px; }
+    .question-text { font-size: 1.02rem; }
+    .option-btn { padding: 11px 12px; font-size: 0.94rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>Digital SAT Math Simulator</span>
+    <span class="badge">9th Grade Edition</span>
+  </div>
+  <div class="header-controls">
+    <button class="btn btn-header" id="btnToggleConcepts" onclick="showView('concepts')">Key Concepts</button>
+    <button class="btn btn-header" id="btnToggleTest" onclick="showView('test')">Practice Test (30 Qs)</button>
+    <div class="timer-box" id="timerContainer">
+      <span id="timerDisplay">45:00</span>
+      <button class="timer-toggle" id="timerToggleBtn" onclick="toggleTimerVisibility()">Hide</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: KEY SAT CONCEPTS SUMMARY -->
+  <section id="view-concepts" class="card">
+    <h1>Key SAT Math Concepts for 9th Grade</h1>
+    <p class="subtitle">Master the four core domains tested on the Digital SAT Math section before launching the 30-question timed practice simulator.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h3>1. Algebra <span class="weight-pill">~35% of Test</span></h3>
+        <ul>
+          <li><strong>Linear Equations & Inequalities:</strong> Solving multi-step equations, flipping inequality signs when multiplying/dividing by negatives.</li>
+          <li><strong>Slope-Intercept Form (y = mx + b):</strong> Interpreting <em>m</em> as rate of change and <em>b</em> as starting value.</li>
+          <li><strong>Systems of Equations:</strong> Substitution, elimination, and identifying parallel lines (no solution) vs. identical lines (infinite solutions).</li>
+          <li><strong>Parallel & Perpendicular Lines:</strong> Same slope vs. negative reciprocal slope.</li>
+        </ul>
+      </div>
+
+      <div class="concept-card" style="border-top-color: #7c3aed;">
+        <h3>2. Advanced Math <span class="weight-pill" style="background:#f3e8ff;color:#6d28d9;">~35% of Test</span></h3>
+        <ul>
+          <li><strong>Quadratic Functions:</strong> Factoring, vertex form <em>a(x − h)² + k</em>, axis of symmetry <em>x = −b/(2a)</em>, and discriminant <em>b² − 4ac</em>.</li>
+          <li><strong>Exponent & Radical Rules:</strong> Product/quotient rules, negative exponents, and fractional exponents <em>x^(a/b) = ᵇ√(xᵃ)</em>.</li>
+          <li><strong>Polynomials & Special Products:</strong> Difference of squares <em>a² − b² = (a − b)(a + b)</em> and FOIL expansion.</li>
+          <li><strong>Exponential Growth/Decay:</strong> <em>y = a(1 ± r)ᵗ</em> vs. linear constant addition.</li>
+        </ul>
+      </div>
+
+      <div class="concept-card" style="border-top-color: #059669;">
+        <h3>3. Problem-Solving & Data <span class="weight-pill" style="background:#d1fae5;color:#065f46;">~15% of Test</span></h3>
+        <ul>
+          <li><strong>Ratios, Rates & Proportions:</strong> Unit conversions, map/blueprint scaling, and dimensional analysis.</li>
+          <li><strong>Percentages:</strong> Percent change <em>(New − Old)/Old × 100%</em> and successive percentage multipliers.</li>
+          <li><strong>Statistics:</strong> Mean, median, mode, range, and how outliers pull the mean without affecting the median.</li>
+          <li><strong>Conditional Probability:</strong> Reading two-way frequency tables carefully to identify the exact denominator group.</li>
+        </ul>
+      </div>
+
+      <div class="concept-card" style="border-top-color: #d97706;">
+        <h3>4. Geometry & Trig <span class="weight-pill" style="background:#fef3c7;color:#92400e;">~15% of Test</span></h3>
+        <ul>
+          <li><strong>Right Triangles:</strong> Pythagorean theorem <em>a² + b² = c²</em>, triples (3-4-5, 5-12-13), and special triangles (30°-60°-90°, 45°-45°-90°).</li>
+          <li><strong>Triangle Angle Theorems:</strong> Interior angles sum to 180°; an exterior angle equals the sum of the two remote interior angles.</li>
+          <li><strong>Circles:</strong> Area <em>πr²</em>, circumference <em>2πr</em>, and scaling radius by factor <em>k</em> scales area by <em>k²</em>.</li>
+          <li><strong>3D Volume:</strong> Rectangular prisms <em>lwh</em> and cylinders <em>πr²h</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <strong>High-Yield SAT Test-Taking Strategies:</strong>
+      1) <strong>Plug In Numbers / Backsolve:</strong> Test answer choices starting with B or C when algebra gets messy.
+      2) <strong>Watch Units & Restrictions:</strong> Check whether the question asks for <em>x</em> or <em>2x + 1</em>, and convert minutes/hours or inches/feet early.
+      3) <strong>Use Elimination:</strong> Cross out impossible choices just like in the Bluebook test interface.
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:12px;">
+      <button class="btn btn-primary" onclick="startTest()">Start 30-Question Practice Test →</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: INTERACTIVE TEST SIMULATOR -->
+  <section id="view-test" class="card hidden">
+    <div class="test-top-bar">
+      <div class="q-meta">
+        <span class="q-number-badge" id="qNumberBadge">Question 1 of 30</span>
+        <span class="domain-tag" id="qDomainTag">Algebra</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="flag-btn" id="flagBtn" onclick="toggleFlag()">
+          <span id="flagIcon">⚑</span> <span id="flagText">Mark for Review</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="question-text" id="questionText"></div>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <details class="scratchpad-box">
+      <summary style="cursor:pointer; font-weight:600; font-size:0.88rem; color:#92400e;">Digital Scratchpad (Notes & Calculations)</summary>
+      <textarea id="scratchpadInput" placeholder="Type quick calculations or notes here..."></textarea>
+    </details>
+
+    <div class="test-footer">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">← Back</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+      </div>
+
+      <button class="nav-pill-btn" onclick="toggleNavigator()">
+        Question <span id="navCounter">1 / 30</span> ▲
+      </button>
+
+      <button class="btn btn-danger" onclick="confirmSubmit()">Finish & Score Test</button>
+    </div>
+
+    <div class="navigator-panel" id="navigatorPanel">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="dot" style="background:var(--primary);"></span> Answered (<span id="answeredCount">0</span>/30)</span>
+        <span class="legend-item"><span class="dot" style="background:#fff; border:1px solid #cbd5e1;"></span> Unanswered</span>
+        <span class="legend-item"><span class="dot" style="background:var(--accent);"></span> Marked for Review</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: RESULTS & WRONGLY ANSWERED REVIEW -->
+  <section id="view-results" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+      <div>
+        <h1>Practice Test Score Report</h1>
+        <p class="subtitle" style="margin-bottom:0;">Review your performance breakdown and study every missed or unanswered question below.</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="showView('concepts')">Review Concepts</button>
+        <button class="btn btn-primary" onclick="retakeTest()">Retake Test</button>
+      </div>
+    </div>
+
+    <div class="score-summary">
+      <div class="stat-box">
+        <div class="stat-val" id="resScore">0 / 30</div>
+        <div class="stat-label">Raw Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resPercent">0%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resScaled" style="color:var(--primary);">200</div>
+        <div class="stat-label">Est. SAT Math (200–800)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="resWrongCount" style="color:var(--danger);">0</div>
+        <div class="stat-label">Missed / Unanswered</div>
+      </div>
+    </div>
+
+    <div class="domain-breakdown">
+      <h2>Performance by SAT Math Domain</h2>
+      <div id="domainBars"></div>
+    </div>
+
+    <div>
+      <h2 id="wrongSectionTitle">Wrongly Answered & Unanswered Questions</h2>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [{"id": 1, "domain": "Algebra", "topic": "Linear Equations in One Variable", "prompt": "If 4(2x \u2212 3) + 5 = 3x + 13, what is the value of x?", "options": ["2", "4", "5", "6"], "correct": 1, "explanation": "Distribute 4: 8x \u2212 12 + 5 = 3x + 13 \u2192 8x \u2212 7 = 3x + 13. Subtract 3x and add 7: 5x = 20 \u2192 x = 4."}, {"id": 2, "domain": "Algebra", "topic": "Slope & Linear Functions", "prompt": "A line in the xy-plane passes through the points (\u22122, 7) and (4, \u22125). What is the slope of the line?", "options": ["\u22122", "\u22121/2", "1/2", "2"], "correct": 0, "explanation": "Use the slope formula m = (y\u2082 \u2212 y\u2081) / (x\u2082 \u2212 x\u2081) = (\u22125 \u2212 7) / (4 \u2212 (\u22122)) = \u221212 / 6 = \u22122."}, {"id": 3, "domain": "Algebra", "topic": "Systems of Linear Equations", "prompt": "If 2x + 3y = 19 and x \u2212 y = 2, what is the value of x + y?", "options": ["6", "7", "8", "9"], "correct": 2, "explanation": "From x \u2212 y = 2, x = y + 2. Substitute into the first equation: 2(y + 2) + 3y = 19 \u2192 5y + 4 = 19 \u2192 y = 3. Then x = 5, so x + y = 5 + 3 = 8."}, {"id": 4, "domain": "Algebra", "topic": "Linear Inequalities", "prompt": "Which of the following values of x is a solution to the inequality \u22123x + 4 > 16?", "options": ["\u22125", "\u22124", "0", "4"], "correct": 0, "explanation": "Subtract 4: \u22123x > 12. Divide by \u22123 and flip the inequality sign: x < \u22124. Among the choices, only \u22125 is strictly less than \u22124."}, {"id": 5, "domain": "Algebra", "topic": "Interpreting Linear Models", "prompt": "A streaming service charges a one-time setup fee plus a fixed monthly rate. The total cost C, in dollars, for m months is modeled by C(m) = 14.5m + 20. What does the number 20 represent in this model?", "options": ["The monthly subscription rate", "The one-time setup fee", "The total cost for 20 months", "The number of free trial days"], "correct": 1, "explanation": "In C(m) = 14.5m + 20, when m = 0 months, C(0) = 20, which represents the initial one-time setup fee (y-intercept)."}, {"id": 6, "domain": "Algebra", "topic": "Parallel & Perpendicular Lines", "prompt": "Line k is defined by y = (3/4)x \u2212 5. Line j is perpendicular to line k and passes through the point (0, 2). What is the equation of line j?", "options": ["y = (3/4)x + 2", "y = \u2212(3/4)x + 2", "y = (4/3)x + 2", "y = \u2212(4/3)x + 2"], "correct": 3, "explanation": "Perpendicular lines have negative reciprocal slopes. The negative reciprocal of 3/4 is \u22124/3. With y-intercept (0, 2), the equation is y = \u2212(4/3)x + 2."}, {"id": 7, "domain": "Algebra", "topic": "No Solution / Infinite Solutions", "prompt": "In the system of equations 6x \u2212 9y = 15 and 4x \u2212 ky = 10, for what value of k does the system have infinitely many solutions?", "options": ["4", "6", "9", "12"], "correct": 1, "explanation": "For infinitely many solutions, the two equations must represent the same line. Notice 4x is (2/3) of 6x, and 10 is (2/3) of 15. Thus k must be (2/3) of 9, which is 6."}, {"id": 8, "domain": "Algebra", "topic": "Absolute Value Equations", "prompt": "What is the sum of all solutions to |2x \u2212 6| = 10?", "options": ["2", "4", "6", "8"], "correct": 2, "explanation": "Set up two equations: 2x \u2212 6 = 10 \u2192 2x = 16 \u2192 x = 8, and 2x \u2212 6 = \u221210 \u2192 2x = \u22124 \u2192 x = \u22122. The sum of the solutions is 8 + (\u22122) = 6."}, {"id": 9, "domain": "Algebra", "topic": "Linear Word Problems (Pool Dimensions)", "prompt": "A homeowner association requires that the sum of a rectangular pool's length and the perimeter of its rectangular ladder wall cannot exceed 200 meters. The ladder wall has width w and depth d. If the length is 75 meters and the width is 1.5 times the depth (w = 1.5d), what is the maximum allowable depth d, in meters?", "options": ["20", "25", "31.25", "50"], "correct": 1, "explanation": "Perimeter of the ladder wall is 2w + 2d. Substitute w = 1.5d: 2(1.5d) + 2d = 5d. Then 75 + 5d \u2264 200 \u2192 5d \u2264 125 \u2192 d \u2264 25."}, {"id": 10, "domain": "Algebra", "topic": "System of Inequalities", "prompt": "Maya buys notebooks at $3 each and pens at $1.50 each. She wants to buy at least 10 items in total and spend no more than $24. If she buys 6 notebooks, what is the maximum number of pens she can buy?", "options": ["3", "4", "5", "6"], "correct": 1, "explanation": "6 notebooks cost 6 \u00d7 $3 = $18. She has $24 \u2212 $18 = $6 remaining for pens. At $1.50 each, $6 / $1.50 = 4 pens. Note: 6 + 4 = 10 items, satisfying the minimum item constraint."}, {"id": 11, "domain": "Algebra", "topic": "Function Notation", "prompt": "If f(x) = 3x \u2212 7 and f(a) = 14, what is the value of f(a \u2212 2)?", "options": ["5", "8", "11", "12"], "correct": 1, "explanation": "3a \u2212 7 = 14 \u2192 3a = 21 \u2192 a = 7. Then f(a \u2212 2) = f(5) = 3(5) \u2212 7 = 15 \u2212 7 = 8."}, {"id": 12, "domain": "Advanced Math", "topic": "Exponent Rules", "prompt": "Which expression is equivalent to (3x\u00b3y\u00b2)\u00b2 \u00b7 (2x\u207b\u00b2y\u00b3)?", "options": ["6x\u2074y\u2077", "18x\u2074y\u2077", "18x\u00b3y\u2078", "12x\u2074y\u2077"], "correct": 1, "explanation": "First expand (3x\u00b3y\u00b2)\u00b2 = 9x\u2076y\u2074. Multiply by 2x\u207b\u00b2y\u00b3: (9\u00b72)(x\u2076\u207b\u00b2)(y\u2074\u207a\u00b3) = 18x\u2074y\u2077."}, {"id": 13, "domain": "Advanced Math", "topic": "Factoring Quadratics", "prompt": "What are the x-intercepts of the graph of y = x\u00b2 \u2212 5x \u2212 24?", "options": ["(\u22128, 0) and (3, 0)", "(\u22123, 0) and (8, 0)", "(\u22126, 0) and (4, 0)", "(\u22124, 0) and (6, 0)"], "correct": 1, "explanation": "Factor x\u00b2 \u2212 5x \u2212 24 = (x \u2212 8)(x + 3) = 0. Setting each factor to zero gives x = 8 and x = \u22123."}, {"id": 14, "domain": "Advanced Math", "topic": "Vertex Form of a Parabola", "prompt": "The function g(x) = \u22122(x \u2212 4)\u00b2 + 11 models the height of a ball. What is the maximum value of g(x)?", "options": ["\u22124", "4", "8", "11"], "correct": 3, "explanation": "In vertex form a(x \u2212 h)\u00b2 + k, the vertex is (h, k) = (4, 11). Since a = \u22122 < 0, the parabola opens downward and has a maximum value of k = 11."}, {"id": 15, "domain": "Advanced Math", "topic": "Polynomial Operations", "prompt": "Which expression is equivalent to (4x\u00b2 \u2212 3x + 5) \u2212 (2x\u00b2 + 5x \u2212 3)?", "options": ["2x\u00b2 + 2x + 2", "2x\u00b2 \u2212 8x + 8", "2x\u00b2 \u2212 8x + 2", "6x\u00b2 + 2x + 2"], "correct": 1, "explanation": "Distribute the negative sign: 4x\u00b2 \u2212 3x + 5 \u2212 2x\u00b2 \u2212 5x + 3 = (4 \u2212 2)x\u00b2 + (\u22123 \u2212 5)x + (5 + 3) = 2x\u00b2 \u2212 8x + 8."}, {"id": 16, "domain": "Advanced Math", "topic": "Exponential Growth & Decay", "prompt": "A colony of 500 bacteria triples in population every 4 hours. Which function P(t) models the population after t hours?", "options": ["P(t) = 500(3)^(4t)", "P(t) = 500(3)^(t/4)", "P(t) = 500(4)^(t/3)", "P(t) = 500 + 3^(t/4)"], "correct": 1, "explanation": "Initial amount is 500, growth factor is 3, and the number of 4-hour periods in t hours is t/4. Thus P(t) = 500(3)^(t/4)."}, {"id": 17, "domain": "Advanced Math", "topic": "Radical Equations", "prompt": "If \u221a(2x + 7) = 5, what is the value of x?", "options": ["9", "16", "18", "32"], "correct": 0, "explanation": "Square both sides: 2x + 7 = 25 \u2192 2x = 18 \u2192 x = 9."}, {"id": 18, "domain": "Advanced Math", "topic": "Quadratic Discriminant", "prompt": "How many distinct real solutions does the equation 3x\u00b2 \u2212 4x + 5 = 0 have?", "options": ["0", "1", "2", "Infinitely many"], "correct": 0, "explanation": "Compute the discriminant \u0394 = b\u00b2 \u2212 4ac = (\u22124)\u00b2 \u2212 4(3)(5) = 16 \u2212 60 = \u221244. Since \u0394 < 0, there are 0 real solutions."}, {"id": 19, "domain": "Advanced Math", "topic": "Isolating Quantities (Literal Equations)", "prompt": "The kinetic energy formula is K = (1/2)mv\u00b2, where v > 0. Which equation expresses v in terms of K and m?", "options": ["v = \u221a(2K / m)", "v = 2\u221a(K / m)", "v = \u221a(K / (2m))", "v = 2K / m"], "correct": 0, "explanation": "Multiply both sides by 2: 2K = mv\u00b2. Divide by m: v\u00b2 = 2K / m. Take the positive square root: v = \u221a(2K / m)."}, {"id": 20, "domain": "Advanced Math", "topic": "Difference of Squares", "prompt": "If x + y = 12 and x \u2212 y = 4, what is the value of x\u00b2 \u2212 y\u00b2?", "options": ["3", "16", "48", "128"], "correct": 2, "explanation": "Recognize the difference of squares identity: x\u00b2 \u2212 y\u00b2 = (x + y)(x \u2212 y) = 12 \u00d7 4 = 48."}, {"id": 21, "domain": "Problem-Solving & Data Analysis", "topic": "Percentages & Successive Change", "prompt": "A jacket originally priced at $80 is discounted by 25%. At checkout, an additional 10% coupon is applied to the discounted price. What is the final price of the jacket before tax?", "options": ["$52.00", "$54.00", "$55.00", "$60.00"], "correct": 1, "explanation": "After a 25% discount: $80 \u00d7 0.75 = $60. After an additional 10% off: $60 \u00d7 0.90 = $54.00."}, {"id": 22, "domain": "Problem-Solving & Data Analysis", "topic": "Ratios & Proportions", "prompt": "On a blueprint, 0.5 inches represents 6 feet. If a rectangular room measures 2.5 inches by 3.5 inches on the blueprint, what is the actual area of the room in square feet?", "options": ["105", "420", "840", "1,260"], "correct": 3, "explanation": "Scale factor: 1 inch = 12 feet. Actual length = 2.5 \u00d7 12 = 30 ft; actual width = 3.5 \u00d7 12 = 42 ft. Area = 30 \u00d7 42 = 1,260 sq ft."}, {"id": 23, "domain": "Problem-Solving & Data Analysis", "topic": "Mean & Data Sets", "prompt": "The average (arithmetic mean) of 5 test scores is 84. If the lowest score of 68 is dropped, what is the average of the remaining 4 test scores?", "options": ["86", "87", "88", "90"], "correct": 2, "explanation": "Total sum of 5 scores = 5 \u00d7 84 = 420. Subtract 68: 420 \u2212 68 = 352. New average = 352 / 4 = 88."}, {"id": 24, "domain": "Problem-Solving & Data Analysis", "topic": "Two-Way Tables & Conditional Probability", "prompt": "In a survey of 120 9th-grade students, 70 play a sport, 45 play a musical instrument, and 25 do both. If a student who plays a sport is selected at random, what is the probability that the student also plays a musical instrument?", "options": ["25/120", "25/70", "25/45", "45/70"], "correct": 1, "explanation": "The condition restricts the sample space to the 70 students who play a sport. Of those 70, 25 also play an instrument, giving 25/70."}, {"id": 25, "domain": "Problem-Solving & Data Analysis", "topic": "Unit Conversions & Rates", "prompt": "A cyclist travels at a constant speed of 15 miles per hour. How many feet does the cyclist travel in 20 seconds? (1 mile = 5,280 feet)", "options": ["220", "440", "660", "880"], "correct": 1, "explanation": "Speed in feet per second: (15 \u00d7 5,280 ft) / 3,600 sec = 79,200 / 3,600 = 22 ft/sec. In 20 seconds: 22 \u00d7 20 = 440 feet."}, {"id": 26, "domain": "Problem-Solving & Data Analysis", "topic": "Median & Range", "prompt": "Consider the data set: {12, 18, 15, 22, 18, 29, 14}. What is the positive difference between the range and the median of this set?", "options": ["0", "1", "2", "4"], "correct": 1, "explanation": "Order the set: {12, 14, 15, 18, 18, 22, 29}. The median (4th value) is 18. The range is 29 \u2212 12 = 17. Difference: |17 \u2212 18| = 1."}, {"id": 27, "domain": "Geometry & Trigonometry", "topic": "Pythagorean Theorem & Right Triangles", "prompt": "A 13-foot ladder leans against a vertical wall with its base 5 feet away from the wall. How high up the wall, in feet, does the top of the ladder reach?", "options": ["8", "10", "12", "14"], "correct": 2, "explanation": "By the Pythagorean theorem (5-12-13 right triangle), h\u00b2 + 5\u00b2 = 13\u00b2 \u2192 h\u00b2 + 25 = 169 \u2192 h\u00b2 = 144 \u2192 h = 12."}, {"id": 28, "domain": "Geometry & Trigonometry", "topic": "Area & Circumference of Circles", "prompt": "A circle has an area of 49\u03c0 square centimeters. What is the circumference of the circle, in centimeters?", "options": ["7\u03c0", "14\u03c0", "24.5\u03c0", "98\u03c0"], "correct": 1, "explanation": "Area A = \u03c0r\u00b2 = 49\u03c0 \u2192 r\u00b2 = 49 \u2192 r = 7. Circumference C = 2\u03c0r = 2\u03c0(7) = 14\u03c0."}, {"id": 29, "domain": "Geometry & Trigonometry", "topic": "Parallel Lines & Triangle Angles", "prompt": "In triangle ABC, the measure of angle A is 42\u00b0 and the measure of angle B is 73\u00b0. What is the measure of the exterior angle adjacent to angle C?", "options": ["65\u00b0", "107\u00b0", "115\u00b0", "138\u00b0"], "correct": 2, "explanation": "The exterior angle of a triangle equals the sum of the two non-adjacent interior angles: 42\u00b0 + 73\u00b0 = 115\u00b0."}, {"id": 30, "domain": "Geometry & Trigonometry", "topic": "Volume of 3D Solids", "prompt": "A right circular cylinder has a radius of 3 inches and a height of 10 inches. If the radius is doubled while the height stays the same, by what factor does the volume increase?", "options": ["2", "3", "4", "8"], "correct": 2, "explanation": "Volume V = \u03c0r\u00b2h. Doubling r multiplies r\u00b2 by 2\u00b2 = 4, so the volume increases by a factor of 4."}];
+const LETTERS = ["A", "B", "C", "D"];
+
+let currentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let flagged = new Array(QUESTIONS.length).fill(false);
+let eliminated = QUESTIONS.map(() => [false, false, false, false]);
+let testSubmitted = false;
+
+// Timer state (45 minutes for 30 questions)
+let secondsRemaining = 45 * 60;
+let timerInterval = null;
+let timerHidden = false;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (testSubmitted) {
+      clearInterval(timerInterval);
+      return;
+    }
+    if (secondsRemaining > 0) {
+      secondsRemaining--;
+      document.getElementById("timerDisplay").textContent = formatTime(secondsRemaining);
+    } else {
+      clearInterval(timerInterval);
+      alert("Time is up! Submitting your practice test.");
+      gradeTest();
+    }
+  }, 1000);
+}
+
+function toggleTimerVisibility() {
+  timerHidden = !timerHidden;
+  const disp = document.getElementById("timerDisplay");
+  const btn = document.getElementById("timerToggleBtn");
+  disp.style.visibility = timerHidden ? "hidden" : "visible";
+  btn.textContent = timerHidden ? "Show" : "Hide";
+}
+
+function showView(viewName) {
+  document.getElementById("view-concepts").classList.add("hidden");
+  document.getElementById("view-test").classList.add("hidden");
+  document.getElementById("view-results").classList.add("hidden");
+
+  document.getElementById("view-" + viewName).classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startTest() {
+  if (!timerInterval && !testSubmitted) {
+    startTimer();
+  }
+  renderQuestion();
+  showView("test");
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  document.getElementById("qNumberBadge").textContent = `Question ${currentIdx + 1} of ${QUESTIONS.length}`;
+  document.getElementById("qDomainTag").textContent = `${q.domain} • ${q.topic}`;
+  document.getElementById("questionText").textContent = q.prompt;
+  document.getElementById("navCounter").textContent = `${currentIdx + 1} / ${QUESTIONS.length}`;
+
+  // Update Flag button
+  const flagBtn = document.getElementById("flagBtn");
+  const flagText = document.getElementById("flagText");
+  if (flagged[currentIdx]) {
+    flagBtn.classList.add("flagged");
+    flagText.textContent = "Marked for Review";
+  } else {
+    flagBtn.classList.remove("flagged");
+    flagText.textContent = "Mark for Review";
+  }
+
+  // Render options
+  const optionsList = document.getElementById("optionsList");
+  optionsList.innerHTML = "";
+  q.options.forEach((optText, optIdx) => {
+    const row = document.createElement("div");
+    row.className = "option-row";
+
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    if (userAnswers[currentIdx] === optIdx) btn.classList.add("selected");
+    if (eliminated[currentIdx][optIdx]) btn.classList.add("eliminated");
+    btn.onclick = () => selectOption(optIdx);
+
+    btn.innerHTML = `
+      <span class="option-letter">${LETTERS[optIdx]}</span>
+      <span>${optText}</span>
+    `;
+
+    const elim = document.createElement("button");
+    elim.className = "elim-btn";
+    elim.title = "Cross out answer choice";
+    elim.textContent = eliminated[currentIdx][optIdx] ? "Undo" : "✕";
+    elim.onclick = () => toggleEliminate(optIdx);
+
+    row.appendChild(btn);
+    row.appendChild(elim);
+    optionsList.appendChild(row);
+  });
+
+  // Prev / Next button states
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("nextBtn").textContent = currentIdx === QUESTIONS.length - 1 ? "Review & Finish" : "Next →";
+
+  renderGrid();
+}
+
+function selectOption(optIdx) {
+  if (eliminated[currentIdx][optIdx]) {
+    eliminated[currentIdx][optIdx] = false;
+  }
+  userAnswers[currentIdx] = (userAnswers[currentIdx] === optIdx) ? null : optIdx;
+  renderQuestion();
+}
+
+function toggleEliminate(optIdx) {
+  eliminated[currentIdx][optIdx] = !eliminated[currentIdx][optIdx];
+  if (eliminated[currentIdx][optIdx] && userAnswers[currentIdx] === optIdx) {
+    userAnswers[currentIdx] = null;
+  }
+  renderQuestion();
+}
+
+function toggleFlag() {
+  flagged[currentIdx] = !flagged[currentIdx];
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < QUESTIONS.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    confirmSubmit();
+  }
+}
+
+function jumpTo(idx) {
+  currentIdx = idx;
+  renderQuestion();
+}
+
+function toggleNavigator() {
+  const panel = document.getElementById("navigatorPanel");
+  panel.classList.toggle("hidden");
+}
+
+function renderGrid() {
+  const grid = document.getElementById("qGrid");
+  grid.innerHTML = "";
+  let answered = 0;
+
+  QUESTIONS.forEach((_, idx) => {
+    if (userAnswers[idx] !== null) answered++;
+    const btn = document.createElement("button");
+    btn.className = "q-grid-btn";
+    if (idx === currentIdx) btn.classList.add("current");
+    if (userAnswers[idx] !== null) btn.classList.add("answered");
+    if (flagged[idx]) btn.classList.add("flagged");
+    btn.textContent = idx + 1;
+    btn.onclick = () => jumpTo(idx);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById("answeredCount").textContent = answered;
+}
+
+function confirmSubmit() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `You still have ${unanswered} unanswered question(s). Are you sure you want to submit and view your score?`
+    : "Submit your 30-question test now and view your results?";
+  if (confirm(msg)) {
+    gradeTest();
+  }
+}
+
+function gradeTest() {
+  testSubmitted = true;
+  if (timerInterval) clearInterval(timerInterval);
+
+  let correctCount = 0;
+  const domainStats = {};
+  const wrongQuestions = [];
+
+  QUESTIONS.forEach((q, idx) => {
+    if (!domainStats[q.domain]) {
+      domainStats[q.domain] = { correct: 0, total: 0 };
+    }
+    domainStats[q.domain].total++;
+
+    const userAns = userAnswers[idx];
+    if (userAns === q.correct) {
+      correctCount++;
+      domainStats[q.domain].correct++;
+    } else {
+      wrongQuestions.push({
+        question: q,
+        userAns: userAns
+      });
+    }
+  });
+
+  const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+  // Estimated Digital SAT Math scaled score (200 to 800)
+  const scaled = Math.round((200 + (correctCount / QUESTIONS.length) * 600) / 10) * 10;
+
+  document.getElementById("resScore").textContent = `${correctCount} / ${QUESTIONS.length}`;
+  document.getElementById("resPercent").textContent = `${pct}%`;
+  document.getElementById("resScaled").textContent = scaled;
+  document.getElementById("resWrongCount").textContent = wrongQuestions.length;
+
+  // Domain breakdown bars
+  const domainBars = document.getElementById("domainBars");
+  domainBars.innerHTML = "";
+  Object.entries(domainStats).forEach(([domain, st]) => {
+    const dPct = Math.round((st.correct / st.total) * 100);
+    domainBars.innerHTML += `
+      <div class="domain-bar-row">
+        <div class="domain-bar-header">
+          <span>${domain}</span>
+          <span>${st.correct} / ${st.total} (${dPct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${dPct}%;"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Wrongly answered questions list
+  const wrongList = document.getElementById("wrongList");
+  const wrongTitle = document.getElementById("wrongSectionTitle");
+  wrongList.innerHTML = "";
+
+  if (wrongQuestions.length === 0) {
+    wrongTitle.textContent = "Perfect Score! 0 Questions Missed";
+    wrongList.innerHTML = `<div class="explanation-box" style="border-color:var(--success); background:var(--success-light); color:#065f46; font-weight:600;">Outstanding work! You answered all 30 SAT Math questions correctly.</div>`;
+  } else {
+    wrongTitle.textContent = `Wrongly Answered & Unanswered Questions (${wrongQuestions.length})`;
+    wrongQuestions.forEach(item => {
+      const q = item.question;
+      const userText = item.userAns !== null
+        ? `${LETTERS[item.userAns]}) ${q.options[item.userAns]}`
+        : "Unanswered (Skipped)";
+      const rightText = `${LETTERS[q.correct]}) ${q.options[q.correct]}`;
+
+      wrongList.innerHTML += `
+        <div class="wrong-item">
+          <div class="wrong-header">
+            <span class="wrong-q-title">Question #${q.id} • ${q.topic}</span>
+            <span class="domain-tag">${q.domain}</span>
+          </div>
+          <div style="font-weight:500; margin-bottom:8px;">${q.prompt}</div>
+          <div class="answer-comparison">
+            <span class="ans-pill-wrong">Your Answer: ${userText}</span>
+            <span class="ans-pill-right">Correct Answer: ${rightText}</span>
+          </div>
+          <div class="explanation-box">
+            <strong>Step-by-Step Solution:</strong> ${q.explanation}
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  showView("results");
+}
+
+function retakeTest() {
+  currentIdx = 0;
+  userAnswers = new Array(QUESTIONS.length).fill(null);
+  flagged = new Array(QUESTIONS.length).fill(false);
+  eliminated = QUESTIONS.map(() => [false, false, false, false]);
+  testSubmitted = false;
+  secondsRemaining = 45 * 60;
+  document.getElementById("timerDisplay").textContent = formatTime(secondsRemaining);
+  document.getElementById("scratchpadInput").value = "";
+  startTimer();
+  renderQuestion();
+  showView("test");
+}
+
+// Initialize grid on load
+renderGrid();
+</script>
+</body>
+</html>

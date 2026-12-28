@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT Math Practice #5</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f6;--paper:#fff;--ink:#14213d;--mute:#5b6578;--line:#c9d0dc;--blue:#2948c8;--tint:#e8ecfc;--flag:#b4235a;--ok:#19704a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10172a;--paper:#1a2338;--ink:#eef1f8;--mute:#a6b0c5;--line:#3a4663;--blue:#8da2ff;--tint:#273357;--flag:#ff82b0;--ok:#6fd3a4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,footer{background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px;position:sticky;z-index:2;flex-wrap:wrap}
+header{top:0;border-bottom:3px dashed var(--line)}footer{bottom:0;border-top:3px dashed var(--line)}
+#time{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:24px auto;padding:0 16px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px}
+button{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:7px 18px;cursor:pointer}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--paper);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qbar{display:flex;align-items:center;gap:12px;background:var(--bg);margin-bottom:18px;padding-right:8px}
+.qbar b{background:var(--ink);color:var(--paper);padding:4px 14px}
+.qbar button{border:0;background:none}.qbar .on{color:var(--flag);font-weight:700}
+.q,.math{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem}
+.math{text-align:center;margin:12px 0}
+.row{display:flex;gap:10px;margin:12px 0}
+.ch{flex:1;text-align:left;border-radius:10px;display:flex;gap:14px}
+.ch.sel{border-color:var(--blue);background:var(--tint);box-shadow:0 0 0 1px var(--blue)}
+.ch.out{text-decoration:line-through;opacity:.45}
+.x{padding:4px 12px;font-size:.85rem}
+input{font:inherit;font-size:1.3rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:8px 12px;width:180px}
+#nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%}
+#nav button{width:34px;height:34px;padding:0;border-radius:4px;border-style:dashed;font-size:.85rem}
+#nav .done{background:var(--blue);color:var(--paper);border-style:solid}
+#nav .cur{outline:3px solid var(--ink)}
+#nav .fl{border-color:var(--flag);border-width:3px}
+table{border-collapse:collapse;margin:12px auto}td,th{border:1px solid var(--line);padding:5px 14px;text-align:center}
+.miss{border-top:1px solid var(--line);padding:16px 0}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:440px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="hide" id="top">
+ <strong>Math Practice #5</strong>
+ <span><span id="time" role="timer"></span> <button id="hide">Hide</button></span>
+ <button id="refBtn">Reference</button>
+</header>
+<main id="main">
+ <div class="sheet">
+  <h1>SAT Math Practice #5</h1>
+  <p>Advanced set aimed at the 740–790 range.</p>
+  <ul>
+   <li>20 questions in 32 minutes. The test submits itself when time runs out.</li>
+   <li>Multiple choice, plus questions where you type the answer (such as 7, −3, 2.5 or 5/8).</li>
+   <li>You can mark questions for review, cross out choices and jump between questions.</li>
+   <li>A calculator is allowed. Use your own, since none is built in.</li>
+   <li>Keep this tab open: closing or reloading it erases your progress.</li>
+  </ul>
+  <button class="main" id="start">Start test</button>
+ </div>
+</main>
+<footer class="hide" id="bottom">
+ <div id="nav"></div>
+ <button id="back">Back</button><button id="submit">Submit test</button><button class="main" id="next">Next</button>
+</footer>
+<dialog id="dlg"><div id="dlgText"></div><p><button id="no">Close</button> <button class="main" id="yes">Submit test</button></p></dialog>
+<script>
+// [question, choices (null = typed answer), answer (choice index or number), explanation]
+const Q=[
+["The equation 4x<sup>2</sup> + bx + 25 = 0, where b is an integer, has no real solution. What is the greatest possible value of b?",null,19,"No real solution means b² − 400 < 0, so −20 < b < 20. The greatest integer is 19."],
+["<div class=math>y = 2x<sup>2</sup> − 12x + c<br>y = 4x − 5</div>In the system above, c is a constant. The system has exactly one solution. What is the value of c?",["13","27","32","37"],1,"2x² − 16x + (c + 5) = 0 needs discriminant 0: 256 − 8(c + 5) = 0, so c = 27."],
+["The function P(t) = 800(1.21)<sup>t/2</sup> models a population t years after 2020. According to the model, the population increases by n% each year. What is the value of n?",["10","10.5","21","42"],0,"1.21^(t/2) = (1.21^(1/2))^t = 1.1^t, a 10% yearly increase."],
+["A circle in the xy-plane has equation x<sup>2</sup> + y<sup>2</sup> − 10x + 6y = 15. What is the greatest y-coordinate of any point on the circle?",null,4,"(x − 5)² + (y + 3)² = 49. The top of the circle is at y = −3 + 7 = 4."],
+["Two right circular cylinders are similar. The ratio of the surface area of the smaller to that of the larger is 9 : 25. The volume of the smaller is 81π. What is the volume of the larger?",["135π","225π","375π","625π"],2,"The length ratio is 3 : 5, so the volume ratio is 27 : 125. 81π × 125/27 = 375π."],
+["In triangle ABC, angle C is a right angle and sin A = 8/17. Triangle DEF is similar to triangle ABC, where D, E and F correspond to A, B and C. What is the value of tan E?",null,15/8,"BC : AB = 8 : 17, so AC = 15 (relative). tan E = tan B = AC/BC = 15/8."],
+["In the equation sin(x°) = cos((3x − 30)°), 0 < x < 40. What is the value of x?",["15","30","35","60"],1,"Sine and cosine are equal for complementary angles: x + (3x − 30) = 90, so x = 30."],
+["The polynomial p(x) = x<sup>3</sup> + ax<sup>2</sup> − 4x + 12, where a is a constant, has x − 3 as a factor. What is the value of a?",["−7","−3","3","7"],1,"p(3) = 27 + 9a − 12 + 12 = 0, so a = −3."],
+["<div class=math>(3x + 11) / ((x + 1)(x + 5)) = A/(x + 1) + B/(x + 5)</div>The equation is true for all x &gt; 0, where A and B are constants. What is the value of A?",null,2,"3x + 11 = A(x + 5) + B(x + 1). Setting x = −1 gives 8 = 4A, so A = 2."],
+["What is the sum of all solutions to |2x − 7| = x + 1?",["2","8","10","14"],2,"2x − 7 = x + 1 gives 8; 7 − 2x = x + 1 gives 2. Both work, so the sum is 10."],
+["The mean score of 20 students is 74. After 5 more scores are included, the mean of all 25 scores is 77. What is the mean of the 5 added scores?",["80","83","86","89"],3,"(25 × 77 − 20 × 74) / 5 = 445 / 5 = 89."],
+["The positive number a is 150% greater than b, and b is 40% less than c. If a is p% of c, what is the value of p?",["90","110","150","210"],2,"a = 2.5b and b = 0.6c, so a = 1.5c. p = 150."],
+["<div class=math>2x + 3y = 7<br>10x + 15y = 35</div>For each real number r, which point lies on the graph of both equations?",["(r, −2r/3 + 7/3)","(r, 2r/3 + 7/3)","(−3r/2 + 7/2, −r)","(r, −3r/2 + 7/2)"],0,"The lines are identical. Solving for y gives y = −2x/3 + 7/3."],
+["A random sample of 500 adults in one city found that 62% support a new park, with a margin of error of 4%. Which conclusion is most appropriate?",["Exactly 62% of all adults in the city support the park.","It is plausible that 58% to 66% of all adults in the city support the park.","It is plausible that 58% to 66% of all adults in the state support the park.","At least 66% of the sampled adults support the park."],1,"The interval 62% ± 4% applies only to the population sampled: adults in that city."],
+["The graph of the quadratic function f in the xy-plane has vertex (4, −18) and passes through (7, 0). What is the value of f(0)?",null,14,"f(x) = a(x − 4)² − 18. From f(7) = 0, 9a = 18, so a = 2. f(0) = 32 − 18 = 14."],
+["If 3x − y = 5, what is the value of 27<sup>x</sup> / 3<sup>y</sup>?",["15","81","125","243"],3,"27^x / 3^y = 3^(3x − y) = 3^5 = 243."],
+["The function f is defined by f(x) = (x − 6)(x + 2), and g(x) = f(x + 5). For what value of x does g(x) reach its minimum?",["−3","2","7","−5"],0,"f is smallest at x = 2. g is smallest when x + 5 = 2, so x = −3."],
+["A sector of a circle with radius 12 has area 30π. What is the measure, in degrees, of the sector’s central angle?",null,75,"(θ/360)(144π) = 30π, so θ = 75."],
+["<div class=math>5x<sup>2</sup> − (10a + b)x + 2ab = 0</div>Here a and b are positive constants. The sum of the solutions is k(10a + b), where k is a constant. What is the value of k?",["1/10","1/5","2","5"],1,"For Ax² + Bx + C = 0 the sum of solutions is −B/A = (10a + b)/5, so k = 1/5."],
+["<table><tr><th></th><th>Takes art</th><th>No art</th><th>Total</th></tr><tr><th>Juniors</th><td>45</td><td>75</td><td>120</td></tr><tr><th>Seniors</th><td>30</td><td>50</td><td>80</td></tr></table>One student who takes art is chosen at random. What is the probability that the student is a senior?",null,0.4,"75 students take art and 30 are seniors: 30/75 = 2/5."]
+];
+const $=id=>document.getElementById(id), L="ABCD";
+const ans=Array(20).fill(null), flag=Array(20).fill(false), out=Q.map(()=>new Set());
+let cur=0,end=0,tick,over=false,report="",fname="";
+const val=s=>{s=s.trim().replace("−","-");if(!/^-?(\d+\.?\d*|\.\d+)(\/(\d+\.?\d*|\.\d+))?$/.test(s))return NaN;const[n,d]=s.split("/");return d===undefined?+n:n/d};
+const right=i=>Q[i][1]?ans[i]===Q[i][2]:Math.abs(val(ans[i]||"")-Q[i][2])<.001;
+const has=i=>ans[i]!==null&&ans[i]!=="";
+
+function show(i){
+ cur=i;const[q,c]=Q[i];
+ $("main").innerHTML=`<div class=sheet><div class=qbar><b>${i+1}</b><button id=mark class="${flag[i]?"on":""}" aria-pressed=${flag[i]}>${flag[i]?"★ Marked for review":"☆ Mark for review"}</button></div><div class=q>${q}</div>${c?c.map((t,j)=>`<div class=row><button class="ch ${ans[i]===j?"sel":""} ${out[i].has(j)?"out":""}" data-c=${j} aria-pressed=${ans[i]===j}><b>${L[j]}</b><span>${t}</span></button><button class=x data-x=${j} aria-label="Cross out choice ${L[j]}">${out[i].has(j)?"Undo":"✕"}</button></div>`).join(""):`<p><label>Your answer<br><input id=grid autocomplete=off maxlength=8></label></p><p id=hint></p>`}</div>`;
+ $("mark").onclick=()=>{flag[i]=!flag[i];show(i)};
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const j=+b.dataset.c;ans[i]=j;out[i].delete(j);show(i)});
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const j=+b.dataset.x;if(!out[i].delete(j)){out[i].add(j);if(ans[i]===j)ans[i]=null}show(i)});
+ const g=$("grid");
+ if(g){g.value=ans[i]||"";const chk=()=>$("hint").textContent=g.value&&isNaN(val(g.value))?"Enter a number, decimal or fraction, such as 5/8.":"";g.oninput=()=>{ans[i]=g.value.trim();chk();nav()};chk()}
+ $("back").disabled=i===0;$("next").disabled=i===19;nav();
+}
+function nav(){
+ $("nav").innerHTML=Q.map((_,i)=>`<button data-n=${i} class="${has(i)?"done":""} ${flag[i]?"fl":""} ${i===cur?"cur":""}" aria-label="Question ${i+1}${has(i)?", answered":""}${flag[i]?", marked":""}">${i+1}</button>`).join("");
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>show(+b.dataset.n));
+}
+function clock(){
+ const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+ $("time").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ if(s<=300){$("time").style.color="var(--flag)";$("time").classList.remove("hide")}
+ if(!s)finish();
+}
+function ask(html,confirm){$("dlgText").innerHTML=html;$("yes").classList.toggle("hide",!confirm);$("dlg").showModal()}
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<sup>(.*?)<\/sup>/g,"^($1)").replace(/<br>|<\/div>|<\/tr>/g,"\n").replace(/<\/t[dh]>/g," | ");return d.textContent};
+const given=i=>!has(i)?"(no answer)":Q[i][1]?L[ans[i]]+". "+Q[i][1][ans[i]]:ans[i];
+const key=i=>Q[i][1]?L[Q[i][2]]+". "+Q[i][1][Q[i][2]]:({[15/8]:"15/8",[0.4]:"2/5 (0.4)"}[Q[i][2]]||String(Q[i][2]));
+function save(){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function finish(){
+ if(over)return;over=true;clearInterval(tick);$("dlg").close();
+ const used=Math.min(1920,Math.round((Date.now()-(end-1920000))/1000));
+ const wrong=Q.map((_,i)=>i).filter(i=>!right(i)), score=20-wrong.length;
+ const now=new Date(),p=n=>String(n).padStart(2,"0");
+ fname=`SAT_Math_Practice_5_Wrong_Answers_${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}_${p(now.getHours())}-${p(now.getMinutes())}-${p(now.getSeconds())}.txt`;
+ const summary=`Score: ${score}/20. Time used: ${Math.floor(used/60)}m ${used%60}s.`;
+ report=`SAT Math Practice #5: wrong and unanswered questions\nCompleted: ${now.toLocaleString()}\n${summary}\n\n`+(wrong.length?wrong.map(i=>`Question ${i+1}\n${plain(Q[i][0])}\n${Q[i][1]?Q[i][1].map((t,j)=>L[j]+". "+t).join("\n")+"\n":""}Your answer: ${given(i)}\nCorrect answer: ${key(i)}\nWhy: ${Q[i][3]}\n`).join("\n"):"No wrong answers.\n");
+ $("top").classList.add("hide");$("bottom").classList.add("hide");
+ $("main").innerHTML=`<div class=sheet><h1>${score} of 20 correct</h1><p>${summary}</p><button class=main id=dl>Download wrong-answer file</button><p>File name: <span style="overflow-wrap:anywhere">${fname}</span></p><h2>${wrong.length?"Questions to review":"All correct"}</h2>${wrong.map(i=>`<div class=miss><b>Question ${i+1}</b><div class=q>${Q[i][0]}</div>${Q[i][1]?`<p>${Q[i][1].map((t,j)=>L[j]+". "+t).join("<br>")}</p>`:""}<p style="color:var(--flag)">Your answer: <span class=mine></span></p><p style="color:var(--ok)">Correct answer: ${key(i)}</p><p>${Q[i][3].replace(/</g,"&lt;")}</p></div>`).join("")}<p><button id=again>Retake test</button></p></div>`;
+ document.querySelectorAll(".mine").forEach((e,k)=>e.textContent=given(wrong[k]));
+ $("dl").onclick=save;
+ $("again").onclick=()=>ask("<p>Reload to start over? Download your file first if you want to keep it.</p><button onclick='location.reload()'>Reload now</button>",false);
+ scrollTo(0,0);save();
+}
+$("start").onclick=()=>{end=Date.now()+1920000;$("top").classList.remove("hide");$("bottom").classList.remove("hide");show(0);clock();tick=setInterval(clock,500)};
+$("back").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+$("hide").onclick=()=>{const h=$("time").classList.toggle("hide");$("hide").textContent=h?"Show time":"Hide"};
+$("submit").onclick=()=>{const u=Q.filter((_,i)=>!has(i)).length;ask(`<p>Submit your test? Unanswered: ${u}. Marked for review: ${flag.filter(Boolean).length}.</p>`,true)};
+$("refBtn").onclick=()=>ask("<h3>Reference</h3><p>Circle: A = πr², C = 2πr<br>Rectangle: A = lw<br>Triangle: A = ½bh<br>Right triangle: a² + b² = c²<br>30-60-90: x, x√3, 2x<br>45-45-90: s, s, s√2<br>Box: V = lwh<br>Cylinder: V = πr²h<br>Sphere: V = 4/3 πr³<br>Cone: V = 1/3 πr²h<br>Pyramid: V = 1/3 lwh<br>A circle has 360°, or 2π radians. A triangle’s angles sum to 180°.</p>",false);
+$("no").onclick=()=>$("dlg").close();$("yes").onclick=finish;
+onbeforeunload=e=>{if(end&&!over)e.preventDefault()};
+</script>
+</body>
+</html>

@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAT/Math Practice #2 — Digital Testing Environment</title>
+    <!-- MathJax for crisp mathematical rendering -->
+    <script>window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };</script>
+    <script id="MathJax-script" async src="https://jsdelivr.net"></script>
+    <style>
+                :root {
+                    --bg-app: #f4f6f9;
+                    --bg-surface: #ffffff;
+                    --primary: #1d4ed8;
+                    --primary-hover: #1e40af;
+                    --primary-light: #eff6ff;
+                    --text-main: #111827;
+                    --text-muted: #4b5563;
+                    --border: #d1d5db;
+                    --accent-flag: #d97706;
+                    --accent-flag-bg: #fef3c7;
+                    --success: #059669;
+                    --success-bg: #ecfdf5;
+                    --danger: #dc2626;
+                    --danger-bg: #fef2f2;
+                    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+                    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+                    --radius: 8px;
+                    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                }
+
+                * {
+                    box-sizing: border-box;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                body {
+                    font-family: var(--font-sans);
+                    background-color: var(--bg-app);
+                    color: var(--text-main);
+                    display: flex;
+                    flex-direction: column;
+                    min-height: 100vh;
+                }
+
+                /* Header / Bluebook-inspired Top Bar */
+                header {
+                    background: var(--bg-surface);
+                    border-bottom: 2px solid var(--border);
+                    padding: 0.75rem 1.5rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    position: sticky;
+                    top: 0;
+                    z-index: 50;
+                    box-shadow: var(--shadow-sm);
+                }
+
+                .header-left h1 {
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    color: var(--text-main);
+                }
+
+                .header-left span {
+                    font-size: 0.8rem;
+                    color: var(--text-muted);
+                    display: block;
+                }
+
+                .timer-box {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    background: var(--bg-app);
+                    padding: 0.35rem 1rem;
+                    border-radius: var(--radius);
+                    border: 1px solid var(--border);
+                    min-width: 110px;
+                }
+
+                .timer-display {
+                    font-size: 1.15rem;
+                    font-weight: 700;
+                    font-variant-numeric: tabular-nums;
+                }
+
+                .timer-toggle {
+                    font-size: 0.7rem;
+                    color: var(--primary);
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    text-decoration: underline;
+                }
+
+                .header-right {
+                    display: flex;
+                    gap: 0.75rem;
+                    align-items: center;
+                }
+
+                .tool-btn {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border);
+                    padding: 0.45rem 0.85rem;
+                    border-radius: var(--radius);
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                    transition: all 0.15s;
+                }
+
+                    .tool-btn:hover {
+                        background: var(--bg-app);
+                    }
+
+                /* Dashed Divider Line (Digital SAT signature style) */
+                .sat-divider {
+                    height: 3px;
+                    background-image: linear-gradient(to right, #111827 50%, transparent 50%);
+                    background-size: 16px 3px;
+                    background-repeat: repeat-x;
+                }
+
+                /* Main Workspace */
+                main {
+                    flex: 1;
+                    max-width: 960px;
+                    width: 100%;
+                    margin: 1.5rem auto;
+                    padding: 0 1.25rem;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .question-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border);
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow-md);
+                    padding: 1.75rem;
+                    flex: 1;
+                }
+
+                .q-meta-bar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    background: #f3f4f6;
+                    padding: 0.5rem 0.85rem;
+                    border-radius: 6px;
+                    margin-bottom: 1.25rem;
+                    border-left: 4px solid var(--text-main);
+                }
+
+                .q-number-badge {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                }
+
+                .q-num {
+                    background: var(--text-main);
+                    color: #fff;
+                    font-weight: 700;
+                    padding: 0.2rem 0.6rem;
+                    border-radius: 4px;
+                    font-size: 0.9rem;
+                }
+
+                .q-domain {
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    color: var(--text-muted);
+                    text-transform: uppercase;
+                    letter-spacing: 0.04em;
+                }
+
+                .flag-btn {
+                    background: none;
+                    border: 1px solid transparent;
+                    padding: 0.3rem 0.65rem;
+                    border-radius: 4px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: var(--text-muted);
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                }
+
+                    .flag-btn.flagged {
+                        background: var(--accent-flag-bg);
+                        color: var(--accent-flag);
+                        border-color: var(--accent-flag);
+                    }
+
+                .question-stem {
+                    font-size: 1.08rem;
+                    line-height: 1.65;
+                    margin-bottom: 1.75rem;
+                    color: var(--text-main);
+                }
+
+                /* Options Styling */
+                .options-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.85rem;
+                }
+
+                .option-row {
+                    display: flex;
+                    align-items: stretch;
+                    gap: 0.6rem;
+                }
+
+                .option-btn {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    text-align: left;
+                    background: var(--bg-surface);
+                    border: 1.5px solid var(--border);
+                    border-radius: var(--radius);
+                    padding: 0.85rem 1.1rem;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    transition: all 0.15s ease;
+                }
+
+                    .option-btn:hover:not(.eliminated) {
+                        border-color: var(--primary);
+                        background: var(--primary-light);
+                    }
+
+                    .option-btn.selected {
+                        border-color: var(--primary);
+                        background: var(--primary-light);
+                        box-shadow: inset 0 0 0 1px var(--primary);
+                    }
+
+                    .option-btn.eliminated {
+                        opacity: 0.45;
+                        text-decoration: line-through;
+                        background: #f9fafb;
+                    }
+
+                .option-letter {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                    border: 1.5px solid var(--text-main);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    font-size: 0.9rem;
+                    flex-shrink: 0;
+                }
+
+                .option-btn.selected .option-letter {
+                    background: var(--primary);
+                    color: #fff;
+                    border-color: var(--primary);
+                }
+
+                .elim-btn {
+                    width: 36px;
+                    border: 1px solid var(--border);
+                    background: var(--bg-surface);
+                    border-radius: var(--radius);
+                    cursor: pointer;
+                    color: var(--text-muted);
+                    font-size: 0.8rem;
+                    font-weight: 700;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                    .elim-btn:hover {
+                        background: #fee2e2;
+                        color: var(--danger);
+                        border-color: var(--danger);
+                    }
+
+                /* Grid-in / Student-Produced Response Input */
+                .spr-box {
+                    max-width: 320px;
+                }
+
+                    .spr-box label {
+                        display: block;
+                        font-size: 0.85rem;
+                        font-weight: 600;
+                        margin-bottom: 0.4rem;
+                        color: var(--text-muted);
+                    }
+
+                .spr-input {
+                    width: 100%;
+                    padding: 0.75rem 1rem;
+                    font-size: 1.15rem;
+                    border: 2px solid var(--border);
+                    border-radius: var(--radius);
+                    font-family: monospace;
+                }
+
+                    .spr-input:focus {
+                        outline: none;
+                        border-color: var(--primary);
+                    }
+
+                /* Footer Navigation */
+                footer {
+                    background: var(--bg-surface);
+                    border-top: 2px solid var(--border);
+                    padding: 0.85rem 1.5rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    position: sticky;
+                    bottom: 0;
+                    z-index: 50;
+                }
+
+                .nav-group {
+                    display: flex;
+                    gap: 0.65rem;
+                }
+
+                .btn {
+                    padding: 0.55rem 1.25rem;
+                    border-radius: 999px;
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                    cursor: pointer;
+                    border: none;
+                    transition: background 0.15s;
+                }
+
+                .btn-primary {
+                    background: var(--primary);
+                    color: #fff;
+                }
+
+                    .btn-primary:hover {
+                        background: var(--primary-hover);
+                    }
+
+                .btn-secondary {
+                    background: #e5e7eb;
+                    color: var(--text-main);
+                }
+
+                    .btn-secondary:hover {
+                        background: #d1d5db;
+                    }
+
+                .btn-danger {
+                    background: var(--danger);
+                    color: #fff;
+                }
+
+                    .btn-danger:hover {
+                        background: #b91c1c;
+                    }
+
+                .btn-success {
+                    background: var(--success);
+                    color: #fff;
+                }
+
+                    .btn-success:hover {
+                        background: #047857;
+                    }
+
+                .palette-trigger {
+                    background: var(--text-main);
+                    color: #fff;
+                    padding: 0.5rem 1.1rem;
+                    border-radius: 6px;
+                    font-weight: 600;
+                    font-size: 0.88rem;
+                    cursor: pointer;
+                    border: none;
+                }
+
+                /* Modals & Drawers */
+                .modal-backdrop {
+                    position: fixed;
+                    inset: 0;
+                    background: rgba(17, 24, 39, 0.55);
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 100;
+                    padding: 1rem;
+                }
+
+                    .modal-backdrop.open {
+                        display: flex;
+                    }
+
+                .modal-card {
+                    background: var(--bg-surface);
+                    border-radius: var(--radius);
+                    max-width: 560px;
+                    width: 100%;
+                    padding: 1.5rem;
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+                    max-height: 85vh;
+                    overflow-y: auto;
+                }
+
+                .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    border-bottom: 1px solid var(--border);
+                    padding-bottom: 0.75rem;
+                    margin-bottom: 1rem;
+                }
+
+                .close-modal {
+                    background: none;
+                    border: none;
+                    font-size: 1.4rem;
+                    cursor: pointer;
+                    color: var(--text-muted);
+                }
+
+                .palette-grid {
+                    display: grid;
+                    grid-template-columns: repeat(5, 1fr);
+                    gap: 0.65rem;
+                    margin: 1rem 0;
+                }
+
+                .palette-item {
+                    padding: 0.65rem 0;
+                    border: 1.5px dashed var(--border);
+                    background: var(--bg-surface);
+                    border-radius: 6px;
+                    font-weight: 700;
+                    Use code with caution. cursor: pointer;
+                    position: relative;
+                }
+
+                    .palette-item.answered {
+                        background: var(--primary);
+                        color: #fff;
+                        border-style: solid;
+                        border-color: var(--primary);
+                    }
+
+                    .palette-item.current {
+                        outline: 2.5px solid var(--text-main);
+                        outline-offset: 2px;
+                    }
+
+                    .palette-item.flagged::after {
+                        content: "⚑";
+                        position: absolute;
+                        top: -6px;
+                        right: 2px;
+                        color: var(--accent-flag);
+                        font-size: 0.85rem;
+                        background: #fff;
+                        border-radius: 50%;
+                        padding: 0 2px;
+                    }
+                /* Calculator & Reference Drawer */
+                .calc-display {
+                    width: 100%;
+                    padding: 0.65rem;
+                    font-size: 1.1rem;
+                    font-family: monospace;
+                    border: 1px solid var(--border);
+                    border-radius: 6px;
+                    margin-bottom: 0.5rem;
+                }
+
+                .calc-keys {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 0.4rem;
+                }
+
+                    .calc-keys button {
+                        padding: 0.6rem;
+                        font-size: 0.95rem;
+                        font-weight: 600;
+                        border: 1px solid var(--border);
+                        background: #f9fafb;
+                        border-radius: 6px;
+                        cursor: pointer;
+                    }
+
+                        .calc-keys button:hover {
+                            background: #e5e7eb;
+                        }
+                /* Results Screen */
+                .results-container {
+                    display: none;
+                    max-width: 960px;
+                    width: 100%;
+                    margin: 1.5rem auto;
+                    padding: 0 1.25rem 3rem;
+                }
+
+                .score-banner {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border);
+                    border-radius: var(--radius);
+                    padding: 2rem;
+                    text-align: center;
+                    box-shadow: var(--shadow-md);
+                    margin-bottom: 1.5rem;
+                }
+
+                .score-big {
+                    font-size: 2.75rem;
+                    font-weight: 800;
+                    color: var(--primary);
+                    margin: 0.4rem 0;
+                }
+
+                .action-bar {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 0.85rem;
+                    margin-top: 1.25rem;
+                }
+
+                .review-card {
+                    background: var(--bg-surface);
+                    border: 1px solid var(--border);
+                    border-left: 5px solid var(--danger);
+                    border-radius: var(--radius);
+                    padding: 1.35rem;
+                    margin-bottom: 1rem;
+                    box-shadow: var(--shadow-sm);
+                }
+
+                    .review-card.correct-card {
+                        border-left-color: var(--success);
+                    }
+
+                .badge-status {
+                    display: inline-block;
+                    padding: 0.2rem 0.55rem;
+                    border-radius: 4px;
+                    font-size: 0.78rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    margin-bottom: 0.5rem;
+                }
+
+                .badge-wrong {
+                    background: var(--danger-bg);
+                    color: var(--danger);
+                }
+
+                .badge-right {
+                    background: var(--success-bg);
+                    color: var(--success);
+                }
+
+                .explanation-box {
+                    margin-top: 0.85rem;
+                    padding: 0.85rem;
+                    background: #f8fafc;
+                    border-radius: 6px;
+                    font-size: 0.92rem;
+                    line-height: 1.55;
+                    border: 1px solid #e2e8f0;
+                }
+
+                @media (max-width: 640px) {
+                    header {
+                        flex-wrap: wrap;
+                        gap: 0.5rem;
+                    }
+
+                    .palette-grid {
+                        grid-template-columns: repeat(4, 1fr);
+                    }
+                }
+
+
+                SAT/Math Practice #2
+                Section 2, Module 2: Advanced Math (20 Questions)
+                35:00
+                Hide
+                🧮 Calculator
+                📐 Reference
+
+
+                1
+                Advanced Math
+
+
+                ⚑ Mark for Review
+
+                SAT Practice Set #2
+                Question 1 of 20 ▲
+                Back
+                Next
+                Submit Test
+
+                SAT/Math Practice #2 — Test Complete
+                0 / 20
+                ⬇ Download Wrong Answers (.txt)
+                ⬇ Download Wrong Answers (.html)
+                Show All 20 Questions
+                Retake Practice #2
+
+                Wrongly Answered Questions (0)
+                SAT/Math Practice #2 — Question Navigator
+                ×
+
+
+                ■ Blue = Answered
+                □ Dashed = Unanswered
+                ⚑ = Marked for Review
+
+
+
+                End & Submit Test
+
+
+                Scientific Calculator
+                ×
+
+
+
+
+                7
+                8
+                9
+                ÷
+                4
+                5
+                6
+                ×
+                1
+                2
+                3
+                −
+                0
+                .
+                = +
+                √
+                ^
+                π
+                C
+
+
+                SAT Math Reference Formulas
+                ×
+
+                Circle: \(A = \pi r^2\),   \(C = 2\pi r\),   Arc degree measure \(=360^ {
+                    \circ
+                }
+
+                \),   Radian measure \(= 2\pi\)
+                Rectangle & Triangle: \(A_ {
+                    \text {
+                        rect
+                    }
+                }
+
+                = lw\),   \(A_ {
+                    \text {
+                        tri
+                    }
+                }
+
+                = \frac {
+                    1
+                }
+
+                {
+                    2
+                }
+
+                bh\),   Pythagorean: \(c^2 = a^2 + b^2\)
+                Special Right Triangles:
+                • \(30^\circ\text {
+                    -
+                }
+
+                60^\circ\text {
+                    -
+                }
+
+                90^\circ\): sides \(x, \; x\sqrt {
+                    3
+                }
+
+                , \; 2x\)
+                • \(45^\circ\text {
+                    -
+                }
+
+                45^\circ\text {
+                    -
+                }
+
+                90^\circ\): sides \(x, \; x, \; x\sqrt {
+                    2
+                }
+
+                \)
+                3D Solids:
+                • Rectangular Prism: \(V = lwh\)
+                • Right Circular Cylinder: \(V = \pi r^2 h\)
+                • Sphere: \(V = \frac {
+                    4
+                }
+
+                {
+                    3
+                }
+
+                \pi r^3\)
+                • Right Circular Cone: \(V = \frac {
+                    1
+                }
+
+                {
+                    3
+                }
+
+                \pi r^2 h\)
+                • Rectangular Pyramid: \(V = \frac {
+                    1
+                }
+
+                {
+                    3
+                }
+
+                lwh\)
+                const questions = [ {
+                    id: 1, domain: "Advanced Math", type: "mcq", stem: "\(d=v_{o}t+\frac{1}{2}at^{2}\) The equation above gives the displacement \(d\), in meters, of an object moving at an initial speed of \(v_
+
+                {
+                    o
+                }
+
+                \) meters per second for \(t\) seconds. Which of the following gives acceleration constant \(a\) in terms of \(d\), \(t\), and \(v_ {
+                    o
+                }
+
+                \)?",
+                options: [ "\(2\left(\frac{d}{t^2} - \frac{v_o}{t}\right)\)",
+                "\(2(d + v_o t)\)",
+                "\(-2\left(\frac{d}{t^2} + \frac{v_o}{t}\right)\)",
+                "\(-2\left(\frac{d - v_o}{t^2}\right)\)"
+                ],
+                correct: 0,
+                explanation: "Subtract \(v_{o}t\) from both sides: \(d - v_o t = \frac{1}{2}at^2\). Multiply by \(2\) and divide by \(t^{2}\): \(a = \frac{2(d - v_o t)}{t^2} = 2\left(\frac{d}{t^2} - \frac{v_o}{t}\right)\)."
+                }
+
+                ,
+                {
+                    id: 2, domain: "Algebra", type: "mcq", stem: "In the system of linear equations below, \(k\) is a constant. If the system has no solution, what is the value of \(k\)? \(\frac
+
+                {
+                    3
+                }
+
+                {
+                    4
+                }
+
+                x-\frac {
+                    2
+                }
+
+                {
+                    5
+                }
+
+                y=12\)
+                \(kx-6y=45\)",
+                options: [ "\(-\frac{45}{4}\)",
+                "\(-\frac{3}{10}\)",
+                "\(\frac{45}{4}\)",
+                "\(\frac{80}{9}\)"
+                ],
+                correct: 2,
+                explanation: "For a system of two linear equations to have no solution, the lines must be parallel with different y-intercepts: \(\frac{k}{3/4} = \frac{-6}{-2/5}\). Since \(\frac{-6}{-2/5} = 15\), we have \(k = 15 \times \frac{3}{4} = \frac{45}{4}\)."
+                }
+
+                ,
+                {
+                    id: 3, domain: "Advanced Math", type: "mcq", stem: "The quadratic equation \(3x^2 - bx + 12 = 0\), where \(b\) is a positive constant, has only one distinct real solution. What is the value of \(b\)?", options: [
+        "\(6\)",
+        "\(12\)",
+        "\(36\)",
+        "\(144\)"
+        ], correct: 1, explanation: "A quadratic equation has one distinct real solution when its discriminant equals zero: \(b^2 - 4ac = 0\). Here, \((-b)^2 - 4(3)(12) = 0 \implies b^2 = 144\). Since \(b > 0\), \(b = 12\)."
+                }
+
+                ,
+                {
+                    id: 4, domain: "Geometry & Trigonometry", type: "mcq", stem: "A circle in the \(xy\)-plane has the equation \(x^2 + y^2 - 10x + 16y + 53 = 0\). What is the area of the circle?", options: [
+        "\(6\pi\)",
+        "\(12\pi\)",
+        "\(36\pi\)",
+        "\(53\pi\)"
+        ], correct: 2, explanation: "Complete the square: \((x^2 - 10x + 25) + (y^2 + 16y + 64) = -53 + 25 + 64 \implies (x - 5)^2 + (y + 8)^2 = 36\). Thus \(r^2 = 36\), and the area is \(\pi r^2 = 36\pi\)."
+                }
+
+                ,
+                {
+                    id: 5, domain: "Problem-Solving & Data Analysis", type: "spr", stem: "A data set consists of \(15\) distinct positive integers with a median of \(28\) and a range of \(40\). If the largest integer in the set is increased by \(18\) and the smallest integer is decreased by \(4\), what is the new range of the data set?", correctAnswers: ["62"], explanation: "Range \(= \text{Max} - \text{Min} = 40\). Increasing the maximum by \(18\) and decreasing the minimum by \(4\) increases the spread by \(18 + 4 = 22\). New range \(= 40 + 22 = 62\)."
+                }
+
+                ,
+                {
+                    id: 6, domain: "Advanced Math", type: "mcq", stem: "The function \(f\) is defined by \(f(x) = a(b)^x\), where \(a\) and \(b\) are positive constants. If \(f(2) = 48\) and \(f(5) = 3,072\), what is the value of \(f(1)\)?", options: [
+        "\(3\)",
+        "\(4\)",
+        "\(12\)",
+        "\(16\)"
+        ], correct: 2, explanation: "Divide \(f(5)\) by \(f(2)\): \(\frac{ab^5}{ab^2} = \frac{3072}{48} \implies b^3 = 64 \implies b = 4\). Since \(f(2) = a(4)^2 = 16a = 48\), \(a = 3\). Therefore, \(f(1) = 3(4)^1 = 12\)."
+                }
+
+                ,
+                {
+                    id: 7, domain: "Geometry & Trigonometry", type: "mcq", stem: "In right triangle \(ABC\), \(\angle C = 90^\circ\) and \(\sin(A) = \frac{5}{13}\). What is the value of \(\cos(B) + \tan(A)\)?", options: [
+        "\(\frac{125}{156}\)",
+        "\(\frac{119}{156}\)",
+        "\(\frac{17}{13}\)",
+        "\(\frac{169}{60}\)"
+        ], correct: 0, explanation: "Since \(A\) and \(B\) are complementary angles, \(\cos(B) = \sin(A) = \frac{5}{13}\). Using a \(5\text{-}12\text{-}13\) right triangle, \(\tan(A) = \frac{5}{12}\). Adding them: \(\frac{5}{13} + \frac{5}{12} = \frac{60 + 65}{156} = \frac{125}{156}\)."
+                }
+
+                ,
+                {
+                    id: 8, domain: "Algebra", type: "mcq", stem: "For all real numbers \(x\), the inequality \(\vert{}3x - 7\vert{} > 11\) is equivalent to which of the following?", options: [
+        "\(-\frac{4}{3} < x < 6\)",
+        "\(x < -\frac{4}{3}\) or \(x > 6\)",
+        "\(x < -6\) or \(x > \frac{4}{3}\)",
+        "\(x > 6\)"
+        ], correct: 1, explanation: "\(\vert{}3x - 7\vert{} > 11\) splits into \(3x - 7 > 11 \implies 3x > 18 \implies x > 6\), OR \(3x - 7 < -11 \implies 3x < -4 \implies x < -\frac{4}{3}\)."
+                }
+
+                ,
+                {
+                    id: 9, domain: "Advanced Math", type: "spr", stem: "If \(p(x) = 2x^3 - 7x^2 + kx - 15\) is divisible by \((x - 3)\), what is the value of the constant \(k\)?", correctAnswers: ["8"], explanation: "By the Factor Theorem, \(p(3) = 0\). Substitute \(x = 3\): \(2(27) - 7(9) + 3k - 15 = 0 \implies 54 - 63 + 3k - 15 = 0 \implies 3k - 24 = 0 \implies k = 8\)."
+                }
+
+                ,
+                {
+                    id: 10, domain: "Problem-Solving & Data Analysis", type: "mcq", stem: "A certain bacteria culture triples in population every \(4\) hours. Which of the following functions \(P(t)\) models the population after \(t\) hours, given an initial population of \(250\)?", options: [
+        "\(P(t) = 250(3)^{4t}\)",
+        "\(P(t) = 250(3)^{t/4}\)",
+        "\(P(t) = 250(4)^{t/3}\)",
+        "\(P(t) = 750(3)^{t/4}\)"
+        ], correct: 1, explanation: "When \(t = 4\), the exponent must equal \(1\) so the initial amount \(250\) is multiplied by \(3^{1}\). Thus, the exponent is \(\frac{t}{4}\), giving \(P(t) = 250(3)^{t/4}\)."
+                }
+
+                ,
+                {
+                    id: 11, domain: "Advanced Math", type: "mcq", stem: "What is the sum of all real solutions to the equation \(\sqrt{2x + 11} = x - 2\)?", options: [
+        "\(6\)",
+        "\(7\)",
+        "\(8\)",
+        "\(13\)"
+        ], correct: 1, explanation: "Square both sides: \(2x + 11 = (x - 2)^2 = x^2 - 4x + 4 \implies x^2 - 6x - 7 = 0 \implies (x - 7)(x + 1) = 0\). Check for extraneous roots: \(x = 7 \implies \sqrt{25} = 5\) (valid); \(x = -1 \implies \sqrt{9} = -3\) (invalid). The only real solution is \(7\)."
+                }
+
+                ,
+                {
+                    id: 12, domain: "Geometry & Trigonometry", type: "spr", stem: "A right circular cone has a volume of \(96\pi\) cubic centimeters and a height of \(8\) centimeters. What is the slant height, in centimeters, of the cone?", correctAnswers: ["10"], explanation: "\(V = \frac{1}{3}\pi r^2 h \implies 96\pi = \frac{1}{3}\pi r^2 (8) \implies 288 = 8r^2 \implies r^2 = 36 \implies r = 6\). Slant height \(l = \sqrt{r^2 + h^2} = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\)."
+                }
+
+                ,
+                {
+                    id: 13, domain: "Algebra", type: "mcq", stem: "Line \(\ell \) passes through the points \((-2, 5)\) and \((4, -7)\). Line \(m\) is perpendicular to line \(\ell \) and passes through the point \((6, 1)\). What is the \(y\)-intercept of line \(m\)?", options: [
+        "\((0, -2)\)",
+        "\((0, -11)\)",
+        "\((0, 4)\)",
+        "\((0, 13)\)"
+        ], correct: 0, explanation: "Slope of line \(\ell \): \(m_\ell = \frac{-7 - 5}{4 - (-2)} = \frac{-12}{6} = -2\). Perpendicular slope \(m_m = \frac{1}{2}\). Using \((6, 1)\): \(1 = \frac{1}{2}(6) + b \implies 1 = 3 + b \implies b = -2\), so \((0, -2)\)."
+                }
+
+                ,
+                {
+                    id: 14, domain: "Advanced Math", type: "mcq", stem: "The expression \(\frac{4x^{2}-9}{2x^{2}+5x+3}\) is equivalent to \(\frac{ax+b}{x+c}\) for all \(x > 0\), where \(a, b,\) and \(c\) are integers. What is the value of \(a + b + c\)?", options: [
+        "\(-2\)",
+        "\(0\)",
+        "\(2\)",
+        "\(6\)"
+        ], correct: 1, explanation: "Factor numerator and denominator: \(\frac{(2x - 3)(2x + 3)}{(2x + 3)(x + 1)} = \frac{2x - 3}{x + 1}\). Here \(a = 2, b = -3, c = 1\), so \(a + b + c = 2 + (-3) + 1 = 0\)."
+                }
+
+                ,
+                {
+                    id: 15, domain: "Problem-Solving & Data Analysis", type: "mcq", stem: "The price of a laptop was increased by \(20\%\) and then the new price was discounted by \(25\%\). If the final price was $\\(810\), what was the original price of the laptop?", options: [
+        "$\\(850\)",
+        "$\\(855\)",
+        "$\\(900\)",
+        "$\\(945\)"
+        ], correct: 2, explanation: "Let \(P\) be the original price. \(P \times 1.20 \times 0.75 = 0.90P = 810 \implies P = \frac{810}{0.90} = 900\)."
+                }
+
+                ,
+                {
+                    id: 16, domain: "Geometry & Trigonometry", type: "mcq", stem: "In a circle with radius \(12\), central angle \(\theta \) intercepts an arc of length \(5\pi\). What is the area of the sector formed by central angle \(\theta \)?", options: [
+        "\(15\pi\)",
+        "\(30\pi\)",
+        "\(60\pi\)",
+        "\(72\pi\)"
+        ], correct: 1, explanation: "Sector area is \(A = \frac{1}{2} r s\), where \(r = 12\) and arc length \(s = 5\pi\). Thus \(A = \frac{1}{2}(12)(5\pi) = 30\pi\)."
+                }
+
+                ,
+                {
+                    id: 17, domain: "Advanced Math", type: "spr", stem: "The parabola \(y = -2(x - 4)^2 + 18\) intersects the \(x\)-axis at two points, \((x_1, 0)\) and \((x_2, 0)\). What is the distance between these two \(x\)-intercepts?", correctAnswers: ["6"], explanation: "Set \(y = 0\): \(-2(x - 4)^2 + 18 = 0 \implies (x - 4)^2 = 9 \implies x - 4 = \pm 3 \implies x = 7\) or \(x = 1\). Distance \(= 7 - 1 = 6\)."
+                }
+
+                ,
+                {
+                    id: 18, domain: "Algebra", type: "mcq", stem: "A chemist has \(40\) liters of a \(15\%\) acid solution. How many liters of a \(40\%\) acid solution must be added to obtain a mixture that is \(25\%\) acid?", options: [
+        "\(20\)",
+        "\(24\)",
+        "\(26.7\)",
+        "\(30\)"
+        ], correct: 2, explanation: "Set up the acid balance equation: \(0.15(40) + 0.40x = 0.25(40 + x) \implies 6 + 0.40x = 10 + 0.25x \implies 0.15x = 4 \implies x = \frac{4}{0.15} = \frac{80}{3} \approx 26.7\) liters."
+                }
+
+                ,
+                {
+                    id: 19, domain: "Advanced Math", type: "mcq", stem: "If \(3^{2x - 1} = 27^{x - 3}\), what is the value of \(x\)?", options: [
+        "\(2\)",
+        "\(4\)",
+        "\(8\)",
+        "\(10\)"
+        ], correct: 2, explanation: "Rewrite \(27\) as \(3^{3}\): \(3^{2x - 1} = (3^3)^{x - 3} = 3^{3x - 9}\). Equate exponents: \(2x - 1 = 3x - 9 \implies x = 8\)."
+                }
+
+                ,
+                {
+                    id: 20, domain: "Geometry & Trigonometry", type: "spr", stem: "Two similar triangular prisms have surface areas of \(72\text{ cm}^2\) and \(200\text{ cm}^2\), respectively. If the volume of the smaller prism is \(108\text{ cm}^3\), what is the volume, in cubic centimeters, of the larger prism?", correctAnswers: ["500"], explanation: "Ratio of surface areas: \(\frac{72}{200} = \frac{9}{25}\). Thus, the scale factor of lengths is \(\sqrt{\frac{9}{25}} = \frac{3}{5}\). Ratio of volumes is \(\left(\frac{3}{5}\right)^3 = \frac{27}{125}\). Set up proportion: \(\frac{27}{125} = \frac{108}{V} \implies V = 108 \times \frac{125}{27} = 4 \times 125 = 500\)."
+                }
+
+                ];
+                // State Management
+                let currentIdx = 0;
+                const userAnswers = new Array(questions.length).fill(null);
+                const flagged = new Array(questions.length).fill(false);
+                const eliminated = questions.map(() => [false, false, false, false]);
+                let secondsRemaining = 35 * 60;
+                let timerHidden = false;
+                let timerInterval = null;
+                let showAllInReview = false;
+                let lastWrongList = [];
+                let completionTimestamp = "";
+                // Initialize Exam
+                function init() {
+                    renderQuestion();
+                    startTimer();
+                }
+
+                function startTimer() {
+                    timerInterval = setInterval(() => {
+        if (secondsRemaining <= 0) {
+        clearInterval(timerInterval);
+        submitTest();
+        return;
+        }
+        secondsRemaining--;
+        updateTimerUI();
+        }, 1000);
+                }
+
+                function updateTimerUI() {
+                    const m = Math.floor(secondsRemaining / 60);
+                    const s = secondsRemaining % 60;
+                    const el = document.getElementById("timer-display");
+
+                    el.textContent = $ {
+                        String(m).padStart(2, '0')
+                    }
+
+                    :$ {
+                        String(s).padStart(2, '0')
+                    }
+
+                    ;
+                    if (secondsRemaining < 300) el.style.color = "var(--danger)";
+                }
+
+                function toggleTimerVisibility() {
+                    timerHidden = !timerHidden;
+                    const disp = document.getElementById("timer-display");
+                    const btn = document.getElementById("timer-toggle-btn");
+                    disp .style.visibility = timerHidden ? "hidden" : "visible";
+                    btn .textContent = timerHidden ? "Show" : "Hide";
+                }
+
+                function renderQuestion() {
+                    const q = questions[currentIdx];
+                    document .getElementById("q-num-label").textContent = q.id;
+                    document .getElementById("q-domain-label").textContent = q.domain;
+
+                    document.getElementById("palette-trigger").textContent = Question $ {
+                        q .id
+                    }
+
+                    of $ {
+                        questions .length
+                    }
+
+                    ▲;
+                    const flagBtn = document.getElementById("flag-btn");
+                    flagBtn .classList.toggle("flagged", flagged[currentIdx]);
+                    flagBtn .textContent = flagged[currentIdx] ? "⚑ Marked for Review" : "⚑ Mark for Review";
+                    document .getElementById("question-stem").innerHTML = q.stem;
+                    const area = document.getElementById("answer-area");
+                    area .innerHTML = "";
+
+                    if (q.type === "mcq") {
+                        const list = document.createElement("div");
+                        list .className = "options-list";
+                        const letters = ["A", "B", "C", "D"];
+                        q.options.forEach((opt, i) => {
+        const row = document.createElement("div");
+        row.className = "option-row";
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (userAnswers[currentIdx] === i) btn.classList.add("selected");
+        if (eliminated[currentIdx][i]) btn.classList.add("eliminated");
+        btn.innerHTML = <span class="option-letter">${letters[i]}</span><span>${opt}</span>;
+        btn.onclick = () => selectOption(i);
+        const elim = document.createElement("button");
+        elim.className = "elim-btn";
+        elim.title = "Eliminate choice";
+        elim.textContent = "✕";
+        elim.onclick = () => toggleEliminate(i);
+        row.appendChild(btn);
+        row.appendChild(elim);
+        list.appendChild(row);
+        });
+                        area.appendChild(list);
+                    }
+
+                    else {
+                        const box = document.createElement("div");
+                        box .className = "spr-box";
+                        box .innerHTML = ` Student-Produced Response (enter exact value): `;
+                        area .appendChild(box);
+                        document.getElementById("spr-field").addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        userAnswers[currentIdx] = val === "" ? null : val;
+        });
+                    }
+
+                    document .getElementById("prev-btn").disabled = currentIdx === 0;
+                    const isLast = currentIdx === questions.length - 1;
+                    document .getElementById("next-btn").style.display = isLast ? "none" : "inline-block";
+                    document .getElementById("submit-btn").style.display = isLast ? "inline-block" : "none";
+
+                    if (window.MathJax && MathJax.typesetPromise) {
+                        MathJax .typesetPromise();
+                    }
+                }
+
+                function selectOption(optIdx) {
+                    if (eliminated[currentIdx][optIdx]) return;
+                    userAnswers [currentIdx] = userAnswers[currentIdx] === optIdx ? null : optIdx;
+                    renderQuestion();
+                }
+
+                function toggleEliminate(optIdx) {
+                    eliminated [currentIdx][optIdx] = !eliminated[currentIdx][optIdx];
+
+                    if (eliminated[currentIdx][optIdx] && userAnswers[currentIdx] === optIdx) {
+                        userAnswers [currentIdx] = null;
+                    }
+
+                    renderQuestion();
+                }
+
+                function toggleFlag() {
+                    flagged [currentIdx] = !flagged[currentIdx];
+                    renderQuestion();
+                }
+
+                function navigate(step) {
+                    const next = currentIdx + step;
+
+                    if (next >= 0 && next < questions.length) {
+                        currentIdx = next;
+                        renderQuestion();
+                    }
+                }
+
+                function openPalette() {
+                    const grid = document.getElementById("palette-grid");
+                    grid .innerHTML = "";
+                    questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "palette-item";
+        if (userAnswers[idx] !== null) btn.classList.add("answered");
+        if (idx === currentIdx) btn.classList.add("current");
+        if (flagged[idx]) btn.classList.add("flagged");
+        btn.textContent = q.id;
+        btn.onclick = () => {
+        currentIdx = idx;
+        closeModal("palette-modal");
+        renderQuestion();
+        };
+        grid.appendChild(btn);
+        });
+                    openModal("palette-modal");
+                }
+
+                function openModal(id) {
+                    document .getElementById(id).classList.add("open");
+                }
+
+                function closeModal(id) {
+                    document .getElementById(id).classList.remove("open");
+                }
+
+                // Simple Scratchpad Calculator
+                function calcAppend(val) {
+                    document .getElementById("calc-input").value += val;
+                }
+
+                function calcClear() {
+                    document .getElementById("calc-input").value = "";
+                    document .getElementById("calc-result").textContent = "";
+                }
+
+                function calcEval() {
+                    try {
+                        const expr = document.getElementById("calc-input").value.replace(/^/g, "**");
+                        const res = Function('"use strict";return (' + expr + ')')();
+                        document .getElementById("calc-result").textContent = "= " + Number(res.toFixed(8));
+                    }
+
+                    catch {
+                        document .getElementById("calc-result").textContent = "Syntax Error";
+                    }
+                }
+
+                function confirmSubmit() {
+                    closeModal("palette-modal");
+                    const unanswered = userAnswers.filter(a => a === null).length;
+                    const msg = unanswered > 0 ? You have $
+
+                {
+                    unanswered
+                }
+
+                unanswered question(s). Submit SAT/Math Practice #2 now?
+                : "Are you ready to submit SAT/Math Practice #2 and generate your missed-questions report?";
+                if (confirm(msg)) {
+                    submitTest();
+                }
+
+                }
+
+                function isQuestionCorrect(q, ans) {
+                    if (ans === null || ans === undefined) return false;
+                    if (q.type === "mcq") return ans === q.correct;
+                    const cleaned = String(ans).replace(/\s+/g, "").toLowerCase();
+                    return q.correctAnswers.some(c => c.toLowerCase() === cleaned);
+                }
+
+                function formatTimestamp() {
+                    const now = new Date();
+                    const pad = n => String(n).padStart(2, "0");
+
+                    return $ {
+                        now .getFullYear()
+                    }
+
+                    -$ {
+                        pad(now.getMonth() + 1)
+                    }
+
+                    -$ {
+                        pad(now.getDate())
+                    }
+
+                    _$ {
+                        pad(now.getHours())
+                    }
+
+                    -$ {
+                        pad(now.getMinutes())
+                    }
+
+                    -$ {
+                        pad(now.getSeconds())
+                    }
+
+                    ;
+                }
+
+                function submitTest() {
+                    clearInterval(timerInterval);
+                    completionTimestamp = formatTimestamp();
+                    document .getElementById("test-workspace").style.display = "none";
+                    document .getElementById("exam-footer").style.display = "none";
+                    document .getElementById("results-view").style.display = "block";
+                    let correctCount = 0;
+                    lastWrongList = [];
+                    const letters = ["A", "B", "C", "D"];
+
+                    questions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const correct = isQuestionCorrect(q, ans);
+        if (correct) {
+        correctCount++;
+        } else {
+        const userStr = ans === null
+        ? "Unanswered"
+        : (q.type === "mcq" ? ${letters[ans]}: ${q.options[ans]} : ans);
+        const rightStr = q.type === "mcq"
+        ? ${letters[q.correct]}: ${q.options[q.correct]}
+        : q.correctAnswers[0];
+        lastWrongList.push({
+        number: q.id,
+        domain: q.domain,
+        stem: q.stem,
+        userAnswer: userStr,
+        correctAnswer: rightStr,
+        explanation: q.explanation
+        });
+        }
+        });
+                    const pct = Math.round((correctCount / questions.length) * 100);
+                    document.getElementById("final-score-text").textContent = $ {
+                        correctCount
+                    }
+
+                    / $ {
+                        questions .length
+                    }
+
+                    (${pct}%);
+                    document.getElementById("score-subtext").textContent =
+                    Completed on $ {
+                        completionTimestamp .replace("_", " at ").replace(/-/g, ":")
+                    }
+
+                    • $ {
+                        lastWrongList .length
+                    }
+
+                    Wrongly Answered;
+                    renderReviewList();
+                    // Automatically trigger download of wrongly answered questions file if any exist if (lastWrongList.length > 0)
+
+                {
+                    downloadWrongAnswers("txt");
+                }
+
+                }
+
+                function renderReviewList() {
+                    const container = document.getElementById("review-list");
+                    const heading = document.getElementById("review-heading");
+                    container .innerHTML = "";
+                    const letters = ["A", "B", "C", "D"];
+                    const itemsToShow = showAllInReview ? questions.map((q, idx) => ({
+        q,
+        idx,
+        correct: isQuestionCorrect(q, userAnswers[idx])
+        })) : lastWrongList.map(w => ({
+        q: questions[w.number - 1],
+        idx: w.number - 1,
+        correct: false
+        }));
+                    heading .textContent = showAllInReview ? All Questions Review (${questions.length}) : Wrongly Answered Questions (${lastWrongList.length});
+
+                    if (itemsToShow.length === 0) {
+                        container .innerHTML = <div class="review-card correct-card"><strong>Perfect Score !</strong> You answered all 20 questions accurately.</div>;
+                        return;
+                    }
+
+                    itemsToShow.forEach(({ q, idx, correct }) => {
+        const ans = userAnswers[idx];
+        const userStr = ans === null
+        ? "Unanswered"
+        : (q.type === "mcq" ? ${letters[ans]}) ${q.options[ans]} : ans);
+                    const rightStr = q.type === "mcq"
+                    ? $ {
+                        letters [q.correct]
+                    }
+
+                    ) $ {
+                        q .options[q.correct]
+                    }
+
+                    : q.correctAnswers[0];
+                    const card = document.createElement("div");
+                    card .className = "review-card" + (correct ? " correct-card" : "");
+                    card .innerHTML = ` Question #$
+
+                {
+                    q .id
+                }
+
+                • \( {
+                    q .domain
+                }
+
+                •\) {
+                    correct ? 'Correct' : 'Incorrect'
+                }
+
+                $ {
+                    q .stem
+                }
+
+                Your Answer: ) {
+                    userStr
+                }
+
+                Correct Answer: $ {
+                    rightStr
+                }
+
+                Explanation: $ {
+                    q .explanation
+                }
+
+                `;
+                container.appendChild(card);
+                }
+
+                );
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax .typesetPromise();
+                }
+
+                }
+
+                function toggleShowAllReview() {
+                    showAllInReview = !showAllInReview;
+                    document .getElementById("toggle-review-btn").textContent = showAllInReview ? "Show Wrongly Answered Only" : "Show All 20 Questions";
+                    renderReviewList();
+                }
+
+                function stripHtmlAndLatex(str) {
+                    return str .replace(/<br\s*/?>/gi, "\n") .replace(/<[^>]+>/g, "") .replace(/$$/g, "") .replace(/$/g, "");
+                }
+
+                function downloadWrongAnswers(format) {
+                    const ts = completionTimestamp || formatTimestamp();
+
+                    const baseFilename = SAT_Math_Practice_2_Wrong_Answers_$ {
+                        ts
+                    }
+
+                    ;
+
+                    if (format === "txt") {
+                        let lines = [ "============================================================",
+                        "SAT/Math Practice #2 — Wrongly Answered Questions Report",
+                        Timestamp: $ {
+                            ts
+                        }
+
+                        ,
+                        Total Missed: $ {
+                            lastWrongList .length
+                        }
+
+                        of $ {
+                            questions .length
+                        }
+
+                        , "============================================================\n" ];
+
+                        if (lastWrongList.length === 0) {
+                            lines .push("Congratulations! No questions were answered incorrectly.");
+                        }
+
+                        else {
+                            lastWrongList.forEach(item => {
+        lines.push(Question #${item.number} [${item.domain}]);
+        lines.push(Prompt:\n${stripHtmlAndLatex(item.stem)});
+        lines.push(Your Answer:    ${stripHtmlAndLatex(item.userAnswer)});
+        lines.push(Correct Answer: ${stripHtmlAndLatex(item.correctAnswer)});
+        lines.push(Explanation:    ${stripHtmlAndLatex(item.explanation)});
+        lines.push("------------------------------------------------------------\n");
+        });
+                        }
+
+                        triggerFileDownload(lines.join("\n"), \${baseFilename}.txt, "text/plain;charset=utf-8");
+                    }
+
+                    else {
+                        const htmlContent = ` SAT/Math Practice #2 — Missed Questions (${ts}) window.MathJax =
+
+                {
+                    tex: {
+                        inlineMath: [['\(', '\)']]
+                    }
+                }
+
+                ;</script >
+                </script >
+
+                body {
+                    font-family: system-ui, sans-serif;
+                    max-width: 820px;
+                    margin: 2rem auto;
+                    padding: 0 1rem;
+                    color: #111827;
+                    line-height: 1.6;
+                }
+
+                .item {
+                    border: 1px solid #d1d5db;
+                    border-left: 5px solid #dc2626;
+                    border-radius: 8px;
+                    padding: 1.25rem;
+                    margin-bottom: 1.25rem;
+                }
+
+                .meta {
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    color: #dc2626;
+                    text-transform: uppercase;
+                }
+
+                .exp {
+                    background: #f8fafc;
+                    padding: 0.75rem;
+                    border-radius: 6px;
+                    margin-top: 0.75rem;
+                }
+
+
+
+                SAT/Math Practice #2 — Wrongly Answered Questions
+                Generated: $ {
+                    ts
+                }
+
+                  |   Missed: \( {
+                    lastWrongList .length
+                }
+
+                /\) {
+                    questions .length
+                }
+
+                $ {
+                    lastWrongList.length === 0 ? "All 20 questions were answered correctly!" : lastWrongList.map(item => ` Question #\({item.number} —\){item.domain} ${item.stem} Your Answer: ${item.userAnswer} Correct Answer: ${item.correctAnswer} Explanation: ${item.explanation} ).join("")
+                }
+
+                </body > </html >;
+                triggerFileDownload(htmlContent, ${baseFilename}.html, "text/html;charset=utf-8");
+                }
+                }
+
+                function triggerFileDownload(content, filename, mimeType) {
+                    const blob = new Blob([content], { type: mimeType });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }
+
+                init();
+
+
+
+                ### Key Features Included
+                * **Authentic Digital SAT Interface**: Top sticky bar with a **35-minute countdown timer** (with Hide/Show toggle), dashed module divider, **Mark for Review** flag button, answer choice strikethrough (`✕`), built-in **Scientific Calculator**, and **SAT Reference Formula Sheet**.
+                * **Question Navigator Grid**: Click `Question X of 20 ▲` at the bottom to jump to any question and see answered, unanswered, and flagged statuses at a glance.
+                * **Automatic Timestamped Error Log**: Upon submitting, any missed questions are automatically exported to `SAT_Math_Practice_2_Wrong_Answers_YYYY-MM-DD_HH-MM-SS.txt`, with an optional button to download a formatted `.html` study sheet with rendered math equations.
+
+                <FollowUp >
+                If you'd like, let me know if you want:
+                * **SAT/Math Practice #3** focusing on specific weak areas (e.g., **trigonometry**, **quadratics**, or **student-produced response** questions)
+                * **Offline-only math formatting** (replacing the MathJax CDN script with pure Unicode/HTML superscripts so the file works with zero internet connection)
+                * **CSV export format** so you can import missed questions directly into Anki or Excel
+                </FollowUp >

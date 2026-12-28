@@ -1,0 +1,1052 @@
+﻿The previous outputs broke the HTML structure because markdown/HTML elements inside the body got stripped or corrupted (const wrongItems =;, missing <div id="testView">
+    , <div id="resultsView">
+        ,
+        <script>
+, </body>, </html>).
+Here is the complete, verified, single-file HTML5 document with clean markup and properly closed tags. Copy the entire code block below into SAT/English Practice #1.html and open it in your browser.
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>SAT English Practice #1 — High-Yield Simulator</title>
+              <style>
+                :root {
+                  --bg: #f4f6fb;
+                  --surface: #ffffff;
+                  --surface-2: #eef2f9;
+                  --ink: #131a2a;
+                  --muted: #5a667d;
+                  --accent: #1d4ed8;
+                  --accent-hover: #1e40af;
+                  --accent-soft: #dbeafe;
+                  --border: #d7dfec;
+                  --ok: #0f766e;
+                  --ok-soft: #ccfbf1;
+                  --bad: #b91c1c;
+                  --bad-soft: #fee2e2;
+                  --warn: #b45309;
+                  --warn-soft: #fef3c7;
+                  --radius: 12px;
+                  --shadow: 0 8px 24px rgba(19, 26, 42, 0.06);
+                }
+
+                * { box-sizing: border-box; }
+
+                body {
+                  margin: 0;
+                  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+                  background: var(--bg);
+                  color: var(--ink);
+                  line-height: 1.55;
+                }
+
+                .topbar {
+                  position: sticky;
+                  top: 0;
+                  z-index: 20;
+                  background: var(--surface);
+                  border-bottom: 1px solid var(--border);
+                  padding: 12px 20px;
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 12px;
+                }
+
+                .brand {
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  font-weight: 700;
+                  font-size: 1rem;
+                }
+
+                .brand-badge {
+                  background: var(--accent);
+                  color: #fff;
+                  font-size: 0.75rem;
+                  padding: 3px 8px;
+                  border-radius: 999px;
+                  letter-spacing: 0.04em;
+                }
+
+                .topbar-controls {
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  flex-wrap: wrap;
+                }
+
+                .timer {
+                  font-variant-numeric: tabular-nums;
+                  font-weight: 700;
+                  background: var(--surface-2);
+                  border: 1px solid var(--border);
+                  padding: 6px 12px;
+                  border-radius: 8px;
+                  font-size: 0.95rem;
+                }
+
+                .timer.low {
+                  background: var(--bad-soft);
+                  color: var(--bad);
+                  border-color: #fca5a5;
+                }
+
+                button {
+                  font: inherit;
+                  cursor: pointer;
+                  border: 1px solid var(--border);
+                  background: var(--surface);
+                  color: var(--ink);
+                  padding: 8px 14px;
+                  border-radius: 8px;
+                  font-weight: 600;
+                  transition: all 0.15s ease;
+                }
+
+                button:hover:not(:disabled) {
+                  background: var(--surface-2);
+                }
+
+                button.primary {
+                  background: var(--accent);
+                  color: #fff;
+                  border-color: var(--accent);
+                }
+
+                button.primary:hover:not(:disabled) {
+                  background: var(--accent-hover);
+                }
+
+                button.danger {
+                  background: var(--bad);
+                  color: #fff;
+                  border-color: var(--bad);
+                }
+
+                button:disabled {
+                  opacity: 0.45;
+                  cursor: not-allowed;
+                }
+
+                .container {
+                  max-width: 1180px;
+                  margin: 22px auto;
+                  padding: 0 18px 48px;
+                }
+
+                .concepts-card {
+                  background: var(--surface);
+                  border: 1px solid var(--border);
+                  border-radius: var(--radius);
+                  box-shadow: var(--shadow);
+                  margin-bottom: 20px;
+                  overflow: hidden;
+                }
+
+                .concepts-header {
+                  padding: 14px 18px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  cursor: pointer;
+                  background: linear-gradient(90deg, #f8faff, #eef3fc);
+                  font-weight: 700;
+                }
+
+                .concepts-grid {
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                  gap: 14px;
+                  padding: 16px 18px 20px;
+                  border-top: 1px solid var(--border);
+                }
+
+                .concept-box {
+                  background: var(--surface-2);
+                  border-radius: 10px;
+                  padding: 12px 14px;
+                  font-size: 0.9rem;
+                }
+
+                .concept-box h4 {
+                  margin: 0 0 6px;
+                  font-size: 0.92rem;
+                  color: var(--accent);
+                }
+
+                .concept-box ul {
+                  margin: 0;
+                  padding-left: 18px;
+                }
+
+                .workspace {
+                  display: grid;
+                  grid-template-columns: 1.15fr 1fr;
+                  gap: 18px;
+                  align-items: start;
+                }
+
+                @media (max-width: 880px) {
+                  .workspace {
+                    grid-template-columns: 1fr;
+                  }
+                }
+
+                .panel {
+                  background: var(--surface);
+                  border: 1px solid var(--border);
+                  border-radius: var(--radius);
+                  box-shadow: var(--shadow);
+                  padding: 22px;
+                }
+
+                .meta-row {
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 8px;
+                  margin-bottom: 14px;
+                  padding-bottom: 12px;
+                  border-bottom: 1px solid var(--border);
+                }
+
+                .pill {
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 6px;
+                  font-size: 0.8rem;
+                  font-weight: 700;
+                  padding: 4px 10px;
+                  border-radius: 999px;
+                  background: var(--accent-soft);
+                  color: var(--accent);
+                }
+
+                .pill.domain {
+                  background: var(--surface-2);
+                  color: var(--muted);
+                }
+
+                .passage {
+                  font-size: 1.02rem;
+                  color: var(--ink);
+                  white-space: pre-line;
+                }
+
+                .table-wrap {
+                  margin-top: 14px;
+                  overflow-x: auto;
+                }
+
+                table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  font-size: 0.88rem;
+                }
+
+                th, td {
+                  border: 1px solid var(--border);
+                  padding: 7px 10px;
+                  text-align: left;
+                }
+
+                th {
+                  background: var(--surface-2);
+                  font-weight: 700;
+                }
+
+                .prompt {
+                  font-weight: 600;
+                  margin-bottom: 14px;
+                  font-size: 1rem;
+                }
+
+                .choices {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+                }
+
+                .choice {
+                  display: flex;
+                  align-items: flex-start;
+                  gap: 10px;
+                  padding: 12px 14px;
+                  border: 1.5px solid var(--border);
+                  border-radius: 10px;
+                  background: var(--surface);
+                  cursor: pointer;
+                  transition: all 0.14s ease;
+                }
+
+                .choice:hover {
+                  border-color: var(--accent);
+                  background: #f8faff;
+                }
+
+                .choice.selected {
+                  border-color: var(--accent);
+                  background: var(--accent-soft);
+                }
+
+                .choice.eliminated {
+                  opacity: 0.45;
+                  text-decoration: line-through;
+                }
+
+                .choice-letter {
+                  width: 26px;
+                  height: 26px;
+                  flex-shrink: 0;
+                  border-radius: 7px;
+                  display: grid;
+                  place-items: center;
+                  font-weight: 700;
+                  font-size: 0.85rem;
+                  background: var(--surface-2);
+                  border: 1px solid var(--border);
+                }
+
+                .choice.selected .choice-letter {
+                  background: var(--accent);
+                  color: #fff;
+                  border-color: var(--accent);
+                }
+
+                .choice-actions {
+                  margin-left: auto;
+                  font-size: 0.75rem;
+                  color: var(--muted);
+                  padding: 2px 6px;
+                  border-radius: 6px;
+                  border: 1px solid transparent;
+                }
+
+                .choice-actions:hover {
+                  border-color: var(--border);
+                  background: var(--surface);
+                }
+
+                .footer-nav {
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-top: 18px;
+                  padding-top: 14px;
+                  border-top: 1px solid var(--border);
+                  gap: 10px;
+                  flex-wrap: wrap;
+                }
+
+                .nav-card {
+                  margin-top: 18px;
+                  background: var(--surface);
+                  border: 1px solid var(--border);
+                  border-radius: var(--radius);
+                  padding: 16px 18px;
+                  box-shadow: var(--shadow);
+                }
+
+                .nav-grid {
+                  display: grid;
+                  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+                  gap: 8px;
+                  margin-top: 10px;
+                }
+
+                .nav-btn {
+                  padding: 8px 0;
+                  font-size: 0.86rem;
+                  position: relative;
+                }
+
+                .nav-btn.current {
+                  outline: 2px solid var(--accent);
+                  outline-offset: 1px;
+                }
+
+                .nav-btn.answered {
+                  background: var(--accent-soft);
+                  border-color: #93c5fd;
+                  color: var(--accent);
+                }
+
+                .nav-btn.flagged::after {
+                  content: "★";
+                  position: absolute;
+                  top: -6px;
+                  right: -3px;
+                  font-size: 0.72rem;
+                  color: var(--warn);
+                }
+
+                .results {
+                  background: var(--surface);
+                  border: 1px solid var(--border);
+                  border-radius: var(--radius);
+                  box-shadow: var(--shadow);
+                  padding: 26px;
+                }
+
+                .stats {
+                  display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+                  gap: 12px;
+                  margin: 18px 0 22px;
+                }
+
+                .stat {
+                  background: var(--surface-2);
+                  border-radius: 10px;
+                  padding: 14px;
+                }
+
+                .stat .num {
+                  font-size: 1.6rem;
+                  font-weight: 800;
+                }
+
+                .wrong-item {
+                  border: 1px solid #fecaca;
+                  background: #fffafa;
+                  border-radius: 10px;
+                  padding: 16px;
+                  margin-bottom: 14px;
+                }
+
+                .wrong-item .q-head {
+                  font-weight: 700;
+                  color: var(--bad);
+                  margin-bottom: 6px;
+                }
+
+                .badge-ok {
+                  background: var(--ok-soft);
+                  color: var(--ok);
+                  padding: 2px 8px;
+                  border-radius: 6px;
+                  font-weight: 700;
+                  font-size: 0.82rem;
+                }
+
+                .badge-bad {
+                  background: var(--bad-soft);
+                  color: var(--bad);
+                  padding: 2px 8px;
+                  border-radius: 6px;
+                  font-weight: 700;
+                  font-size: 0.82rem;
+                }
+
+                .export-status {
+                  margin-top: 10px;
+                  font-size: 0.9rem;
+                  color: var(--ok);
+                  font-weight: 600;
+                }
+
+                .hidden { display: none !important; }
+              </style>
+</head>
+<body>
+              <header class="topbar">
+                <div class="brand">
+                  <span>SAT English Practice #1</span>
+                  <span class="brand-badge">HIGH-YIELD 20Q</span>
+                </div>
+                <div class="topbar-controls">
+                  <div id="timer" class="timer">22:00</div>
+                  <button id="toggleConceptsBtn" type="button">Concept Summary</button>
+                  <button id="flagBtn" type="button">Mark for Review</button>
+                  <button id="finishBtn" class="danger" type="button">End Test &amp; Export Wrong</button>
+                </div>
+              </header>
+
+              <main class="container">
+                <section id="conceptsPanel" class="concepts-card">
+                  <div id="conceptsHeader" class="concepts-header">
+                    <span>High-Yield Digital SAT Reading &amp; Writing Concepts</span>
+Use code with caution.
+Hide ▲
+
+
+
+Information & Ideas
+• Match claims strictly to stated premises; avoid outside extrapolation.
+• On quantitative evidence, verify both direction and exact category/unit.
+• For inferences, pick the narrowest statement forced by the text.
+Craft & Structure
+• Plug context clues back into Words in Context; watch register & nuance.
+• Identify rhetorical roles (concession, qualification, refutation, illustration).
+• On cross-text items, map exact agreement vs. tension between scholars.
+Expression of Ideas
+• Rhetorical synthesis: satisfy every constraint in the prompt.
+• Transitions: test logic first (contrast, cause, concession, elaboration).
+Standard English Conventions
+• Sentence boundaries: no comma splices or fused clauses; use periods, semicolons, or FANBOYS + comma.
+• Agreement & modifiers: locate true head nouns; keep participles adjacent to their subjects.
+Question 1 of 20
+Domain
+
+
+
+Skill
+
+
+
+
+← Previous
+Clear Answer
+Next →
+Question Navigator
+Right-click or click "Hide" on a choice to eliminate it · ★ = Flagged
+
+
+Test Complete — Wrong-Answer Diagnostic
+Review missed items below. A timestamped report is generated automatically on submission.
+Download Wrong Answers File
+Copy Report
+Retake Test
+
+Score
+0/20
+
+
+Accuracy
+0%
+
+
+Wrong / Omitted
+0
+
+
+Time Used
+00:00
+
+Wrongly Answered & Omitted Questions
+
+const QUESTIONS = [
+{
+id: 1, domain: "Craft and Structure", skill: "Words in Context",
+passage: "Although early critiques dismissed Vera Cruz’s urban murals as merely ______ decoration, later architectural historians recognized that their geometric sightlines actively reoriented pedestrian traffic across crowded plazas.",
+prompt: "Which choice completes the text with the most logical and precise word or phrase?",
+choices: ["ephemeral", "ornamental", "didactic", "clandestine"],
+answer: 1,
+explanation: "'Ornamental' contrasts directly with 'actively reoriented pedestrian traffic,' framing the early critique as viewing the murals as purely decorative rather than functional."
+},
+{
+id: 2, domain: "Information and Ideas", skill: "Command of Evidence: Quantitative",
+passage: "A botanist tracked seed germination across four soil salinity levels over 14 days, hypothesizing that moderate salinity would accelerate early sprouting without reducing final viability.",
+table: {
+headers: ["Salinity (dS/m)", "Day-5 Sprouts (%)", "Day-14 Viability (%)"],
+rows: [
+["0.5 (Control)", "42%", "94%"],
+["2.0", "58%", "93%"],
+["4.0", "51%", "81%"],
+["8.0", "19%", "52%"]
+]
+},
+prompt: "Which choice best describes data from the table that support the botanist’s hypothesis?",
+choices: [
+"At 2.0 dS/m, Day-5 sprouts rose to 58% while Day-14 viability remained 93%, nearly matching the control.",
+"At 4.0 dS/m, Day-5 sprouts exceeded the control, yet Day-14 viability dropped to 81%.",
+"At 8.0 dS/m, germination fell sharply on both Day 5 and Day 14.",
+"Across all levels, higher salinity consistently increased early sprouting."
+],
+answer: 0,
+explanation: "Only 2.0 dS/m shows both higher early sprouting (58% vs. 42%) and virtually unchanged final viability (93% vs. 94%)."
+},
+{
+id: 3, domain: "Standard English Conventions", skill: "Boundaries",
+passage: "Marine acoustic buoys recorded a 30% drop in low-frequency vessel noise during the shipping reroute ______ humpback whale vocalizations expanded into previously masked frequency bands.",
+prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+choices: [
+"and, consequently,",
+"consequently,",
+"; consequently,",
+"consequently;"
+],
+answer: 2,
+explanation: "Two independent clauses are joined; a semicolon followed by a conjunctive adverb and comma ('; consequently,') is grammatically valid."
+},
+{
+id: 4, domain: "Expression of Ideas", skill: "Transitions",
+passage: "Lithium-iron-phosphate batteries degrade more slowly under thermal stress than nickel-manganese-cobalt cells. ______, their lower gravimetric energy density limits their use in long-haul electric aviation.",
+prompt: "Which choice completes the text with the most logical transition?",
+choices: ["Accordingly", "Nevertheless", "Similarly", "In addition"],
+answer: 1,
+explanation: "The second sentence introduces a drawback that counterbalances the first sentence's advantage, requiring a concessive/contrastive transition ('Nevertheless')."
+},
+{
+id: 5, domain: "Information and Ideas", skill: "Inferences",
+passage: "In many arid basins, groundwater pumping initially boosts crop yields by buffering rainfall deficits. Over decades, however, falling water tables force farmers to deepen wells—an expense that smallholders often absorb by shifting from high-labor orchards to lower-value grains, even when regional irrigation subsidies remain unchanged.",
+prompt: "Which choice most logically completes the text?",
+choices: [
+"Subsidies alone are insufficient to prevent long-term shifts in cropping patterns when extraction costs rise.",
+"Orchards always consume more water per hectare than grains in arid basins.",
+"Smallholders abandon agriculture entirely once wells exceed legal depth limits.",
+"Rainfall deficits have no measurable effect on grain profitability."
+],
+answer: 0,
+explanation: "The passage explicitly notes that shifts to lower-value grains occur 'even when regional irrigation subsidies remain unchanged.'"
+},
+{
+id: 6, domain: "Craft and Structure", skill: "Cross-Text Connections",
+passage: "Text 1: Archaeologist Kenji Sato argues that obsidian blades found in coastal shell middens prove long-distance maritime trade existed by 4500 BCE.\nText 2: Geologist Elena Morales notes that identical volcanic glass outcrops occur in inland river canyons less than 40 kilometers from several middens, cautioning that local procurement must be ruled out before inferring trade.",
+prompt: "How would Morales most likely respond to Sato’s argument in Text 1?",
+choices: [
+"By contending that Sato’s dating of the shell middens is mathematically flawed",
+"By arguing that proximity to inland sources weakens the claim that maritime trade is necessary to explain the blades",
+"By agreeing that coastal communities lacked tools to harvest marine resources",
+"By claiming that obsidian artifacts cannot be chemically sourced"
+],
+answer: 1,
+explanation: "Morales highlights nearby inland outcrops that could explain the obsidian without invoking long-distance maritime trade."
+},
+{
+id: 7, domain: "Standard English Conventions", skill: "Form, Structure, and Sense",
+passage: "Designed to withstand subzero gusts on exposed ridges, ______.",
+prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+choices: [
+"the observatory’s titanium dome rotates on heated ball bearings",
+"heated ball bearings allow the observatory’s titanium dome to rotate",
+"engineers mounted the observatory’s titanium dome on heated ball bearings",
+"rotation of the observatory’s titanium dome relies on heated ball bearings"
+],
+answer: 0,
+explanation: "The opening participial phrase modifies 'the observatory’s titanium dome,' which must immediately follow the comma."
+},
+{
+id: 8, domain: "Expression of Ideas", skill: "Rhetorical Synthesis",
+passage: "While researching archival maps, a student noted these facts:\n• The 1892 survey omitted several informal rail sidings.\n• Freight manifests from 1893 list grain shipments originating at those sidings.\n• Historians sometimes treat municipal surveys as exhaustive inventories of active transit.",
+prompt: "The student wants to challenge a methodological assumption using evidence from the notes. Which choice best accomplishes this goal?",
+choices: [
+"Municipal surveys from 1892 were drawn before rail networks expanded in 1893.",
+"Treating municipal surveys as exhaustive inventories can mislead researchers, as 1893 freight manifests record grain shipments from rail sidings omitted by the 1892 survey.",
+"Grain shipments in 1893 relied heavily on informal rail sidings.",
+"Archival maps preserve historical boundaries more reliably than freight manifests."
+],
+answer: 1,
+explanation: "Directly challenges the assumption ('exhaustive inventories') using the specific contrast between the 1892 survey and 1893 manifests."
+},
+{
+id: 9, domain: "Craft and Structure", skill: "Text Structure and Purpose",
+passage: "Biologists once assumed coral bleaching was strictly a symptom of acute thermal stress. Recent field surveys complicate that picture: reefs exposed to chronic agricultural runoff bleached at lower temperatures than pristine reefs nearby. Yet when runoff was curtailed without lowering water temperatures, recovery rates still varied sharply by coral species.",
+prompt: "Which choice best describes the overall structure of the text?",
+choices: [
+"It states a hypothesis, rejects it with a single experiment, and proposes a replacement theory.",
+"It presents a conventional view, introduces a modifying factor, and notes a remaining limit to intervention.",
+"It compares two competing conservation budgets and recommends the less costly option.",
+"It defines a technical term and traces its etymology across scientific disciplines."
+],
+answer: 1,
+explanation: "Conventional view (thermal stress) -> modifying factor (runoff) -> remaining limit ('recovery rates still varied sharply')."
+},
+{
+id: 10, domain: "Standard English Conventions", skill: "Boundaries",
+passage: "The committee’s report—which synthesized twelve years of estuary monitoring, ______ was published without its raw sensor appendices.",
+prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+choices: [
+"water-quality modeling, and economic forecasts",
+"water-quality modeling, and economic forecasts—",
+"water-quality modeling and economic forecasts—",
+"water-quality modeling and economic forecasts,"
+],
+answer: 2,
+explanation: "The em-dash pair ('The committee’s report—...—was published') must close with a matching em-dash."
+},
+{
+id: 11, domain: "Information and Ideas", skill: "Command of Evidence: Textual",
+passage: "In her 1978 essay on civic acoustics, Nadia Okafor argues that municipal ordinances rarely protect quietness as a public good; instead, they regulate sound primarily to prevent nuisance litigation between adjacent property owners.",
+prompt: "Which quotation from Okafor’s essay would best support the claim in the text?",
+choices: [
+"“Decibel ceilings are drafted with an eye toward courtroom defensibility rather than neighborhood serenity.”",
+"“Church bells and harbor foghorns have anchored coastal calendars for centuries.”",
+"“Modern headphones allow commuters to curate their own soundscapes.”",
+"“Urban parks feel quieter when bordered by dense evergreen hedges.”"
+],
+answer: 0,
+explanation: "Captures the legal/litigation framing ('courtroom defensibility') over quietness itself ('neighborhood serenity')."
+},
+{
+id: 12, domain: "Craft and Structure", skill: "Words in Context",
+passage: "Rather than ______ the ambiguity of the treaty’s transit clause, the arbitration panel codified explicit definitions for every contested term.",
+prompt: "Which choice completes the text with the most logical and precise word or phrase?",
+choices: ["perpetuating", "corroborating", "expediting", "reconciling"],
+answer: 0,
+explanation: "'Rather than' sets up an antonymous action to codifying explicit definitions: leaving ambiguity in place ('perpetuating')."
+},
+{
+id: 13, domain: "Standard English Conventions", skill: "Form, Structure, and Sense",
+passage: "Neither the archival photographs nor the curator’s field notebook ______ whether the fresco was repainted before 1910.",
+prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+choices: ["confirm", "confirms", "are confirming", "have confirmed"],
+answer: 1,
+explanation: "With 'neither...nor,' the verb agrees with the nearer subject ('field notebook' -> singular 'confirms')."
+},
+{
+id: 14, domain: "Expression of Ideas", skill: "Transitions",
+passage: "Direct-air-capture plants can remove carbon dioxide regardless of local land-use history. ______, their current electricity demands make large-scale deployment cost-prohibitive in grids reliant on fossil fuels.",
+prompt: "Which choice completes the text with the most logical transition?",
+choices: ["Consequently", "That said", "For instance", "Likewise"],
+answer: 1,
+explanation: "'That said' signals a countervailing limitation after noting a structural advantage."
+},
+{
+id: 15, domain: "Information and Ideas", skill: "Central Ideas and Details",
+passage: "Although librarians often measure circulation by checkout counts, digital lending platforms track 'holds-to-copies ratios' to decide when to buy additional licenses. A title with modest checkouts can still generate high wait times if patrons borrow it slowly or renew it repeatedly.",
+prompt: "What is the main idea of the text?",
+choices: [
+"Digital lending platforms should abandon checkout counts entirely.",
+"Wait times in digital libraries depend on borrowing duration as well as raw demand, making holds-to-copies ratios informative.",
+"Patrons prefer physical books whenever wait times exceed two weeks.",
+"License fees are the primary reason libraries restrict renewals."
+],
+answer: 1,
+explanation: "Summarizes both the mechanism (holds-to-copies ratios) and why checkout counts alone can miss bottlenecks."
+},
+{
+id: 16, domain: "Craft and Structure", skill: "Cross-Text Connections",
+passage: "Text 1: Economists studying ride-hailing surges often attribute driver shortages to commuters’ inelastic peak-hour demand.\nText 2: Behavioral researcher Tariq Al-Mansoor shows that many drivers log off early during rainstorms—precisely when fares spike—because wet-road fatigue outweighs marginal earnings.",
+prompt: "Based on the texts, Al-Mansoor’s finding primarily complicates which aspect of the view in Text 1?",
+choices: [
+"The assumption that commuters travel during peak hours",
+"The premise that surge pricing automatically draws maximum supply onto the road",
+"The observation that rainstorms affect visibility",
+"The claim that ride-hailing fares fluctuate"
+],
+answer: 1,
+explanation: "Demonstrates that price spikes do not guarantee higher driver supply when fatigue deters drivers."
+},
+{
+id: 17, domain: "Standard English Conventions", skill: "Boundaries",
+passage: "The telescope’s spectrograph isolates faint emission lines, ______ astronomers to infer atmospheric metallicity from a single transit.",
+prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+choices: ["enabling", "it enables", "and it enables", "which enable"],
+answer: 0,
+explanation: "A participial clause ('enabling...') correctly attaches to the preceding clause after a comma without creating a comma splice."
+},
+{
+id: 18, domain: "Expression of Ideas", skill: "Rhetorical Synthesis",
+passage: "While compiling notes on ceramic glaze chemistry, a student recorded:\n• Wood-ash glazes melt unevenly unless kiln cooling is gradual.\n• Rapid cooling produces micro-fractures known as crazing.\n• Potters sometimes deliberately induce crazing to highlight surface crackle.",
+prompt: "Which choice best uses the notes to explain why crazing is not always considered a defect?",
+choices: [
+"Gradual kiln cooling prevents wood-ash glazes from melting unevenly.",
+"Although crazing results from rapid cooling, potters sometimes intentionally trigger it for its decorative crackle.",
+"Wood-ash glazes require higher kiln temperatures than synthetic glazes.",
+"Micro-fractures weaken ceramic vessels exposed to thermal shock."
+],
+answer: 1,
+explanation: "Directly addresses why crazing isn't always a defect by citing intentional aesthetic use."
+},
+{
+id: 19, domain: "Information and Ideas", skill: "Inferences",
+passage: "Double-blind clinical trials reduce expectancy bias by concealing treatment assignments from both participants and evaluators. In surgical studies, however, sham procedures raise ethical objections, so researchers frequently compare a new surgery against standard care—a design that preserves ethics but can inflate perceived benefits if patients strongly favor novelty.",
+prompt: "Which inference is best supported by the text?",
+choices: [
+"Surgical trials comparing new operations with standard care may require extra caution when interpreting patient-reported outcomes.",
+"Sham surgeries are legally prohibited in all jurisdictions.",
+"Standard care always outperforms novel surgical techniques in long-term trials.",
+"Evaluators in surgical trials cannot remain blinded to patient demographics."
+],
+answer: 0,
+explanation: "Follows directly from the possibility that perceived benefits can be inflated when patients favor novelty."
+},
+{
+id: 20, domain: "Standard English Conventions", skill: "Form, Structure, and Sense",
+passage: "Museum conservators restored the seventeenth-century ledger’s margins, ______ had been darkened by iron-gall ink migration.",
+prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?",
+choices: ["which", "that", "what", "who"],
+answer: 0,
+explanation: "Nonrestrictive relative clause modifying 'margins' requires 'which' after a comma (not 'that')."
+}
+];
+const TOTAL_SECONDS = 22 * 60;
+let currentIdx = 0;
+let answers = Array(QUESTIONS.length).fill(null);
+let flagged = Array(QUESTIONS.length).fill(false);
+let eliminated = QUESTIONS.map(() => new Set());
+let secondsLeft = TOTAL_SECONDS;
+let timerId = null;
+let finished = false;
+let lastReportText = "";
+let lastFilename = "";
+const els = {
+timer: document.getElementById("timer"),
+conceptsHeader: document.getElementById("conceptsHeader"),
+conceptsBody: document.getElementById("conceptsBody"),
+conceptsChevron: document.getElementById("conceptsChevron"),
+toggleConceptsBtn: document.getElementById("toggleConceptsBtn"),
+flagBtn: document.getElementById("flagBtn"),
+finishBtn: document.getElementById("finishBtn"),
+testView: document.getElementById("testView"),
+resultsView: document.getElementById("resultsView"),
+qNumBadge: document.getElementById("qNumBadge"),
+domainBadge: document.getElementById("domainBadge"),
+skillBadge: document.getElementById("skillBadge"),
+passage: document.getElementById("passage"),
+tableContainer: document.getElementById("tableContainer"),
+prompt: document.getElementById("prompt"),
+choices: document.getElementById("choices"),
+prevBtn: document.getElementById("prevBtn"),
+nextBtn: document.getElementById("nextBtn"),
+clearBtn: document.getElementById("clearBtn"),
+navGrid: document.getElementById("navGrid"),
+scoreStat: document.getElementById("scoreStat"),
+accStat: document.getElementById("accStat"),
+wrongStat: document.getElementById("wrongStat"),
+timeStat: document.getElementById("timeStat"),
+wrongList: document.getElementById("wrongList"),
+exportStatus: document.getElementById("exportStatus"),
+downloadWrongBtn: document.getElementById("downloadWrongBtn"),
+copyWrongBtn: document.getElementById("copyWrongBtn"),
+retakeBtn: document.getElementById("retakeBtn")
+};
+function formatClock(sec) {
+const m = Math.floor(sec / 60);
+const s = sec % 60;
+return ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")};
+}
+function timestampSlug() {
+const d = new Date();
+const pad = (n) => String(n).padStart(2, "0");
+return ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())};
+}
+function renderTable(table) {
+if (!table) {
+els.tableContainer.classList.add("hidden");
+els.tableContainer.innerHTML = "";
+return;
+}
+const ths = table.headers.map(h => <th>${h}</th>).join("");
+const trs = table.rows.map(r => <tr>${r.map(c => ${c}).join("")}</tr>).join("");
+els.tableContainer.innerHTML = <table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>;
+els.tableContainer.classList.remove("hidden");
+}
+function renderQuestion() {
+const q = QUESTIONS[currentIdx];
+els.qNumBadge.textContent = Question ${currentIdx + 1} of ${QUESTIONS.length};
+els.domainBadge.textContent = q.domain;
+els.skillBadge.textContent = q.skill;
+els.passage.textContent = q.passage;
+renderTable(q.table);
+els.prompt.textContent = q.prompt;
+els.flagBtn.textContent = flagged[currentIdx] ? "★ Flagged" : "Mark for Review";
+els.prevBtn.disabled = currentIdx === 0;
+els.nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? "Review & Finish" : "Next →";
+const letters = ["A", "B", "C", "D"];
+els.choices.innerHTML = "";
+q.choices.forEach((text, idx) => {
+const div = document.createElement("div");
+const isSelected = answers[currentIdx] === idx;
+const isElim = eliminated[currentIdx].has(idx);
+div.className = choice${isSelected ? " selected" : ""}${isElim ? " eliminated" : ""};
+div.innerHTML = <span class="choice-letter">${letters[idx]}</span><span>${text}</span><button type="button" class="choice-actions" title="Eliminate choice">${isElim ? "Restore" : "Hide"}</button>;
+div.addEventListener("click", (e) => {
+if (e.target.classList.contains("choice-actions")) return;
+if (eliminated[currentIdx].has(idx)) eliminated[currentIdx].delete(idx);
+answers[currentIdx] = answers[currentIdx] === idx ? null : idx;
+renderQuestion();
+renderNav();
+});
+div.addEventListener("contextmenu", (e) => {
+e.preventDefault();
+toggleEliminate(idx);
+});
+div.querySelector(".choice-actions").addEventListener("click", (e) => {
+e.stopPropagation();
+toggleEliminate(idx);
+});
+els.choices.appendChild(div);
+});
+}
+function toggleEliminate(idx) {
+if (eliminated[currentIdx].has(idx)) {
+eliminated[currentIdx].delete(idx);
+} else {
+eliminated[currentIdx].add(idx);
+if (answers[currentIdx] === idx) answers[currentIdx] = null;
+}
+renderQuestion();
+renderNav();
+}
+function renderNav() {
+els.navGrid.innerHTML = "";
+QUESTIONS.forEach((q, idx) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "nav-btn";
+if (idx === currentIdx) btn.classList.add("current");
+if (answers[idx] !== null) btn.classList.add("answered");
+if (flagged[idx]) btn.classList.add("flagged");
+btn.textContent = idx + 1;
+btn.addEventListener("click", () => {
+currentIdx = idx;
+renderQuestion();
+renderNav();
+});
+els.navGrid.appendChild(btn);
+});
+}
+function buildWrongReport(wrongItems, correctCount, elapsedSec) {
+const ts = new Date().toISOString();
+const lines = [
+"SAT English Practice #1 — Wrong Answers Report",
+Generated: ${ts},
+Score: ${correctCount}/${QUESTIONS.length} (${Math.round((correctCount / QUESTIONS.length) * 100)}%),
+Time Used: ${formatClock(elapsedSec)},
+Missed/Omitted Count: ${wrongItems.length},
+"============================================================",
+""
+];
+const letters = ["A", "B", "C", "D"];
+wrongItems.forEach((item) => {
+const { q, userAnswer } = item;
+lines.push(Q${q.id} [${q.domain} — ${q.skill}]);
+lines.push(Your Answer: ${userAnswer === null ? "OMITTED" : ${letters[userAnswer]}. ${q.choices[userAnswer]}});
+lines.push(Correct Answer: ${letters[q.answer]}. ${q.choices[q.answer]});
+lines.push(Explanation: ${q.explanation});
+lines.push("------------------------------------------------------------");
+});
+return lines.join("\n");
+}
+function downloadReport(content, filename) {
+const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+a.remove();
+URL.revokeObjectURL(url);
+}
+function finishTest(autoDownload = true) {
+if (finished) return;
+finished = true;
+clearInterval(timerId);
+const elapsedSec = TOTAL_SECONDS - secondsLeft;
+const letters = ["A", "B", "C", "D"];
+let correctCount = 0;
+const wrongItems = [];
+QUESTIONS.forEach((q, idx) => {
+if (answers[idx] === q.answer) {
+correctCount++;
+} else {
+wrongItems.push({ q, userAnswer: answers[idx] });
+}
+});
+els.scoreStat.textContent = ${correctCount}/${QUESTIONS.length};
+els.accStat.textContent = ${Math.round((correctCount / QUESTIONS.length) * 100)}%;
+els.wrongStat.textContent = String(wrongItems.length);
+els.timeStat.textContent = formatClock(elapsedSec);
+if (wrongItems.length === 0) {
+els.wrongList.innerHTML = <p><span class="badge-ok">Perfect Score</span> No wrongly answered or omitted questions.</p>;
+} else {
+els.wrongList.innerHTML = wrongItems.map(({ q, userAnswer }) => `
+
+Q${q.id} · ${q.domain} (${q.skill})
+${q.prompt}
+Your Answer: ${userAnswer === null ? "Omitted" : ${letters[userAnswer]}. ${q.choices[userAnswer]}}
+Correct: ${letters[q.answer]}. ${q.choices[q.answer]}
+Why: ${q.explanation}
+`).join("");
+}
+lastFilename = English_Practice_1_Wrong_Answers_${timestampSlug()}.txt;
+lastReportText = buildWrongReport(wrongItems, correctCount, elapsedSec);
+els.testView.classList.add("hidden");
+els.resultsView.classList.remove("hidden");
+if (autoDownload) {
+downloadReport(lastReportText, lastFilename);
+els.exportStatus.textContent = Saved wrong-answers report: ${lastFilename};
+}
+}
+function startTimer() {
+clearInterval(timerId);
+timerId = setInterval(() => {
+secondsLeft = Math.max(0, secondsLeft - 1);
+els.timer.textContent = formatClock(secondsLeft);
+els.timer.classList.toggle("low", secondsLeft <= 120);
+if (secondsLeft === 0) finishTest(true);
+}, 1000);
+}
+function toggleConcepts() {
+const hidden = els.conceptsBody.classList.toggle("hidden");
+els.conceptsChevron.textContent = hidden ? "Show ▼" : "Hide ▲";
+}
+els.conceptsHeader.addEventListener("click", toggleConcepts);
+els.toggleConceptsBtn.addEventListener("click", toggleConcepts);
+els.flagBtn.addEventListener("click", () => {
+flagged[currentIdx] = !flagged[currentIdx];
+renderQuestion();
+renderNav();
+});
+els.prevBtn.addEventListener("click", () => {
+if (currentIdx > 0) {
+currentIdx--;
+renderQuestion();
+renderNav();
+}
+});
+els.nextBtn.addEventListener("click", () => {
+if (currentIdx < QUESTIONS.length - 1) {
+currentIdx++;
+renderQuestion();
+renderNav();
+} else {
+finishTest(true);
+}
+});
+els.clearBtn.addEventListener("click", () => {
+answers[currentIdx] = null;
+renderQuestion();
+renderNav();
+});
+els.finishBtn.addEventListener("click", () => finishTest(true));
+els.downloadWrongBtn.addEventListener("click", () => {
+if (!lastReportText) return;
+const freshName = English_Practice_1_Wrong_Answers_${timestampSlug()}.txt;
+downloadReport(lastReportText, freshName);
+els.exportStatus.textContent = Downloaded: ${freshName};
+});
+els.copyWrongBtn.addEventListener("click", async () => {
+if (!lastReportText) return;
+try {
+await navigator.clipboard.writeText(lastReportText);
+els.exportStatus.textContent = "Report copied to clipboard.";
+} catch {
+els.exportStatus.textContent = "Clipboard blocked; use Download Wrong Answers File.";
+}
+});
+els.retakeBtn.addEventListener("click", () => {
+currentIdx = 0;
+answers = Array(QUESTIONS.length).fill(null);
+flagged = Array(QUESTIONS.length).fill(false);
+eliminated = QUESTIONS.map(() => new Set());
+secondsLeft = TOTAL_SECONDS;
+finished = false;
+els.timer.textContent = formatClock(secondsLeft);
+els.timer.classList.remove("low");
+els.resultsView.classList.add("hidden");
+els.testView.classList.remove("hidden");
+renderQuestion();
+renderNav();
+startTimer();
+});
+renderQuestion();
+renderNav();
+startTimer();
+
+
+
+<FollowUp>
+If you'd like to build **English Practice #2** next, let me know:
+* **Specific SAT Reading & Writing skills** to emphasize (e.g., **Transitions**, **Boundaries**, or **Cross-Text Connections**)
+* **Preferred export file type** (**.txt**, **.csv**, or **.json**) so I can format the wrong-answer report to match your study workflow
+</FollowUp>

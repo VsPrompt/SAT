@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT English Practice #1</title>
+<style>
+:root{--ink:#16203a;--blue:#2f48c4;--paper:#fff;--wash:#eef1f8;--line:#c9cfe0;--flag:#b3261e;--ok:#17704a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 20px}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.hide{display:none!important}
+.page{max-width:760px;margin:auto;padding:40px 20px}
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+input{width:100%;padding:12px;border:1px solid var(--ink);border-radius:6px;margin:6px 0 16px}
+#test{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;background:var(--wash)}
+header{border-bottom:3px dashed var(--ink)}footer{border-top:3px dashed var(--ink)}
+#clock{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+#clock.low{color:var(--flag)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+section{overflow:auto;padding:28px 32px}
+#passage{font:18px/1.75 Georgia,serif;white-space:pre-line;border-right:5px solid var(--line)}
+table{border-collapse:collapse;white-space:normal;font-size:15px}td,th{border:1px solid var(--ink);padding:5px 10px}
+.bar{display:flex;align-items:center;gap:12px;background:var(--wash);padding:4px}
+.num{background:var(--ink);color:#fff;font-weight:700;padding:4px 12px}
+.bar button{border:0;background:none;padding:4px 8px}
+.bar .on{color:var(--flag);font-weight:700}
+#stem{font-family:Georgia,serif;font-size:18px}
+.row{display:flex;gap:8px;margin:12px 0}
+.choice{flex:1;text-align:left;border-radius:10px;padding:13px 16px;font-family:Georgia,serif}
+.choice.sel{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);background:var(--wash)}
+.choice.out{text-decoration:line-through;opacity:.45}
+.x{border-color:var(--line);padding:4px 10px;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:10px;margin:20px 0}
+#grid button{border-radius:4px;border-style:dashed;padding:9px 0}
+#grid button.done{background:var(--blue);color:#fff;border-style:solid}
+#grid button.flag{border:3px solid var(--flag)}
+.score{font:700 3.5rem Georgia,serif;margin:0}
+article{border-top:1px solid var(--line);padding:18px 0;white-space:pre-line}
+article .p{font-family:Georgia,serif}
+.bad{color:var(--flag)}.good{color:var(--ok)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+@media(max-width:760px){main{display:block;overflow:auto}section{overflow:visible;padding:20px}#passage{border-right:0;border-bottom:5px solid var(--line)}header,footer{padding:8px 10px;font-size:14px}button{padding:7px 13px}#who{display:none}}
+</style>
+</head>
+<body>
+<div id="start" class="page">
+<h1>SAT English Practice #1</h1>
+<p>Reading and Writing: 20 advanced questions, 24 minutes. You can flag questions, cross out choices and jump between items. Unanswered questions count as wrong, and the test submits itself when time runs out.</p>
+<p>After you submit, a report of your missed questions downloads as a text file.</p>
+<label for="name">Your name</label>
+<input id="name" autocomplete="name" placeholder="First and last name">
+<button class="go" id="begin">Start test</button>
+</div>
+
+<div id="test" class="hide">
+<header><strong>Reading and Writing</strong><span id="clock" role="timer"></span><button id="hideT">Hide timer</button></header>
+<main id="main">
+<section id="passage"></section>
+<section>
+<div class="bar"><span class="num" id="num"></span><button id="mark"></button><span style="flex:1"></span><button id="elim" aria-pressed="false">Cross out choices</button></div>
+<p id="stem"></p><div id="choices"></div>
+</section>
+</main>
+<footer><span id="who"></span><button id="nav"></button><span><button id="back">Back</button> <button class="go" id="next">Next</button></span></footer>
+</div>
+
+<div id="review" class="page hide">
+<h2>Check your work</h2>
+<p id="status"></p>
+<div id="grid"></div>
+<p>Filled boxes are answered. Red borders are flagged.</p>
+<div class="actions"><button id="return">Return to test</button><button class="go" id="submit">Submit test</button></div>
+</div>
+
+<div id="results" class="page hide"></div>
+
+<script>
+// [skill, passage, question, choices, correct index, explanation]
+const Q=[
+["Words in Context","Although the committee’s report was praised for its thoroughness, its recommendations were so ______ that officials on opposing sides of the dispute could each claim the document supported their position.","Which choice completes the text with the most logical and precise word or phrase?",["meticulous","equivocal","trenchant","unprecedented"],1,"Both sides can claim support only if the recommendations are ambiguous: “equivocal.”"],
+["Words in Context","The historian does not deny that the reforms improved daily life; rather, she ______ the popular assumption that they were inspired by generosity, showing that officials adopted them chiefly to forestall unrest.","Which choice completes the text with the most logical and precise word or phrase?",["corroborates","circumvents","impugns","presupposes"],2,"Her evidence challenges the assumption. “Impugns” means calls into question."],
+["Words in Context","Far from being ______, the lichen’s slow growth is what makes it useful to geologists: because it expands at a fairly steady, gradual rate, its diameter can help estimate how long a rock surface has been exposed.","Which choice completes the text with the most logical and precise word or phrase?",["a liability","an anomaly","a constant","a safeguard"],0,"“Far from being” contrasts with “useful,” so the blank means a drawback."],
+["Words in Context","The novelist’s early admirers valued her restraint, but in her final book that quality hardens into ______: characters withhold so much that readers have little basis for caring what becomes of them.","Which choice completes the text with the most logical and precise word or phrase?",["candor","exuberance","lucidity","opacity"],3,"Restraint that hardens until readers cannot connect with the characters is opacity."],
+["Text Structure","Many accounts of the printing press treat it as a force that instantly standardized texts. Yet early print runs often varied from copy to copy, since compositors corrected errors while sheets were still being printed. Readers, aware of this, frequently annotated their books with further corrections. Standardization, then, was less a property of the machine than a goal pursued over generations.","Which choice best describes the overall structure of the text?",["It introduces a technology and then lists its social benefits in order.","It presents a common view, offers evidence complicating it, and draws a revised conclusion.","It compares two inventions and argues that one was more influential.","It poses a question about readers and leaves it unresolved."],1,"Common view, then counterevidence (“Yet”), then a revised conclusion (“then”)."],
+["Text Structure","The old orchard had not borne well in years, and my uncle knew it. Still, each March he walked the rows with his shears, pruning as carefully as if buyers were already waiting. <u>He would pause at the worst trees longest.</u> I took this for stubbornness then; I have since had trees of my own.","Which choice best describes the function of the underlined sentence?",["It explains why the orchard stopped producing fruit.","It shows that the uncle planned to remove the weakest trees.","It deepens the portrait of the uncle’s devotion, which the narrator later reassesses.","It contrasts the uncle’s methods with the narrator’s present ones."],2,"Lingering over the worst trees shows devotion that the narrator once misread as stubbornness."],
+["Cross-Text Connections","<b>Text 1</b>\nUrban trees cool neighborhoods substantially. Cities seeking relief from summer heat should therefore plant as many trees as their budgets allow.\n\n<b>Text 2</b>\nTree cooling depends heavily on survival and canopy size. In several programs, many saplings died within a few years for lack of watering and care. Counting trees planted says little about shade eventually delivered.","Based on the texts, how would the author of Text 2 most likely respond to the recommendation in Text 1?",["By arguing that trees have no meaningful effect on temperature","By agreeing, provided that budgets are increased","By proposing artificial shade as a cheaper substitute","By cautioning that planting more trees will help little unless cities also ensure that the trees survive and mature"],3,"Text 2 accepts that trees cool but stresses survival and canopy over planting counts."],
+["Central Ideas","When octopuses in one laboratory study were offered several dens, their choices were not fixed: individuals that had recently encountered a predator model favored narrow openings, while undisturbed individuals often chose roomier dens. The researchers suggest that den selection reflects a flexible weighing of comfort against safety rather than a single rigid preference.","Which choice best states the main idea of the text?",["Octopus den choice appears to shift with circumstances, balancing competing needs.","Octopuses always prefer the narrowest den available.","Predator models are the best tool for studying octopuses.","Roomy dens are more dangerous than researchers once believed."],0,"The passage emphasizes flexibility depending on perceived danger."],
+["Central Ideas","In her memoir, a translator describes abandoning the hope of a “perfect” rendering. Each version, she writes, keeps something and surrenders something: a pun survives only if a rhythm is sacrificed. She does not mourn this. A second translation of a poem, in her view, is not an admission that the first failed but another door into the same house.","According to the text, what is the translator’s view of multiple translations?",["They show that poetry cannot be translated.","They can each offer valid and distinct access to a work.","They are needed only when the first translation contains errors.","They should aim to merge into one definitive version."],1,"“Another door into the same house” means each version is a legitimate way in."],
+["Textual Evidence","A researcher hypothesizes that a certain songbird learns its song partly from neighboring adults rather than developing it entirely by instinct.","Which finding, if true, would most directly support the hypothesis?",["The birds sing more often at dawn than at midday.","Males with more complex songs are larger on average.","Young birds moved to a new area as nestlings grow up to sing phrases typical of adults there, not of their parents’ area.","Birds raised in complete isolation and birds raised in the wild sing identical songs."],2,"Adopting local phrases shows learning from neighbors. Identical isolated and wild songs would indicate instinct."],
+["Quantitative Evidence","Seeds germinated out of 100 per treatment\n<table><tr><th>Cold storage</th><th>Species R</th><th>Species S</th></tr><tr><td>None</td><td>12</td><td>71</td></tr><tr><td>4 weeks</td><td>38</td><td>73</td></tr><tr><td>8 weeks</td><td>79</td><td>70</td></tr></table>\nA botanist claims that cold storage strongly promotes germination in one species but has little effect on the other.","Which choice best uses data from the table to support the claim?",["With no cold storage, Species S germinated far more than Species R.","At 8 weeks, Species R germinated somewhat more than Species S.","Both species germinated more after 4 weeks than with no storage.","Species R rose from 12 to 79 seeds as storage increased to 8 weeks, while Species S stayed between 70 and 73."],3,"Only this choice shows a large change in R and near stability in S across treatments."],
+["Inference","Ancient mortar samples from a harbor wall contain crystals that form only when seawater percolates through volcanic ash over long periods. The crystals fill small cracks in the mortar. Since filled cracks are less likely to spread, it appears that ______","Which choice most logically completes the text?",["exposure to seawater may have helped the wall grow more resistant to damage over time.","the builders added the crystals to the mortar by hand.","volcanic ash weakens any structure that touches water.","the wall was originally built far from the sea."],0,"Seawater produces crystals that fill cracks, and filled cracks spread less."],
+["Inference","A survey found that employees who took more breaks reported higher job satisfaction. However, the firm’s most satisfied employees also tended to have flexible roles that made breaks easy to take. Therefore, the survey alone ______","Which choice most logically completes the text?",["proves that breaks reduce satisfaction.","cannot establish that taking breaks is what raised satisfaction.","shows that flexible roles have no effect on satisfaction.","demonstrates that every employee should take identical breaks."],1,"Role flexibility is a possible confounder, so causation is not established."],
+["Boundaries","The deep-sea expedition recovered far more than the team had ______ among the specimens were three sponges previously unknown to science.","Which choice completes the text so that it conforms to the conventions of Standard English?",["expected,","expected","expected;","expected and,"],2,"Two independent clauses need a semicolon. A comma alone creates a splice."],
+["Subject-Verb Agreement","The collection of letters, together with several hand-drawn maps discovered in the same trunk, ______ new light on the surveyor’s route.","Which choice completes the text so that it conforms to the conventions of Standard English?",["shed","have shed","are shedding","sheds"],3,"The subject is singular “collection”; “together with” does not make it plural."],
+["Modifiers","Having analyzed ice cores from three glaciers, ______","Which choice completes the text so that it conforms to the conventions of Standard English?",["the team reconstructed centuries of snowfall patterns.","centuries of snowfall patterns were reconstructed by the team.","the reconstruction of snowfall patterns spanned centuries.","there emerged a centuries-long record of snowfall."],0,"The noun after the opening phrase must be who did the analyzing: the team."],
+["Transitions","Early engineers assumed that a bridge’s heaviest loads would pose its greatest risk. ______ some structures proved more vulnerable to modest, rhythmic forces that matched their natural frequency.","Which choice completes the text with the most logical transition?",["Accordingly,","In practice, however,","Similarly,","For instance,"],1,"The second sentence contradicts the assumption."],
+["Transitions","The museum’s new storage system keeps humidity within a narrow range, slowing the decay of fragile textiles. ______ its sealed drawers reduce the need for handling, another major source of wear.","Which choice completes the text with the most logical transition?",["Nevertheless,","Instead,","Moreover,","Consequently,"],2,"A second, additional preservation benefit calls for “Moreover.”"],
+["Rhetorical Synthesis","While researching, a student took these notes:\n• Mangroves are trees that grow in salty coastal water.\n• Their tangled roots slow incoming waves.\n• They can reduce flooding and erosion.\n• Some coastal communities restore mangroves as an alternative or supplement to seawalls.","The student wants to explain an advantage of mangroves to an audience already familiar with what they are. Which choice most effectively does this?",["Mangroves are trees that grow in salty coastal water.","Some coastal communities have seawalls, and some have mangroves.","Mangroves, which are trees, have tangled roots.","By slowing waves with their tangled roots, mangroves can help protect coasts from flooding and erosion."],3,"It states a benefit and its mechanism without redefining mangroves."],
+["Punctuation","The composer’s final work, a suite for cello, percussion, and ______ premiered to an audience that did not know what to make of it.","Which choice completes the text so that it conforms to the conventions of Standard English?",["prepared piano,","prepared piano","prepared piano;","prepared piano:"],0,"The appositive that begins after “work,” needs a closing comma."]
+];
+const $=id=>document.getElementById(id), L="ABCD", TOTAL=24*60;
+let ans=Array(Q.length).fill(null), flags=new Set(), outs=Q.map(()=>new Set()), i=0, elim=false, endAt, timer, student="", report="", filename="", finished=false;
+
+function shuffle(){Q.forEach(q=>{const right=q[3][q[4]],c=q[3];for(let k=c.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[c[k],c[j]]=[c[j],c[k]]}q[4]=c.indexOf(right)})}
+function show(id){["start","test","review","results"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function tick(){const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));$("clock").textContent=fmt(s);$("clock").classList.toggle("low",s<=300);if(s<=300){$("clock").style.visibility="visible"}if(!s)finish()}
+function render(){
+ const q=Q[i];
+ $("passage").innerHTML=q[1];$("num").textContent=i+1;$("stem").textContent=q[2];
+ $("mark").textContent=flags.has(i)?"⚑ Flagged for review":"⚐ Flag for review";
+ $("mark").className=flags.has(i)?"on":"";
+ $("elim").className=elim?"on":"";$("elim").setAttribute("aria-pressed",elim);
+ $("choices").innerHTML="";
+ q[3].forEach((c,k)=>{
+  const row=document.createElement("div");row.className="row";
+  const b=document.createElement("button");
+  b.className="choice"+(ans[i]===k?" sel":"")+(outs[i].has(k)?" out":"");
+  b.textContent=L[k]+".  "+c;b.setAttribute("aria-pressed",ans[i]===k);
+  b.onclick=()=>{ans[i]=k;outs[i].delete(k);render()};
+  row.append(b);
+  if(elim){const x=document.createElement("button");x.className="x";x.textContent=outs[i].has(k)?"Undo":"✕ "+L[k];
+   x.onclick=()=>{if(outs[i].has(k))outs[i].delete(k);else{outs[i].add(k);if(ans[i]===k)ans[i]=null}render()};row.append(x)}
+  $("choices").append(row)});
+ $("nav").textContent="Question "+(i+1)+" of "+Q.length;
+ $("back").disabled=i===0;
+ $("next").textContent=i===Q.length-1?"Review":"Next";
+}
+function go(n){i=n;show("test");render();$("main").scrollTop=0;document.querySelectorAll("section").forEach(s=>s.scrollTop=0)}
+function review(){
+ $("grid").innerHTML="";
+ Q.forEach((_,n)=>{const b=document.createElement("button");b.textContent=n+1;b.className=(ans[n]!==null?"done ":"")+(flags.has(n)?"flag":"");b.onclick=()=>go(n);$("grid").append(b)});
+ $("status").textContent=ans.filter(a=>a===null).length+" unanswered, "+flags.size+" flagged. Select a number to go to that question.";
+ show("review");
+}
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<\/t[dh]>/g," | ").replace(/<\/tr>/g,"\n").replace(/<u>/g,"[underlined: ").replace(/<\/u>/g,"]");return d.textContent};
+function stamp(d){const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`}
+function save(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function finish(){
+ if(finished)return;finished=true;clearInterval(timer);
+ const now=new Date(), wrong=Q.map((q,n)=>n).filter(n=>ans[n]!==Q[n][4]), right=Q.length-wrong.length;
+ const used=Math.min(TOTAL,Math.round((Date.now()-(endAt-TOTAL*1000))/1000));
+ const pick=n=>ans[n]===null?"No answer":L[ans[n]]+". "+Q[n][3][ans[n]];
+ const key=n=>L[Q[n][4]]+". "+Q[n][3][Q[n][4]];
+ const safe=student.replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_|_$/g,"")||"Student";
+ filename=`SAT_English_Practice1_Missed_${safe}_${stamp(now)}.txt`;
+ report=`SAT English Practice #1: Missed Questions\nStudent: ${student}\nCompleted: ${now.toLocaleString()}\nScore: ${right}/${Q.length}\nTime used: ${fmt(used)}\n\n`+
+ (wrong.length?wrong.map(n=>`Question ${n+1} (${Q[n][0]})\n${plain(Q[n][1])}\n\n${Q[n][2]}\n${Q[n][3].map((c,k)=>L[k]+". "+c).join("\n")}\n\nYour answer: ${pick(n)}\nCorrect answer: ${key(n)}\nWhy: ${Q[n][5]}\n`).join("\n----------------------------------------\n\n"):"No missed questions. Perfect score!\n");
+ const skills={};Q.forEach((q,n)=>{const s=skills[q[0]]||=[0,0];s[1]++;if(ans[n]===q[4])s[0]++});
+ $("results").innerHTML=`<h2>Your results</h2><p class="score">${right} / ${Q.length}</p><p>${Math.round(right/Q.length*100)}% correct, time used ${fmt(used)}. This is a raw score, not a scaled SAT score.</p>
+ <div class="actions"><button class="go" id="dl">Download missed questions</button><button id="again">Retake test</button></div>
+ <p id="fn"></p><h2>By skill</h2><p>${Object.entries(skills).map(([k,v])=>`${k}: ${v[0]}/${v[1]}`).join("<br>")}</p>
+ <h2>Missed questions (${wrong.length})</h2>`+
+ (wrong.map(n=>`<article><h3>Question ${n+1}: ${Q[n][0]}</h3><div class="p">${Q[n][1]}</div><p><b>${Q[n][2]}</b></p><p class="bad">Your answer: ${pick(n)}</p><p class="good">Correct answer: ${key(n)}</p><p>${Q[n][5]}</p></article>`).join("")||"<p>You answered every question correctly.</p>");
+ $("fn").textContent="Report file: "+filename+" (check your Downloads folder; use the button if it did not save).";
+ $("dl").onclick=save;$("again").onclick=()=>{finished=true;ans=Array(Q.length).fill(null);flags.clear();outs=Q.map(()=>new Set());elim=false;$("name").value=student;show("start")};
+ show("results");save();
+}
+$("begin").onclick=()=>{student=$("name").value.trim();if(!student){$("name").placeholder="Enter your name to start";$("name").focus();return}
+ finished=false;shuffle();$("who").textContent=student;endAt=Date.now()+TOTAL*1000;clearInterval(timer);timer=setInterval(tick,500);tick();go(0)};
+$("hideT").onclick=()=>{const c=$("clock"),h=c.style.visibility!=="hidden";c.style.visibility=h?"hidden":"visible";$("hideT").textContent=h?"Show timer":"Hide timer"};
+$("mark").onclick=()=>{flags.has(i)?flags.delete(i):flags.add(i);render()};
+$("elim").onclick=()=>{elim=!elim;render()};
+$("back").onclick=()=>go(i-1);
+$("next").onclick=()=>i<Q.length-1?go(i+1):review();
+$("nav").onclick=review;$("return").onclick=()=>go(i);$("submit").onclick=finish;
+onbeforeunload=e=>{if(endAt&&!finished)e.preventDefault()};
+</script>
+</body>
+</html>
