@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT Math Practice #6</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1b1b1f;--bar:#e9eefa;--line:#8a93a8;--blue:#324dc7;--on:#fff;--soft:#eef1fd;--bad:#b3261e;--good:#1d6b43}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14161c;--ink:#e8e9ee;--bar:#20242f;--line:#646c80;--blue:#93a6ff;--on:#10142a;--soft:#252b45;--bad:#ff9b93;--good:#7fd6a5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,footer{position:sticky;background:var(--bar);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4vw;z-index:2}
+header{top:0;border-bottom:2px dashed var(--line)}
+footer{bottom:0;border-top:2px dashed var(--line)}
+main{max-width:720px;margin:auto;padding:24px 18px 48px;min-height:70vh}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+button.p{background:var(--blue);border-color:var(--blue);color:var(--on);border-radius:24px;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qbar{display:flex;align-items:center;gap:12px;background:var(--bar);margin-bottom:18px}
+.num{background:var(--ink);color:var(--bg);padding:6px 13px;font-weight:700}
+.qbar button{background:none;border:0}
+.q,.choice span{font-family:"Noto Serif",Georgia,serif;font-size:1.1rem}
+.row{display:flex;gap:8px;margin:12px 0;align-items:center}
+.choice{flex:1;text-align:left;display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:10px}
+.choice b{border:1.5px solid var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.sel{border:2px solid var(--blue);background:var(--soft)}
+.sel b{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.out .choice{text-decoration:line-through;opacity:.45}
+input{font:1.2rem Georgia,serif;padding:10px;width:180px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:16px 0}
+.grid .done{background:var(--blue);color:var(--on)}
+.grid .flag{border:3px solid var(--bad)}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(480px,92vw)}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.bad{color:var(--bad)}.good{color:var(--good)}
+h1{line-height:1.2}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header hidden id="top">
+ <strong>Math Practice #6</strong>
+ <div><strong id="time" role="timer"></strong> <button id="hide">Hide</button></div>
+ <button id="refBtn">Reference</button>
+</header>
+<main id="app"></main>
+<footer hidden id="bot">
+ <button id="back">Back</button>
+ <button id="navBtn"></button>
+ <button class="p" id="next">Next</button>
+</footer>
+<dialog id="dlg"><div id="dbody"></div><p><button id="close">Close</button></p></dialog>
+
+<script>
+// [domain, question, choices (null = student response), answer (choice index or number), explanation]
+const Q=[
+["Algebra","6x − 4y = 7<br>kx + 10y = 5<br><br>In the system above, k is a constant. If the system has no solution, what is the value of k?",["−15","−12/5","12/5","15"],0,"Parallel lines need k/6 = 10/(−4), so k = −15. The constants are not in the same ratio."],
+["Advanced Math","The equation x² + (k − 3)x + 9 = 0, where k is a positive constant, has exactly one real solution. What is the value of k?",null,9,"Discriminant: (k − 3)² − 36 = 0, so k = 9 or −3. k is positive."],
+["Advanced Math","The graph of f(x) = ax² + bx + c has vertex (3, −8) and passes through (5, 4). What is the value of a + b + c?",["−8","3","4","19"],2,"f(x) = a(x − 3)² − 8. Using (5, 4), a = 3. a + b + c = f(1) = 4."],
+["Advanced Math","The function V(m) = 500(1.21)<sup>m/6</sup> gives the value of an account m months after it opens. The value increases by p% every 3 months. What is p?",["5.25","10","10.5","21"],1,"Over 3 months the factor is 1.21<sup>1/2</sup> = 1.10."],
+["Geometry","A circle in the xy-plane has equation x² + y² − 10x + 6y + k = 0 and radius 8. What is the value of k?",null,-30,"(x − 5)² + (y + 3)² = 34 − k = 64, so k = −30."],
+["Data Analysis","The positive number a is 240% greater than b, and b is 25% less than c. If a is p% of c, what is p?",["180","215","255","315"],2,"a = 3.4b and b = 0.75c, so a = 2.55c."],
+["Advanced Math","√(2x + 15) = x<br><br>What is the sum of all solutions to the equation above?",["−3","2","5","8"],2,"x² − 2x − 15 = 0 gives 5 and −3. Only 5 satisfies the original."],
+["Trigonometry","In a right triangle, the acute angles measure x° and y°, and sin x° = cos y°. If x = 3k + 8 and y = 2k + 12, what is the value of k?",null,14,"x + y = 90, so 5k + 20 = 90."],
+["Geometry","Two similar right circular cones have surface areas in the ratio 9 : 25. The smaller cone has volume 54π. What is the volume of the larger cone?",["90π","150π","250π","1250π/3"],2,"Length ratio 3 : 5, volume ratio 27 : 125. 54π × 125/27 = 250π."],
+["Data Analysis","Data set A has 11 values with median 12 and standard deviation 5. Data set B is made by multiplying each value in A by 3 and then adding 4. What are the median and standard deviation of B?",["Median 36, SD 15","Median 40, SD 15","Median 40, SD 19","Median 36, SD 19"],1,"Median: 3(12) + 4 = 40. Adding does not change spread, so SD = 15."],
+["Advanced Math","p(x) = 2x³ + kx² − 5x + 6, where k is a constant. If x − 2 is a factor of p(x), what is k?",["−7","−3","3","7"],1,"p(2) = 12 + 4k = 0."],
+["Advanced Math","In the xy-plane, the line y = 2x + c intersects the graph of y = x² + 4x + 7 at exactly one point. What is c?",null,6,"x² + 2x + 7 − c = 0 has zero discriminant: 4 − 4(7 − c) = 0."],
+["Advanced Math","For x &gt; 0, the expression ∛(x⁵) · √x is equivalent to x<sup>n</sup>. What is the value of n?",null,13/6,"5/3 + 1/2 = 13/6."],
+["Algebra","For the linear function f, f(a + 3) − f(a) = −12 for every a, and f(2) = 5. What is the x-coordinate of the x-intercept of y = f(x)?",["4/13","13/4","13","−4"],1,"Slope −4, so f(x) = −4x + 13."],
+["Algebra","|2x − 7| = 3x − 8<br><br>Which of the following is the complete solution set?",["{1}","{1, 3}","{3}","No solution"],2,"The cases give 1 and 3. At x = 1 the right side is negative."],
+["Geometry","In a circle with radius 12, a central angle intercepts an arc of length 10π. What is the area of the corresponding sector?",["30π","60π","120π","144π"],1,"Sector area = ½ × radius × arc length = 60π."],
+["Data Analysis","Of 200 students, 120 are juniors and the rest are seniors. Biology is taken by 45% of juniors and 70% of seniors. If a student who takes biology is chosen at random, what is the probability the student is a senior?",["7/25","27/55","28/55","7/10"],2,"54 juniors and 56 seniors take biology: 56/110 = 28/55."],
+["Advanced Math","The two solutions of 3x² − 12x + m = 0 differ by 6. What is the value of the constant m?",["−15","−5","9","15"],0,"The sum is 4, so the solutions are 5 and −1. Product −5 = m/3."],
+["Algebra","4<sup>a</sup> · 8<sup>b</sup> = 2<sup>19</sup> and a + b = 8. What is the value of ab?",["8","12","15","16"],2,"2a + 3b = 19 and a + b = 8 give a = 5, b = 3."],
+["Geometry","A circle with center (2, 1) is tangent to line ℓ at the point (5, 5). What is the y-coordinate of the y-intercept of line ℓ?",null,35/4,"Radius slope 4/3, so ℓ has slope −3/4. y = 5 + 15/4 = 35/4."]
+];
+const $=id=>document.getElementById(id), L="ABCD", LIMIT=32*60;
+let i,ans,flag,out,end,tick,report,fname,done;
+
+function start(){
+ i=0;ans=Array(20).fill(null);flag=new Set;out=Q.map(()=>new Set);done=false;
+ end=Date.now()+LIMIT*1000;
+ $("top").hidden=$("bot").hidden=false;
+ tick=setInterval(clock,500);clock();render();
+}
+function clock(){
+ const s=Math.max(0,Math.round((end-Date.now())/1000));
+ $("time").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ $("time").className=s<=300?"bad":"";
+ if(s<=300)$("time").style.visibility="visible";
+ if(!s)finish();
+}
+function render(){
+ const [,q,c]=Q[i];
+ let h=`<div class="qbar"><span class="num">${i+1}</span><button id="mark" aria-pressed="${flag.has(i)}">${flag.has(i)?"★ Marked for review":"☆ Mark for review"}</button></div><div class="q">${q}</div>`;
+ if(c)c.forEach((t,j)=>h+=`<div class="row ${out[i].has(j)?"out":""}"><button class="choice ${ans[i]===j?"sel":""}" data-c="${j}" aria-pressed="${ans[i]===j}"><b>${L[j]}</b><span>${t}</span></button><button data-x="${j}" aria-label="Cross out choice ${L[j]}">${out[i].has(j)?"Undo":"✕"}</button></div>`);
+ else h+=`<p><label>Your answer<br><input id="spr" maxlength="7" autocomplete="off"></label></p><p>Enter a whole number, fraction (7/2) or decimal (3.5).</p>`;
+ $("app").innerHTML=h;
+ if(!c){$("spr").value=ans[i]??"";$("spr").oninput=e=>ans[i]=e.target.value.trim()||null;}
+ $("mark").onclick=()=>{flag.has(i)?flag.delete(i):flag.add(i);render()};
+ $("app").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const j=+b.dataset.c;out[i].delete(j);ans[i]=j;render()});
+ $("app").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const j=+b.dataset.x;if(out[i].has(j))out[i].delete(j);else{out[i].add(j);if(ans[i]===j)ans[i]=null}render()});
+ $("back").disabled=i===0;
+ $("next").textContent=i===19?"Review":"Next";
+ $("navBtn").textContent=`Question ${i+1} of 20 ▴`;
+}
+function show(html){$("dbody").innerHTML=html;$("dlg").showModal()}
+function navigator_(){
+ const left=ans.filter(a=>a===null).length;
+ show(`<h2>Check your work</h2><p>${left} unanswered, ${flag.size} marked (red border).</p><div class="grid">${Q.map((_,n)=>`<button data-n="${n}" class="${ans[n]!==null?"done":""} ${flag.has(n)?"flag":""}">${n+1}</button>`).join("")}</div><button class="p" id="submit">Submit test</button>`);
+ $("dbody").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{i=+b.dataset.n;$("dlg").close();render()});
+ $("submit").onclick=finish;
+}
+function num(s){
+ if(!/^-?(\d+\.?\d*|\.\d+)(\/\d+)?$/.test(s))return NaN;
+ const [a,b]=s.split("/");return b?a/b:+a;
+}
+function right(n){
+ const [,,c,k]=Q[n], a=ans[n];
+ if(a===null)return false;
+ if(c)return a===k;
+ return Math.abs(num(a.replace("−","-"))-k)<(Number.isInteger(k)?1e-9:.001);
+}
+const shown=(n,v)=>v===null?"No answer":Q[n][2]?`${L[v]}) ${Q[n][2][v]}`:String(v);
+const key=n=>Q[n][2]?shown(n,Q[n][3]):({12:"13/6",19:"35/4 or 8.75"})[n]||String(Q[n][3]);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<br>/g,"\n").replace(/<sup>(.*?)<\/sup>/g,"^($1)");return d.textContent};
+
+function finish(){
+ if(done)return;done=true;
+ clearInterval(tick);if($("dlg").open)$("dlg").close();
+ $("top").hidden=$("bot").hidden=true;
+ const wrong=Q.map((_,n)=>n).filter(n=>!right(n)), score=20-wrong.length;
+ const d=new Date, p=v=>String(v).padStart(2,"0");
+ const stamp=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
+ fname=`SAT_Math_Practice_6_Wrong_Answers_${stamp}.txt`;
+ report=`SAT Math Practice #6\nTaken: ${d.toLocaleString()}\nScore: ${score}/20\n\n`+(wrong.length?wrong.map(n=>`Question ${n+1} (${Q[n][0]})${flag.has(n)?" [marked]":""}\n${plain(Q[n][1])}\nYour answer: ${plain(shown(n,ans[n]))}\nCorrect answer: ${plain(key(n))}\nWhy: ${plain(Q[n][4])}\n`).join("\n"):"No wrong answers.\n");
+ $("app").innerHTML=`<h1>You answered ${score} of 20 correctly</h1><p><button class="p" id="dl">Download report</button> <button id="again">Retake test</button></p><p>File: ${fname}</p>`+wrong.map(n=>`<section class="miss"><strong>Question ${n+1}, ${Q[n][0]}</strong><div class="q">${Q[n][1]}</div><p class="bad">Your answer: ${esc(shown(n,ans[n]))}</p><p class="good">Correct answer: ${key(n)}</p><p>${Q[n][4]}</p></section>`).join("");
+ $("dl").onclick=save;$("again").onclick=start;
+ scrollTo(0,0);save();
+}
+function save(){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));
+ a.download=fname;document.body.appendChild(a);a.click();a.remove();
+}
+$("back").onclick=()=>{i--;render()};
+$("next").onclick=()=>{if(i<19){i++;render()}else navigator_()};
+$("navBtn").onclick=navigator_;
+$("close").onclick=()=>$("dlg").close();
+$("hide").onclick=()=>{const t=$("time"),h=t.style.visibility==="hidden";t.style.visibility=h?"visible":"hidden";$("hide").textContent=h?"Hide":"Show"};
+$("refBtn").onclick=()=>show(`<h2>Reference</h2><p>Circle: A = πr², C = 2πr<br>Rectangle: A = lw<br>Triangle: A = ½bh<br>Pythagorean: a² + b² = c²<br>30-60-90: x, x√3, 2x<br>45-45-90: s, s, s√2<br>Box: V = lwh<br>Cylinder: V = πr²h<br>Sphere: V = (4/3)πr³<br>Cone: V = (1/3)πr²h<br>Pyramid: V = (1/3)lwh<br>A circle has 360° or 2π radians. Triangle angles sum to 180°.</p>`);
+$("app").innerHTML=`<h1>SAT Math Practice #6</h1><p>20 advanced questions, 32 minutes, aimed at the 740–790 range.</p><p>You can mark questions, cross out choices and jump between questions. When you submit or time runs out, a report of missed and unanswered questions downloads to your Downloads folder.</p><p>Keep this tab open: reloading restarts the test.</p><button class="p" id="go">Start test</button>`;
+$("go").onclick=start;
+</script>
+</body>
+</html>
