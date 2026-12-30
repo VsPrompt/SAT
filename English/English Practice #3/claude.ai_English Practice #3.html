@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT English Practice #3</title>
+<style>
+:root{--bg:#fff;--ink:#17202e;--mute:#5b6577;--line:#cfd6e2;--bar:#e8eef9;--blue:#2946c4;--flag:#b4232f;--ok:#17714a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141a24;--ink:#e8ecf4;--mute:#a3adc0;--line:#384254;--bar:#1f2838;--blue:#8ea4ff;--flag:#ff8a93;--ok:#63d3a0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+button{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:600}
+header,footer{position:sticky;background:var(--bar);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;z-index:2;flex-wrap:wrap}
+header{top:0;border-bottom:2px dashed var(--mute)}
+footer{bottom:0;border-top:2px dashed var(--mute)}
+#time{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 140px)}
+.split>section{padding:28px clamp(16px,4vw,48px)}
+.passage{font:1.1rem/1.75 Georgia,serif;border-right:4px solid var(--line);white-space:pre-line}
+.qhead{display:flex;gap:12px;align-items:center;background:var(--bar);margin-bottom:16px;padding-right:8px}
+.num{background:var(--ink);color:var(--bg);font-weight:700;padding:6px 13px}
+.choice{display:flex;gap:8px;margin:10px 0}
+.choice .pick{flex:1;text-align:left;display:flex;gap:12px}
+.choice .pick.on{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.choice.out .pick{opacity:.4;text-decoration:line-through}
+.flag{color:var(--flag);border-color:var(--flag)}
+.page{max-width:760px;margin:0 auto;padding:32px 18px}
+.grid{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.grid button{width:46px;padding:8px 0}
+.grid .done{background:var(--blue);color:var(--bg)}
+.grid .flag{border:3px solid var(--flag)}
+.miss{border-top:1px solid var(--line);padding:16px 0;white-space:pre-line}
+.good{color:var(--ok)}
+@media(max-width:760px){.split{grid-template-columns:1fr}.passage{border-right:0;border-bottom:4px solid var(--line)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// [domain, passage, question, choices, correct index, explanation]
+const std="Which choice completes the text so that it conforms to the conventions of Standard English?";
+const word="Which choice completes the text with the most logical and precise word or phrase?";
+const trans="Which choice completes the text with the most logical transition?";
+const logic="Which choice most logically completes the text?";
+const Q=[
+["Words in Context","The historian’s account is notably ______: rather than declaring that the famine had a single cause, she weighs drought, tariffs, and hoarding, conceding that the surviving records cannot rank them.",word,["circumspect","indifferent","derivative","emphatic"],0,"She is careful not to overclaim, which is what “circumspect” means. Weighing evidence is not indifference."],
+["Words in Context","Far from ______ the older theory, the new fossil evidence corroborates its central claim, though it does revise the proposed timeline.",word,["refining","undermining","anticipating","substantiating"],1,"“Far from” requires the opposite of “corroborates”: undermining."],
+["Words in Context","Critics once dismissed the composer’s repetitions as a sign of limited invention. Yet each recurrence is subtly altered, so that what seems ______ on first hearing proves to be a process of steady transformation.",word,["erratic","ornamental","static","intricate"],2,"The contrast with “steady transformation” calls for something unchanging: static."],
+["Text Structure","Octopuses are often described as solitary. At one site off Australia, however, researchers have observed dozens living in close quarters, signaling and jostling with one another. The researchers do not claim that the species is social everywhere; they suggest that scarce shelter in an otherwise flat seabed may bring individuals together.","Which choice best describes the overall structure of the text?",["It presents a theory and then rejects it as unsupported.","It notes a common view, reports a complicating observation, and offers a limited explanation.","It compares two species and explains why they differ.","It describes an experiment and then criticizes its method."],1,"The text moves from the usual view to an exception to a cautious, local explanation."],
+["Cross-Text Connections","Text 1\nEconomist Lena Ortiz argues that a four-day workweek raises productivity, citing firms where output held steady despite fewer hours.\n\nText 2\nAnalyst Raj Mehta notes that the firms in most such trials volunteered to participate and may already have had work that was easy to compress.","How would Mehta most likely respond to Ortiz’s argument?",["By denying that output held steady at the firms","By agreeing that the results apply to all industries","By cautioning that the firms studied may not represent firms in general","By claiming that shorter weeks always reduce morale"],2,"Mehta raises selection bias. He does not dispute the measured results."],
+["Central Ideas","Cartographers of the sixteenth century often filled unexplored regions with sea monsters. Some scholars read these figures as expressions of fear, but many of the maps were luxury goods, and patrons could pay extra for elaborate creatures. The monsters may thus tell us as much about the art market as about anxieties over the unknown.","Which choice best states the main idea?",["Sea monsters on maps had commercial as well as psychological significance.","Mapmakers did not believe the ocean held any danger.","Luxury maps were less accurate than ordinary ones.","Scholars have ignored the artistic quality of old maps."],0,"“As much about the art market as about anxieties” adds a commercial reading without discarding the other."],
+["Command of Evidence","A biologist hypothesizes that city songbirds sing at a higher pitch in order to be heard over low-frequency traffic noise, rather than because of some other feature of urban life.","Which finding, if true, would most strongly support the hypothesis?",["City birds are smaller on average than rural birds.","During a month when roads were closed, the same city birds sang at a lower pitch.","Rural birds sing more often at dawn than at noon.","City birds nest in buildings more than in trees."],1,"Removing the noise while holding birds and city constant isolates traffic as the cause."],
+["Command of Evidence","In a trial, seedlings grown with fungus X in dry soil averaged 14 cm; without it, 9 cm. In moist soil, seedlings averaged 18 cm with the fungus and 18 cm without it. A student concludes that the benefit of fungus X depends on water conditions.","Which choice best uses the data to support the conclusion?",["Seedlings in moist soil with the fungus reached 18 cm.","Seedlings without the fungus grew taller in moist soil than in dry soil.","The fungus added 5 cm in dry soil but nothing in moist soil.","Seedlings with the fungus in dry soil were shorter than those in moist soil."],2,"Only this compares the fungus’s effect across both conditions."],
+["Inferences","A language’s speakers once had separate words for blue and green only in trade dialects used near the coast, where dyed cloth of both colors was sold. Inland speakers, who rarely saw such cloth, used one word for both, although tests show they could distinguish the shades. This suggests that ______",logic,["inland speakers perceived color less accurately than coastal speakers.","a vocabulary distinction may arise from practical need rather than from perceptual ability.","dyed cloth was the first blue object the speakers ever saw.","trade dialects generally have larger vocabularies than other dialects."],1,"Both groups could see the difference; only those who needed it named it."],
+["Inferences","Astronomers detect many exoplanets by the dimming of a star as a planet passes in front of it. Large planets in tight orbits block more light and pass more often, so they are easier to find. A catalog built this way would therefore likely ______",logic,["underrepresent small planets with long orbits compared with their true numbers.","contain no planets larger than Jupiter.","overstate the distance between most planets and their stars.","include only stars that have a single planet."],0,"Detection bias against small, rarely transiting planets leaves them undercounted."],
+["Boundaries","The museum’s new wing opens in ______ its galleries will display textiles that have been in storage for decades.",std,["May,","May","May;","May, and,"],2,"Two independent clauses need a semicolon here. A comma alone makes a comma splice."],
+["Form, Structure, and Sense","The collection of letters that the two poets exchanged over thirty years ______ now available to researchers.",std,["are","is","were","have been"],1,"The subject is the singular “collection.”"],
+["Form, Structure, and Sense","______ the samples for more than a year, the team concluded that the pigment had not faded.",std,["The analysis of","After the analysis of","Having monitored","The samples having been"],2,"The opening phrase must describe “the team,” and “Having monitored” does so while taking “the samples” as its object."],
+["Boundaries","Chemist Alice Ball developed a treatment for Hansen’s disease while still in her ______ her method remained in use for decades.",std,["twenties,","twenties","twenties, and","twenties and,"],2,"A comma plus a coordinating conjunction correctly joins two independent clauses."],
+["Boundaries","The architect had one guiding ______ a building should admit daylight into every occupied room.",std,["principle:","principle,","principle","principle; that,"],0,"A colon after a complete clause introduces the explanation."],
+["Form, Structure, and Sense","By the time the excavation resumed in 2019, floodwater ______ much of the lower chamber.",std,["damages","will have damaged","had damaged","has damaged"],2,"The past perfect marks an action completed before another past event."],
+["Transitions","Early refrigerators relied on toxic gases that could leak into homes. ______ manufacturers in the 1930s eagerly adopted a new class of compounds that seemed entirely safe.",trans,["Nevertheless,","For this reason,","For example,","Similarly,"],1,"The danger is the cause of the adoption."],
+["Transitions","The policy was expected to reduce downtown traffic by discouraging driving. ______ vehicle counts rose slightly in the first year, as delivery services expanded.",trans,["Accordingly,","In other words,","Instead,","Furthermore,"],2,"The outcome is contrary to the expectation."],
+["Rhetorical Synthesis","Notes:\n• Maria Tallchief was a ballerina of Osage heritage.\n• She became a star of the New York City Ballet.\n• In 1949 she danced the title role in Firebird.\n• The role brought her wide acclaim.","The student wants to emphasize the importance of Firebird to Tallchief’s career. Which choice best does this?",["Maria Tallchief, a ballerina of Osage heritage, danced with the New York City Ballet.","In 1949, the New York City Ballet performed Firebird.","Tallchief’s 1949 performance in the title role of Firebird brought her wide acclaim.","A star of ballet, Maria Tallchief had Osage heritage."],2,"Only this links the role to its effect on her career."],
+["Rhetorical Synthesis","Notes:\n• Tardigrades can survive drying out.\n• They do so by entering a dormant state called a tun.\n• Brine shrimp eggs can also survive drying out.\n• They remain dormant until rehydrated.","The student wants to emphasize a similarity between the two organisms. Which choice best does this?",["Tardigrades enter a dormant state called a tun.","Both tardigrades and brine shrimp eggs can endure drying by remaining dormant.","Unlike tardigrades, brine shrimp survive as eggs.","Brine shrimp eggs stay dormant until they are rehydrated."],1,"It names both organisms and the shared trait."]
+];
+const TOTAL=24*60,L="ABCD",app=document.getElementById("app");
+let i,ans,mark,out,left,end,timer,hide=false,report="",fname="";
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function intro(){
+ app.innerHTML=`<div class="page"><h1>SAT English Practice #3</h1><p>Reading and Writing, advanced. 20 questions in 24 minutes.</p><p>You can flag questions, cross out choices and move freely until you submit. The test submits itself when time runs out. These are original practice questions, not official College Board items.</p><button class="primary" onclick="start()">Start test</button></div>`;
+}
+function start(){
+ i=0;ans=Array(20).fill(null);mark=Array(20).fill(false);out=Q.map(()=>new Set);
+ end=Date.now()+TOTAL*1000;left=TOTAL;clearInterval(timer);timer=setInterval(tick,500);show();
+}
+function tick(){
+ left=Math.max(0,Math.ceil((end-Date.now())/1000));
+ const t=document.getElementById("time");if(t)t.textContent=hide?"••:••":fmt(left);
+ if(!left)finish();
+}
+const head=()=>`<header><strong>Reading and Writing</strong><span id="time">${hide?"••:••":fmt(left)}</span><button onclick="hide=!hide;tick()">Hide or show timer</button></header>`;
+function show(){
+ const q=Q[i];
+ app.innerHTML=head()+`<main class="split"><section class="passage">${esc(q[1])}</section><section><div class="qhead"><span class="num">${i+1}</span><button class="${mark[i]?"flag":""}" aria-pressed="${mark[i]}" onclick="mark[i]=!mark[i];show()">${mark[i]?"Flagged for review":"Flag for review"}</button></div><p>${q[2]}</p>${q[3].map((c,k)=>`<div class="choice ${out[i].has(k)?"out":""}"><button class="pick ${ans[i]===k?"on":""}" aria-pressed="${ans[i]===k}" onclick="pick(${k})"><b>${L[k]}</b><span>${c}</span></button><button aria-label="Cross out or restore choice ${L[k]}" onclick="cross(${k})"><s>${L[k]}</s></button></div>`).join("")}</section></main><footer><button onclick="review()">Question ${i+1} of 20: view all</button><span><button onclick="i--;show()" ${i?"":"hidden"}>Back</button> <button class="primary" onclick="next()">Next</button></span></footer>`;
+}
+function pick(k){ans[i]=k;out[i].delete(k);show()}
+function cross(k){out[i].has(k)?out[i].delete(k):out[i].add(k);if(ans[i]===k)ans[i]=null;show()}
+function next(){if(i<19){i++;show();scrollTo(0,0)}else review()}
+function review(){
+ app.innerHTML=head()+`<div class="page"><h2>Check your work</h2><p>${ans.filter(a=>a===null).length} unanswered, ${mark.filter(Boolean).length} flagged. Filled numbers are answered; red borders are flagged.</p><div class="grid">${Q.map((_,k)=>`<button class="${ans[k]!==null?"done":""} ${mark[k]?"flag":""}" onclick="i=${k};show()">${k+1}</button>`).join("")}</div><button onclick="show()">Return to question</button> <button class="primary" id="sub">Submit test</button></div>`;
+ let armed=false;const b=document.getElementById("sub");
+ b.onclick=()=>{if(armed)finish();else{armed=true;b.textContent="Press again to submit"}};
+}
+function finish(){
+ clearInterval(timer);
+ const d=new Date,p=n=>String(n).padStart(2,"0");
+ const stamp=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
+ const miss=Q.map((q,k)=>({q,k})).filter(o=>ans[o.k]!==o.q[4]);
+ const score=20-miss.length;
+ const blocks=miss.map(({q,k})=>`Question ${k+1} (${q[0]})\n${q[1]}\n\n${q[2]}\n${q[3].map((c,n)=>L[n]+") "+c).join("\n")}\n\nYour answer: ${ans[k]===null?"not answered":L[ans[k]]}\nCorrect answer: ${L[q[4]]}\nWhy: ${q[5]}`);
+ fname=`SAT_English_Practice_3_Missed_${stamp}.txt`;
+ report=`SAT English Practice #3: missed questions\nTaken: ${d.toLocaleString()}\nScore: ${score}/20\nTime used: ${fmt(TOTAL-left)}\n\n${blocks.join("\n\n----------\n\n")||"No missed questions."}\n`;
+ app.innerHTML=`<div class="page"><h1>You got ${score} of 20</h1><p>Time used: ${fmt(TOTAL-left)}</p><button class="primary" onclick="save()">Download missed questions</button> <button onclick="start()">Retake test</button><p id="msg">File name: ${fname}</p>${blocks.length?blocks.map(b=>`<div class="miss">${esc(b)}</div>`).join(""):'<p class="good">No missed questions.</p>'}</div>`;
+ scrollTo(0,0);save();
+}
+function save(){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));
+ a.download=fname;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+intro();
+</script>
+</body>
+</html>
