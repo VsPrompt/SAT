@@ -1,0 +1,82 @@
+// @sat:format-version=1.0
+// @sat:test-id=math-practice-07
+// @sat:title=SAT Math Practice #7
+// @sat:section=Math
+// @sat:description=Sample advanced SAT Math question bank
+// @sat:target-score=740-790
+// @sat:difficulty=Hard
+// @sat:duration=32
+// @sat:question-count=4
+// @sat:calculator=Allowed
+// @sat:version=1.0.0
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+// @sat:id=M07-Q001
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+// @sat:tags=discriminant,quadratics
+
+::M07-Q001::
+The quadratic equation x² - (k + 3)x + 4k = 0 has exactly one real solution. What is the sum of all possible values of k?
+{
+~2
+=10
+~-10
+~14
+####The discriminant must equal zero: (k+3)² - 16k = k² - 10k + 9 = (k-1)(k-9) = 0. Therefore k is 1 or 9, and the sum is 10.
+}
+
+// @sat:id=M07-Q002
+// @sat:domain=Advanced Math
+// @sat:skill=Nonlinear Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+// @sat:tags=functions,quadratics
+
+::M07-Q002::
+If f(x) = x² - 6x + 11 and f(t) = f(2t), with t not equal to 0, what is t?
+{
+~1
+=2
+~3
+~4
+####Set t² - 6t + 11 equal to 4t² - 12t + 11. Simplify to 3t(t - 2) = 0. Since t is not 0, t = 2.
+}
+
+// @sat:id=M07-Q003
+// @sat:domain=Algebra
+// @sat:skill=Linear Equations
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=96
+// @sat:tags=rational-equations
+
+::M07-Q003::
+If (x - 4)/(x + 2) = 3/5, what is x?
+{
+#13:0
+####Cross-multiply: 5(x - 4) = 3(x + 2). Thus 5x - 20 = 3x + 6, so 2x = 26 and x = 13.
+}
+
+// @sat:id=M07-Q004
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Circle Tangents
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+// @sat:tags=circles,slope
+
+::M07-Q004::
+A circle has equation (x - 3)² + (y + 2)² = 50. A line tangent to the circle at (8, 3) has which slope?
+{
+=-1
+~1
+~-5
+~0
+####The radius from (3, -2) to (8, 3) has slope 1. A tangent is perpendicular to the radius, so its slope is -1.
+}

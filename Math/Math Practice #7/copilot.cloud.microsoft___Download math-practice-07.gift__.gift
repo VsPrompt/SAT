@@ -1,0 +1,342 @@
+// @sat:format-version=1.0
+// @sat:test-id=math-practice-07
+// @sat:title=SAT Math Practice #7
+// @sat:section=Math
+// @sat:description=Advanced SAT Math practice, original questions
+// @sat:target-score=740-790
+// @sat:difficulty=Hard
+// @sat:duration=32
+// @sat:question-count=20
+// @sat:calculator=Allowed
+// @sat:version=1.0.0
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+// @sat:id=M07-Q001
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q001::
+The quadratic equation x² - (k + 3)x + 4k = 0 has exactly one real solution. What is the sum of all possible values of k?
+{
+~2
+=10
+~-10
+~14
+####Set the discriminant equal to zero: (k+3)² - 16k = (k-1)(k-9) = 0. The sum is 1+9 = 10.
+}
+
+// @sat:id=M07-Q002
+// @sat:domain=Advanced Math
+// @sat:skill=Nonlinear Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q002::
+If f(x) = x² - 6x + 11 and f(t) = f(2t), with t not equal to 0, what is t?
+{
+~1
+=2
+~3
+~4
+####Equating gives t² - 6t + 11 = 4t² - 12t + 11, hence 3t(t-2)=0. Since t is nonzero, t=2.
+}
+
+// @sat:id=M07-Q003
+// @sat:domain=Algebra
+// @sat:skill=Rational Equations
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=96
+
+::M07-Q003::
+If (x - 4)/(x + 2) = 3/5, what is x?
+{
+#13:0
+####5(x-4)=3(x+2), so 2x=26 and x=13.
+}
+
+// @sat:id=M07-Q004
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Circle Tangents
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q004::
+A circle has equation (x - 3)² + (y + 2)² = 50. A line tangent to the circle at (8, 3) has which slope?
+{
+=-1
+~1
+~-5
+~0
+####The radius has slope (3+2)/(8-3)=1. The perpendicular tangent has slope -1.
+}
+
+// @sat:id=M07-Q005
+// @sat:domain=Algebra
+// @sat:skill=Systems of Linear Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q005::
+For what value of a does this system have infinitely many solutions? 3x - 2y = 8 and (2a - 1)x - (a + 1/2)y = 4a + 2.
+{
+~3
+~5/2
+=7/2
+~4
+####At a=7/2, the second equation becomes 6x-4y=16, twice the first. The proportional coefficient condition gives a=7/2.
+}
+
+// @sat:id=M07-Q006
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Percent Change
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q006::
+A quantity increases by 20% and then decreases by p%. Its final value is 4% below the original. What is p?
+{
+~16
+~18
+=20
+~24
+####1.2(1-p/100)=0.96. Divide by 1.2 to obtain 1-p/100=0.8, so p=20.
+}
+
+// @sat:id=M07-Q007
+// @sat:domain=Advanced Math
+// @sat:skill=Exponential Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q007::
+For x greater than 0, if 9^(x+1) = 27^(2x-1), what is x?
+{
+~1
+=5/4
+~3/4
+~2
+####Rewrite using base 3: 2(x+1)=3(2x-1). Thus 2x+2=6x-3 and x=5/4.
+}
+
+// @sat:id=M07-Q008
+// @sat:domain=Algebra
+// @sat:skill=Linear Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q008::
+A line passes through (2, 7) and (8, -5). What is its x-intercept?
+{
+~9/2
+=11/2
+~13/2
+~7
+####Slope is (-5-7)/(8-2)=-2. Thus y=-2x+11 and the x-intercept is 11/2.
+}
+
+// @sat:id=M07-Q009
+// @sat:domain=Advanced Math
+// @sat:skill=Polynomial Factors
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q009::
+The polynomial P(x)=x³+ax²+bx-12 is divisible by (x-2) and (x+3). What is a+b?
+{
+~-3
+=-1
+~1
+~3
+####P(2)=0 implies 2a+b=2; P(-3)=0 implies 3a-b=13. Solving gives a=3 and b=-4, so a+b=-1.
+}
+
+// @sat:id=M07-Q010
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Mean
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q010::
+A data set of 9 values has mean 18. One value, 30, is replaced by 12. What is the new mean?
+{
+~14
+=16
+~17
+~20
+####The sum decreases from 9(18)=162 to 144. New mean is 144/9=16.
+}
+
+// @sat:id=M07-Q011
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Right Triangles
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q011::
+A right triangle has legs x and x+7 and hypotenuse x+8. What is its area?
+{
+=30
+~42
+~60
+~84
+####Pythagorean theorem gives x²+(x+7)²=(x+8)², so x²-2x-15=0. Positive x=5. Area=5(12)/2=30.
+}
+
+// @sat:id=M07-Q012
+// @sat:domain=Algebra
+// @sat:skill=Parallel Lines
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q012::
+For which value of m do the lines y=(m-2)x+7 and 3y=9x-12 have no intersection?
+{
+~1
+~3
+=5
+~7
+####The second line has slope 3 and intercept -4. Parallel distinct lines require m-2=3, so m=5.
+}
+
+// @sat:id=M07-Q013
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Vertex
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q013::
+If g(x)=2x²+bx+8 has its vertex at x=-3, what is g(1)?
+{
+~18
+=22
+~26
+~30
+####The vertex x-coordinate is -b/(2(2))=-b/4=-3, so b=12. g(1)=2+12+8=22.
+}
+
+// @sat:id=M07-Q014
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Exponential Growth
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q014::
+A population follows P(t)=500(1.08)^t, where t is a nonnegative integer number of years. What is the first year t for which P(t)>680?
+{
+~3
+=4
+~5
+~6
+####P(3)=629.856 and P(4)=680.24448, so the first integer t exceeding 680 is 4.
+}
+
+// @sat:id=M07-Q015
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Trigonometric Ratios
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q015::
+In a right triangle, sin θ=5/13 for an acute angle θ. What is tan θ?
+{
+=5/12
+~12/5
+~5/13
+~13/12
+####A 5-12-13 right triangle has opposite 5 and adjacent 12, so tan θ=5/12.
+}
+
+// @sat:id=M07-Q016
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Roots
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=96
+
+::M07-Q016::
+The roots of x²-10x+c=0 differ by 6. What is c?
+{
+#16:0
+####The roots sum to 10 and differ by 6, so they are 8 and 2. Their product is c=16.
+}
+
+// @sat:id=M07-Q017
+// @sat:domain=Algebra
+// @sat:skill=Systems of Linear Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q017::
+If 2x+3y=17 and 4x-y=5, what is 7(x+y)?
+{
+~40
+=45
+~50
+~55
+####From y=4x-5, substitute to get 14x=32. Then x=16/7 and y=29/7, so 7(x+y)=45.
+}
+
+// @sat:id=M07-Q018
+// @sat:domain=Advanced Math
+// @sat:skill=Radical Equations
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=96
+
+::M07-Q018::
+For x>0, if sqrt(x+9)=x-3, what is x?
+{
+#7:0
+####Squaring yields x+9=x²-6x+9, so x(x-7)=0. The only valid solution with x-3 nonnegative is 7.
+}
+
+// @sat:id=M07-Q019
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Circle Sectors
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=96
+
+::M07-Q019::
+The area of a sector of radius 12 and central angle 150 degrees is what multiple of pi?
+{
+~30
+~48
+=60
+~72
+####Sector area = (150/360) × pi × 12² = 60 pi.
+}
+
+// @sat:id=M07-Q020
+// @sat:domain=Advanced Math
+// @sat:skill=Polynomial Roots
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=96
+
+::M07-Q020::
+If h(x)=x²+px+q and h(2)=h(6)=0, what is q-p?
+{
+#20:0
+####h(x)=(x-2)(x-6)=x²-8x+12, so p=-8 and q=12. Therefore q-p=20.
+}
+

@@ -1,0 +1,79 @@
+sat-practice/
+│
+├── index.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── vue.global.prod.js
+│   ├── app.js
+│   ├── grading.js
+│   └── export.js
+│
+├── questions/
+│   ├── math-practice-07.gift
+│   ├── math-practice-08.gift
+│   └── math-practice-09.gift
+│
+├── data/
+│   ├── math-practice-07.js
+│   ├── math-practice-08.js
+│   └── math-practice-09.js
+│
+└── tools/
+    └── build_questions.py
+
+SAT-GIFT files
+      |
+      v
+Python converter
+      |
+      v
+Validated question data
+      |
+      v
+JavaScript data files
+      |
+      v
+Vue 3 application
+      |
+      +--> Offline: file://
+      |
+      +--> Online: HTTPS
+
+
+
+Support multiple practice tests, including Math Practice #7.
+Separate question data from the UI.
+Support multiple-choice and student-produced numerical responses.
+Store answers and detailed explanations.
+Enable automatic grading and mistake reports.
+Support both offline (file://) and online (https://) operation.
+Allow lightweight answer obfuscation(base64 encoding) during the build process.
+
+use Moodle GIFT with extensions for metadata to store test information, including title, section, description, target score, difficulty, duration, question count, calculator policy, version, creation date, and shuffle options.
+Test-level metadata:
+// @sat:format-version=1.0
+// @sat:test-id=math-practice-07
+// @sat:title=SAT Math Practice #7
+// @sat:section=Math
+// @sat:description=Advanced SAT Math practice
+// @sat:target-score=740-790
+// @sat:difficulty=Hard
+// @sat:duration=32
+// @sat:question-count=20
+// @sat:calculator=Allowed
+// @sat:version=1.0.0
+// @sat:created=2026-12-30
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+Question-level metadata for each question:
+// @sat:id=M07-Q001
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=quadratic,roots

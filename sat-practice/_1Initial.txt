@@ -1,0 +1,1 @@
+generate index.html , css/style.css js/app.js files for the SAT practice application, ensuring they are structured to support the Vue 3 application and include necessary styles for the UI. The index.html should link to the CSS and JS files, and the style.css should define basic styling for the layout, buttons, and question display.
