@@ -3,7 +3,7 @@
 
 Usage:
   python sat_gift_parser.py questions/math-practice-07.gift -o data/math-practice-07.js
-  python sat_gift_parser.py questions/math-practice-07.gift -o data/math-practice-07.json --format json
+  python sat_gift_parser.py questions/english-practice-04.gift -o data/english-practice-04.json --format json
   python sat_gift_parser.py questions/ --out-dir data/
 
 Generated classic JavaScript works with <script src="..."> on file:// and HTTPS.
@@ -19,15 +19,26 @@ import sys
 from pathlib import Path
 
 META = re.compile(r"^\s*//\s*@sat:([a-z][a-z0-9-]*)\s*=\s*(.*?)\s*$")
-NAME = re.compile(r"^::(.+?)::$")
+NAME_LINE = re.compile(r"^::(.+?)::(.*)$")
 WEIGHT_PREFIX = re.compile(r"^%-?\d+(?:\.\d+)?%")
+GIFT_ESCAPES = re.compile(r"\\([:=~#{}])")
+GIFT_NEWLINE = re.compile(r"\\n(?![a-zA-Z])")
 
-DOMAINS = {
-    "Algebra",
-    "Advanced Math",
-    "Problem-Solving and Data Analysis",
-    "Geometry and Trigonometry",
+SECTION_DOMAINS = {
+    "Math": {
+        "Algebra",
+        "Advanced Math",
+        "Problem-Solving and Data Analysis",
+        "Geometry and Trigonometry",
+    },
+    "Reading and Writing": {
+        "Information and Ideas",
+        "Craft and Structure",
+        "Expression of Ideas",
+        "Standard English Conventions",
+    },
 }
+
 TEST_REQUIRED = {"format-version", "test-id", "title", "section", "duration"}
 QUESTION_REQUIRED = {"id", "domain", "skill", "difficulty", "type"}
 TEST_FIELDS = TEST_REQUIRED | {
@@ -58,6 +69,24 @@ class GiftError(ValueError):
 
 def fail(path, line, message):
     raise GiftError(f"{path}:{line}: {message}")
+
+
+def unescape_gift(text):
+    text = GIFT_NEWLINE.sub("\n", text)
+    return GIFT_ESCAPES.sub(r"\1", text)
+
+
+def has_unescaped_open_brace(line):
+    stripped = line.rstrip()
+    if not stripped.endswith("{"):
+        return False
+    # Count consecutive backslashes before the trailing '{'
+    bs = 0
+    idx = len(stripped) - 2
+    while idx >= 0 and stripped[idx] == "\\":
+        bs += 1
+        idx -= 1
+    return bs % 2 == 0
 
 
 def read_meta(lines, i, path, allowed):
@@ -122,8 +151,15 @@ def parse(path):
         fail(path, 1, f"missing test metadata: {', '.join(sorted(missing))}")
     if test["format-version"] != "1.0":
         fail(path, 1, "only SAT-GIFT format-version=1.0 supported")
-    if test["section"] != "Math":
-        fail(path, 1, "this parser currently supports section=Math")
+
+    section = test["section"]
+    if section not in SECTION_DOMAINS:
+        fail(
+            path,
+            1,
+            f"unsupported section '{section}'; expected one of: {', '.join(sorted(SECTION_DOMAINS))}",
+        )
+    allowed_domains = SECTION_DOMAINS[section]
 
     duration = integer(test, "duration", path, 1, positive=True)
     declared = integer(test, "question-count", path, 1, positive=True)
@@ -146,7 +182,7 @@ def parse(path):
         if missing:
             fail(path, meta_start, f"missing question metadata: {', '.join(sorted(missing))}")
 
-        m = NAME.match(lines[i].strip())
+        m = NAME_LINE.match(lines[i].strip())
         if not m:
             fail(path, i + 1, "expected ::QUESTION-ID:: or ::QUESTION-ID | Title:: after metadata")
 
@@ -162,8 +198,8 @@ def parse(path):
             fail(path, i + 1, f"duplicate question ID {qm['id']}")
         seen.add(qm["id"])
 
-        if qm["domain"] not in DOMAINS:
-            fail(path, i + 1, "invalid SAT domain")
+        if qm["domain"] not in allowed_domains:
+            fail(path, i + 1, f"invalid SAT {section} domain: {qm['domain']}")
         if qm["difficulty"] not in ("Easy", "Medium", "Hard"):
             fail(path, i + 1, "invalid difficulty")
         if qm["type"] not in ("mcq", "numeric"):
@@ -171,40 +207,64 @@ def parse(path):
         for k in ("estimated-time", "points"):
             integer(qm, k, path, i + 1, positive=True)
 
-        i += 1
         prompt = []
-        while i < len(lines) and not lines[i].strip().startswith("{"):
+        inline_rest = m.group(2).strip()
+        single_line_block = None
+        found_open = False
+
+        if inline_rest:
+            if has_unescaped_open_brace(inline_rest):
+                before_brace = inline_rest[:-1].strip()
+                if before_brace:
+                    prompt.append(before_brace)
+                found_open = True
+                i += 1
+            else:
+                prompt.append(inline_rest)
+                i += 1
+        else:
+            i += 1
+
+        while not found_open and i < len(lines):
             if META.match(lines[i]):
                 fail(path, i + 1, "metadata inside question prompt")
+            stripped = lines[i].strip()
+            if stripped.startswith("{") and stripped.endswith("}") and len(stripped) > 1:
+                single_line_block = stripped
+                found_open = True
+                i += 1
+                break
+            if has_unescaped_open_brace(lines[i]):
+                before_brace = lines[i].rstrip()[:-1].strip()
+                if before_brace:
+                    prompt.append(before_brace)
+                found_open = True
+                i += 1
+                break
             prompt.append(lines[i])
             i += 1
 
-        if i >= len(lines):
+        if not found_open:
             fail(path, i, "missing answer block {")
-        prompt = "\n".join(prompt).strip()
-        if not prompt:
-            fail(path, i + 1, "empty question prompt")
+
+        prompt_text = unescape_gift("\n".join(prompt)).strip()
+        if not prompt_text:
+            fail(path, i, "empty question prompt")
 
         options, correct_index, numeric, feedback = [], None, None, []
         in_feedback = False
         closed = False
 
-        open_line = lines[i].strip()
-        if len(open_line) > 1 and open_line.endswith("}"):
-            # Single-line answer block, e.g., {#4:0.01}
-            inner = open_line[1:-1].strip()
+        if single_line_block is not None:
+            inner = single_line_block[1:-1].strip()
             if not inner:
-                fail(path, i + 1, "empty answer block")
+                fail(path, i, "empty answer block")
             if qm["type"] == "numeric":
-                numeric = parse_numeric_line(inner, path, i + 1)
+                numeric = parse_numeric_line(inner, path, i)
             else:
-                fail(path, i + 1, "single-line MCQ answer block not supported")
+                fail(path, i, "single-line MCQ answer block not supported")
             closed = True
-            i += 1
         else:
-            if open_line != "{":
-                fail(path, i + 1, "expected '{' on its own line or complete '{...}' block")
-            i += 1
             while i < len(lines):
                 text = lines[i].strip()
                 if text == "}":
@@ -223,6 +283,7 @@ def parse(path):
                         if not text.startswith(("=", "~")):
                             fail(path, i + 1, "MCQ answer must begin = or ~")
                         choice_text = WEIGHT_PREFIX.sub("", text[1:].strip()).strip()
+                        choice_text = unescape_gift(choice_text)
                         if not choice_text:
                             fail(path, i + 1, "empty answer choice")
                         if text.startswith("="):
@@ -255,7 +316,7 @@ def parse(path):
                 i += 1
                 while i < len(lines):
                     stripped = lines[i].strip()
-                    if META.match(lines[i]) or NAME.match(stripped):
+                    if META.match(lines[i]) or NAME_LINE.match(stripped):
                         break
                     if lines[i].lstrip().startswith("//") and not lines[i].lstrip().startswith("// @sat:"):
                         break
@@ -264,7 +325,7 @@ def parse(path):
                     feedback.append(lines[i])
                     i += 1
 
-        explanation = "\n".join(feedback).strip()
+        explanation = unescape_gift("\n".join(feedback)).strip()
         if not explanation:
             fail(path, i, "missing #### explanation")
 
@@ -283,12 +344,12 @@ def parse(path):
             "domain": qm["domain"],
             "skill": qm["skill"],
             "difficulty": qm["difficulty"],
-            "question": prompt,
+            "question": prompt_text,
             "explanation": explanation,
             "answerEncoded": base64.b64encode(canonical.encode("utf-8")).decode("ascii"),
         }
         if q_title:
-            question["title"] = q_title
+            question["title"] = unescape_gift(q_title)
         if options:
             question["options"] = options
         if numeric is not None:
@@ -313,7 +374,7 @@ def parse(path):
         "schemaVersion": "1.0",
         "testId": test["test-id"],
         "title": test["title"],
-        "section": test["section"],
+        "section": section,
         "durationMinutes": duration,
         "questionCount": len(questions),
         "questions": questions,
@@ -385,6 +446,8 @@ def main():
         ap.error("-o requires one input file")
     if args.output and args.out_dir:
         ap.error("use -o or --out-dir, not both")
+    if args.output and args.output.is_dir():
+        ap.error("-o expects a file path, not a directory (use --out-dir instead)")
 
     failed = False
     for file in files:
