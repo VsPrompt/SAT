@@ -1,0 +1,297 @@
+// @sat:format-version=1.0
+// @sat:test-id=math-practice-01
+// @sat:title=SAT Math Practice #1
+// @sat:section=Math
+// @sat:description=Advanced SAT Math practice
+// @sat:target-score=740-790
+// @sat:difficulty=Hard
+// @sat:duration=32
+// @sat:question-count=20
+// @sat:calculator=Allowed
+// @sat:version=1.0.0
+// @sat:created=2027-01-01
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+// @sat:id=M01-Q001
+// @sat:domain=Algebra
+// @sat:skill=Systems of Linear Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=systems,no-solution
+::M01-Q001::In the system 3x − 4y \= 7 and kx + 6y \= 5, k is a constant. If the system has no solution, what is the value of k? {
+=−9/2
+~−2
+~2
+~9/2
+####No solution means the lines are parallel and distinct. Equal slopes give 3/4 \= −k/6, so k \= −9/2. The y-intercepts then differ, so the lines never meet.
+}
+
+// @sat:id=M01-Q002
+// @sat:domain=Algebra
+// @sat:skill=Linear Equations in One Variable
+// @sat:difficulty=Hard
+// @sat:type=spr
+// @sat:estimated-time=80
+// @sat:tags=identity,infinite-solutions
+::M01-Q002::The equation 5(x − 2) + 3k \= ax + 14 has infinitely many solutions, where a and k are constants. What is the value of a + k? {
+#13
+####The left side is 5x + (3k − 10). Both sides must be identical, so a \= 5 and 3k − 10 \= 14, giving k \= 8. Therefore a + k \= 13.
+}
+
+// @sat:id=M01-Q003
+// @sat:domain=Algebra
+// @sat:skill=Linear Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=85
+// @sat:tags=linear,slope
+::M01-Q003::The function f is linear. For all x, f(x + 3) − f(x − 1) \= 20, and f(2) \= 7. What is the value of f(10)? {
+~27
+~40
+=47
+~57
+####The inputs differ by 4, so the slope is 20/4 \= 5. Then f(10) \= f(2) + 5(10 − 2) \= 7 + 40 \= 47.
+}
+
+// @sat:id=M01-Q004
+// @sat:domain=Algebra
+// @sat:skill=Linear Equations in Two Variables
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=100
+// @sat:tags=perpendicular,intercept
+::M01-Q004::Line k has equation 2x + 5y \= 11. Line m is perpendicular to line k and passes through (4, −1). What is the x-coordinate of the x-intercept of line m? {
+~−11
+~2/5
+~18/5
+=22/5
+####The slope of k is −2/5, so the slope of m is 5/2. Line m is y + 1 \= (5/2)(x − 4). Setting y \= 0 gives 1 \= (5/2)(x − 4), so x \= 22/5.
+}
+
+// @sat:id=M01-Q005
+// @sat:domain=Algebra
+// @sat:skill=Systems of Linear Equations
+// @sat:difficulty=Medium
+// @sat:type=spr
+// @sat:estimated-time=70
+// @sat:tags=systems,elimination
+::M01-Q005::If 4x + 3y \= 29 and 3x + 4y \= 27, what is the value of x − y? {
+#2
+####Subtract the second equation from the first\: (4x − 3x) + (3y − 4y) \= 29 − 27, so x − y \= 2.
+}
+
+// @sat:id=M01-Q006
+// @sat:domain=Algebra
+// @sat:skill=Linear Systems in Context
+// @sat:difficulty=Medium
+// @sat:type=mcq
+// @sat:estimated-time=85
+// @sat:tags=mixture,word-problem
+::M01-Q006::A chemist mixes a 30% acid solution with a 70% acid solution to make 50 liters of a 46% acid solution. How many liters of the 70% solution are used? {
+~16
+=20
+~30
+~34
+####Let h be the liters of 70% solution. Then 0.70h + 0.30(50 − h) \= 0.46(50), so 15 + 0.40h \= 23 and h \= 20.
+}
+
+// @sat:id=M01-Q007
+// @sat:domain=Algebra
+// @sat:skill=Absolute Value Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=110
+// @sat:tags=absolute-value,roots
+::M01-Q007::The equation |2x − 7| \= k, where k is a positive constant, has two solutions. The product of the solutions is 6. What is the value of k? {
+~3
+=5
+~7
+~25
+####The solutions are (7 + k)/2 and (7 − k)/2. Their product is (49 − k²)/4 \= 6, so k² \= 25. Since k is positive, k \= 5.
+}
+
+// @sat:id=M01-Q008
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Equations
+// @sat:difficulty=Medium
+// @sat:type=spr
+// @sat:estimated-time=70
+// @sat:tags=quadratic,discriminant
+::M01-Q008::The equation 2x² − 12x + c \= 0 has exactly one real solution, where c is a constant. What is the value of c? {
+#18
+####Exactly one solution means the discriminant is zero\: (−12)² − 4(2)(c) \= 0, so 144 \= 8c and c \= 18.
+}
+
+// @sat:id=M01-Q009
+// @sat:domain=Advanced Math
+// @sat:skill=Nonlinear Systems
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=105
+// @sat:tags=tangent,discriminant
+::M01-Q009::In the xy-plane, the line y \= 2x + b intersects the parabola y \= x² − 4x + 11 at exactly one point. What is the value of b? {
+~−2
+=2
+~3
+~11
+####Setting the expressions equal gives x² − 6x + (11 − b) \= 0. One solution requires 36 − 4(11 − b) \= 0, so b \= 2.
+}
+
+// @sat:id=M01-Q010
+// @sat:domain=Advanced Math
+// @sat:skill=Exponential Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=110
+// @sat:tags=exponential,percent-change
+::M01-Q010::The function f(x) \= 1200(0.81)^(x/2) models the value, in dollars, of a device x years after purchase. By what percent does the value decrease each year? {
+~9.5%
+=10%
+~19%
+~81%
+####Rewrite (0.81)^(x/2) as (√0.81)^x \= (0.9)^x. Each year the value is 90% of the previous value, a 10% decrease. The 19% figure is the decrease over two years.
+}
+
+// @sat:id=M01-Q011
+// @sat:domain=Advanced Math
+// @sat:skill=Rational Equations
+// @sat:difficulty=Hard
+// @sat:type=spr
+// @sat:estimated-time=120
+// @sat:tags=rational,extraneous
+::M01-Q011::What is the solution to the equation x/(x − 3) + 2/(x + 1) \= 12/((x − 3)(x + 1))? {
+#-6
+####Multiply by (x − 3)(x + 1)\: x(x + 1) + 2(x − 3) \= 12, so x² + 3x − 18 \= 0 and (x + 6)(x − 3) \= 0. Since x \= 3 makes a denominator zero, the only solution is −6.
+}
+
+// @sat:id=M01-Q012
+// @sat:domain=Advanced Math
+// @sat:skill=Polynomial Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=polynomial,factor-theorem
+::M01-Q012::The polynomial p(x) \= x³ + ax² − 5x + 6 has x − 2 as a factor, where a is a constant. What is the value of a? {
+~−3
+=−1
+~1
+~3
+####By the factor theorem, p(2) \= 0. So 8 + 4a − 10 + 6 \= 0, which gives a \= −1.
+}
+
+// @sat:id=M01-Q013
+// @sat:domain=Advanced Math
+// @sat:skill=Function Transformations
+// @sat:difficulty=Medium
+// @sat:type=mcq
+// @sat:estimated-time=80
+// @sat:tags=vertex,translation
+::M01-Q013::The function f is defined by f(x) \= 3(x − 1)² − 5. If g(x) \= f(x + 4) + 2, what is the vertex of the graph of y \= g(x) in the xy-plane? {
+=(−3, −3)
+~(−3, −7)
+~(5, −3)
+~(5, −7)
+####The vertex of f is (1, −5). Replacing x with x + 4 shifts the graph 4 units left, and adding 2 shifts it up 2 units. The vertex is (−3, −3).
+}
+
+// @sat:id=M01-Q014
+// @sat:domain=Advanced Math
+// @sat:skill=Rational Exponents
+// @sat:difficulty=Hard
+// @sat:type=spr
+// @sat:estimated-time=90
+// @sat:tags=exponents,radicals
+// @sat:accept=13/6,2.166,2.167
+::M01-Q014::For a > 1, the expression (∛(a⁵))(√a) is equivalent to a^n. What is the value of n? {
+#2.16666667:0.0007
+####∛(a⁵) \= a^(5/3) and √a \= a^(1/2). Add the exponents\: 5/3 + 1/2 \= 13/6.
+}
+
+// @sat:id=M01-Q015
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Percentages
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=percent,successive-change
+::M01-Q015::The price of an item is increased by 25% and then decreased by p%. The final price is 10% less than the original price. What is the value of p? {
+~15
+~18
+=28
+~35
+####With original price P\: 1.25P(1 − p/100) \= 0.90P. So 1 − p/100 \= 0.72 and p \= 28.
+}
+
+// @sat:id=M01-Q016
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=One-Variable Data
+// @sat:difficulty=Medium
+// @sat:type=mcq
+// @sat:estimated-time=85
+// @sat:tags=mean
+::M01-Q016::The mean of 15 numbers is 24. When one number is removed, the mean of the remaining 14 numbers is 23. What number was removed? {
+~1
+~25
+=38
+~39
+####The original sum is 15 × 24 \= 360 and the new sum is 14 × 23 \= 322. The removed number is 360 − 322 \= 38.
+}
+
+// @sat:id=M01-Q017
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Conditional Probability
+// @sat:difficulty=Medium
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=probability,conditional
+::M01-Q017::A group has 120 juniors and 80 seniors. Of these, 45 juniors and 35 seniors take statistics. If a student who takes statistics is chosen at random, what is the probability that the student is a senior? {
+~7/40
+~2/5
+=7/16
+~9/16
+####The condition limits the sample to the 45 + 35 \= 80 students who take statistics. Of these, 35 are seniors, so the probability is 35/80 \= 7/16.
+}
+
+// @sat:id=M01-Q018
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Circle Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=circle,completing-the-square
+::M01-Q018::A circle in the xy-plane has equation x² + y² − 8x + 6y \= 11. What is the radius of the circle? {
+~5
+=6
+~11
+~36
+####Complete the square\: (x − 4)² + (y + 3)² \= 11 + 16 + 9 \= 36. The radius is √36 \= 6.
+}
+
+// @sat:id=M01-Q019
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Right Triangle Trigonometry
+// @sat:difficulty=Hard
+// @sat:type=spr
+// @sat:estimated-time=90
+// @sat:tags=trigonometry,area
+::M01-Q019::In right triangle ABC, angle C is the right angle, sin A \= 5/13, and AB \= 39. What is the area of triangle ABC? {
+#270
+####BC \= 39(5/13) \= 15. By the Pythagorean theorem, AC \= √(39² − 15²) \= 36. The area is (1/2)(15)(36) \= 270.
+}
+
+// @sat:id=M01-Q020
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Similar Solids
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=100
+// @sat:tags=similarity,volume
+::M01-Q020::Two right circular cones are similar. The ratio of the surface area of the smaller cone to that of the larger cone is 9 to 25. If the volume of the smaller cone is 54 cubic centimeters, what is the volume, in cubic centimeters, of the larger cone? {
+~90
+~150
+=250
+~450
+####An area ratio of 9 to 25 means a length ratio of 3 to 5, so the volume ratio is 27 to 125. The larger volume is 54(125/27) \= 250.
+}

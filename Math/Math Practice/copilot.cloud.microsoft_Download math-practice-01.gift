@@ -1,0 +1,290 @@
+// @sat:format-version=1.0
+// @sat:test-id=math-practice-01
+// @sat:title=SAT Math Practice #1
+// @sat:section=Math
+// @sat:description=Advanced SAT Math practice covering algebra, advanced math, data analysis, and geometry
+// @sat:target-score=740-790
+// @sat:difficulty=Hard
+// @sat:duration=32
+// @sat:question-count=20
+// @sat:calculator=Allowed
+// @sat:version=1.0.0
+// @sat:created=2027-01-01
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+// Custom extensions: @sat: metadata comments; @sat:explanation after each question.
+// Numerical responses use Moodle GIFT short-answer syntax {=value}.
+
+// @sat:id=M01-Q001
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=quadratic,roots
+// @sat:explanation=Let roots be r and 3r. Then 4r=k+3 and 3r^2=4k. Substituting r=(k+3)/4 gives 3(k+3)^2=64k, so 3k^2-46k+27=0. The sum of the two possible k values is 46/3.
+::M01-Q001::For x^2 - (k+3)x + 4k = 0, one root is three times the other. What is the sum of all possible values of k? {
+~4
+~6
+=46/3
+~16
+}
+
+// @sat:id=M01-Q002
+// @sat:domain=Advanced Math
+// @sat:skill=Polynomial Factors
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=polynomials,factors
+// @sat:explanation=P(2)=0 gives 2a+b=2; P(-3)=0 gives -3a+b=-13. Thus a=3 and b=-4, so a+b=-1.
+::M01-Q002::If P(x)=x^3+ax^2+bx-12 has factors x-2 and x+3, what is a+b? {
+~1
+=-1
+~5
+~-5
+}
+
+// @sat:id=M01-Q003
+// @sat:domain=Algebra
+// @sat:skill=Systems of Equations
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=90
+// @sat:tags=systems,parameters
+// @sat:explanation=For the equations to represent the same line, every coefficient must double. Hence k=2(2)=4.
+::M01-Q003::The lines 3x+2y=17 and 6x+ky=34 have infinitely many solutions. What is k? {
+=4
+}
+
+// @sat:id=M01-Q004
+// @sat:domain=Advanced Math
+// @sat:skill=Exponential Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=exponential,growth
+// @sat:explanation=Six years contains three 2-year periods. The factor is 1.2^3=1.728, giving 72.8% growth.
+::M01-Q004::A quantity grows by 20% every 2 years. What is its approximate percent growth over 6 years? {
+~44%
+~60%
+=72.8%
+~120%
+}
+
+// @sat:id=M01-Q005
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Ratios and Proportions
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=90
+// @sat:tags=mixtures,percent
+// @sat:explanation=Initially there are 12 liters acid. Solve (12+x)/(30+x)=0.60: 12+x=18+0.6x, so x=15.
+::M01-Q005::A 30-liter solution is 40% acid. How many liters of pure acid must be added to make the mixture 60% acid? {
+=15
+}
+
+// @sat:id=M01-Q006
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Circle Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=circles,coordinate-geometry
+// @sat:explanation=Set y=0: (x-3)^2+16=25, so (x-3)^2=9 and x=0 or 6.
+::M01-Q006::The circle (x-3)^2+(y+4)^2=25 intersects the x-axis at which x-coordinates? {
+=0 and 6
+~1 and 5
+~-2 and 8
+~3 and 8
+}
+
+// @sat:id=M01-Q007
+// @sat:domain=Advanced Math
+// @sat:skill=Rational Expressions
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=95
+// @sat:tags=rational,equations
+// @sat:explanation=Factor the numerator as (x-2)(x+2). Since x is not 2, x+2=11 and x=9.
+::M01-Q007::For x not equal to 2, (x^2-4)/(x-2)=11. What is x? {
+=9
+}
+
+// @sat:id=M01-Q008
+// @sat:domain=Algebra
+// @sat:skill=Linear Functions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=85
+// @sat:tags=linear,modeling
+// @sat:explanation=The fixed fee is 18-5(2.40)=6. An 11-mile ride costs 6+11(2.40)=$32.40.
+::M01-Q008::A taxi charges a fixed fee plus $2.40 per mile. A 5-mile ride costs $18. What is the cost of an 11-mile ride? {
+~$26.40
+~$30.00
+=$32.40
+~$44.40
+}
+
+// @sat:id=M01-Q009
+// @sat:domain=Advanced Math
+// @sat:skill=Function Composition
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=90
+// @sat:tags=functions,composition
+// @sat:explanation=g(-1)=3, and f(3)=2(9)-3=15.
+::M01-Q009::If f(x)=2x^2-3 and g(x)=x+4, what is f(g(-1))? {
+=15
+}
+
+// @sat:id=M01-Q010
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Statistics
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=mean,outliers
+// @sat:explanation=Their total is 5(18)=90. The four known values sum to 70, so the fifth is 20.
+::M01-Q010::The mean of five numbers is 18. Four of them are 11, 16, 20, and 23. What is the fifth number? {
+~18
+=20
+~22
+~24
+}
+
+// @sat:id=M01-Q011
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Similar Triangles
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=95
+// @sat:tags=similarity,area
+// @sat:explanation=Areas scale by the square of the side ratio: 27(5/3)^2=75.
+::M01-Q011::Two similar triangles have corresponding side lengths in the ratio 3 to 5. The smaller triangle has area 27. What is the area of the larger triangle? {
+=75
+}
+
+// @sat:id=M01-Q012
+// @sat:domain=Advanced Math
+// @sat:skill=Quadratic Vertex
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=parabola,vertex
+// @sat:explanation=The vertex occurs at x=12/4=3. Then f(3)=18-36+7=-11.
+::M01-Q012::For f(x)=2x^2-12x+7, what is the minimum value of f(x)? {
+=-11
+~-7
+~3
+~7
+}
+
+// @sat:id=M01-Q013
+// @sat:domain=Algebra
+// @sat:skill=Inequalities
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=90
+// @sat:tags=absolute-value,inequalities
+// @sat:explanation=-9<2x-5<9 implies -2<x<7. The integers -1 through 6 give 8 values.
+::M01-Q013::How many integers x satisfy |2x-5|<9? {
+=8
+}
+
+// @sat:id=M01-Q014
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Probability
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=probability,without-replacement
+// @sat:explanation=The probability is (4/9)(3/8)=12/72=1/6.
+::M01-Q014::A bag contains 4 red, 3 blue, and 2 green marbles. Two marbles are selected without replacement. What is the probability both are red? {
+=1/6
+~2/9
+~1/3
+~4/9
+}
+
+// @sat:id=M01-Q015
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Right Triangle Trigonometry
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=90
+// @sat:tags=trigonometry,triangles
+// @sat:explanation=The complementary leg is sqrt(13^2-5^2)=12, so cos(theta)=12/13.
+::M01-Q015::In a right triangle, sin(theta)=5/13 for an acute angle theta. What is 13cos(theta)? {
+=12
+}
+
+// @sat:id=M01-Q016
+// @sat:domain=Advanced Math
+// @sat:skill=Radical Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=radicals,extraneous-roots
+// @sat:explanation=The right side requires x>=1. Squaring gives x+5=(x-1)^2, or x^2-3x-4=0. Candidates are 4 and -1; only x=4 satisfies the original equation.
+::M01-Q016::What is the solution to sqrt(x+5)=x-1? {
+~1
+=4
+~5
+~9
+}
+
+// @sat:id=M01-Q017
+// @sat:domain=Algebra
+// @sat:skill=Systems and Parameters
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=95
+// @sat:tags=systems,intersection
+// @sat:explanation=At x=4 the second line gives y=9. Then 9=3(4)+b, so b=-3.
+::M01-Q017::The lines y=3x+b and y=-2x+17 intersect at a point with x-coordinate 4. What is b? {
+=-3
+}
+
+// @sat:id=M01-Q018
+// @sat:domain=Problem-Solving and Data Analysis
+// @sat:skill=Percent Change
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=percent,reverse-percent
+// @sat:explanation=The successive multipliers are 1.25 and 0.80. Their product is 1, so the price is unchanged.
+::M01-Q018::A price is increased by 25% and then decreased by 20%. Relative to the original price, the final price is {
+=unchanged
+~5% higher
+~5% lower
+~10% lower
+}
+
+// @sat:id=M01-Q019
+// @sat:domain=Geometry and Trigonometry
+// @sat:skill=Volume
+// @sat:difficulty=Hard
+// @sat:type=numeric
+// @sat:estimated-time=95
+// @sat:tags=cylinders,volume
+// @sat:explanation=Volume is proportional to r^2h. Doubling radius multiplies volume by 4 and halving height multiplies it by 1/2; the net factor is 2.
+::M01-Q019::A cylinder has radius 3 and height 8. A second cylinder has twice the radius and half the height. What is the ratio of the second volume to the first volume? {
+=2
+}
+
+// @sat:id=M01-Q020
+// @sat:domain=Advanced Math
+// @sat:skill=Exponential Equations
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=exponents,equations
+// @sat:explanation=Write both sides with base 3: 3^(2x-2)=3^(6x-9). Thus 2x-2=6x-9, so x=7/4.
+::M01-Q020::If 9^(x-1)=27^(2x-3), what is x? {
+~1
+~5/4
+=7/4
+~2
+}

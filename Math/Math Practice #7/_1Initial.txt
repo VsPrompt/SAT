@@ -1,1 +1,0 @@
-Generate advanced (740-790) SAT practice question set of 20 for Math. make interative UI that mimics test env, at end of test, generate a list wrongly answered questions and save to a file with proper name + time stamp.

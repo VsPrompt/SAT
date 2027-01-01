@@ -128,18 +128,19 @@ def integer(meta, key, path, line, required=False, positive=False):
 
 
 def parse_numeric_line(text, path, line):
-    if not text.startswith("#"):
-        fail(path, line, "numeric answer must start with #")
-    value, sep_tol, tol = text[1:].partition(":")
+    if not text.startswith('#'):
+        fail(path, line, 'numeric answer must start with #')
+    value, sep_tol, tol = text[1:].partition(':')
     if not sep_tol:
-        fail(path, line, "numeric answer requires #value:tolerance")
+        tol = '0'
     try:
         val, tolerance = float(value), float(tol)
         if not (math.isfinite(val) and math.isfinite(tolerance)) or tolerance < 0:
             raise ValueError()
     except ValueError:
-        fail(path, line, "invalid numeric answer/tolerance")
-    return {"value": value.strip(), "tolerance": tolerance}
+        fail(path, line, 'invalid numeric answer/tolerance')
+    return {'value': value.strip(), 'tolerance': tolerance}
+
 
 
 def parse(path):
@@ -202,8 +203,8 @@ def parse(path):
             fail(path, i + 1, f"invalid SAT {section} domain: {qm['domain']}")
         if qm["difficulty"] not in ("Easy", "Medium", "Hard"):
             fail(path, i + 1, "invalid difficulty")
-        if qm["type"] not in ("mcq", "numeric"):
-            fail(path, i + 1, "type must be mcq or numeric")
+        if qm["type"] not in ("mcq", "numeric", "spr"):
+            fail(path, i + 1, "type must be mcq or numeric/spr")
         for k in ("estimated-time", "points"):
             integer(qm, k, path, i + 1, positive=True)
 
@@ -397,6 +398,17 @@ def parse(path):
 
     return result
 
+def js_string(data):
+    return json.dumps(data, ensure_ascii=False, indent=2).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+
+def output_data(data, path, fmt):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if fmt == 'js':
+        text = 'window.SAT_TESTS = window.SAT_TESTS || {};\n'
+        text += 'window.SAT_TESTS['+json.dumps(data['testId'])+'] = '+js_string(data)+';\n'
+    else: text = json.dumps(data, ensure_ascii=False, indent=2)+'\n'
+    path.write_text(text, encoding='utf-8')
+
 
 def write_result(data, output, fmt):
     payload = json.dumps(data, ensure_ascii=False, indent=2)
@@ -421,52 +433,59 @@ def write_result(data, output, fmt):
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(payload, encoding="utf-8")
 
+def output_manifest(entries, path):
+    """Each entry has id, title, file, questions, duration, targetScore, difficulty."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('window.SAT_TEST_MANIFEST = '+js_string(entries)+';\n', encoding='utf-8')
 
-def main():
-    ap = argparse.ArgumentParser(
-        description="Validate SAT-GIFT 1.0 and build offline/online question data"
-    )
-    ap.add_argument("source", type=Path, help="GIFT file or directory of .gift files")
-    ap.add_argument("-o", "--output", type=Path, help="output filename for one source file")
-    ap.add_argument("--out-dir", type=Path, help="output directory (for one or many files)")
-    ap.add_argument("--format", choices=("js", "json"), default="js")
-    ap.add_argument("--validate-only", action="store_true")
-    args = ap.parse_args()
-
-    if args.source.is_dir():
-        files = sorted(args.source.glob("*.gift"))
-    elif args.source.is_file():
-        files = [args.source]
-    else:
-        ap.error("source does not exist")
-
-    if not files:
-        ap.error("no .gift files found")
-    if args.output and len(files) != 1:
-        ap.error("-o requires one input file")
-    if args.output and args.out_dir:
-        ap.error("use -o or --out-dir, not both")
-    if args.output and args.output.is_dir():
-        ap.error("-o expects a file path, not a directory (use --out-dir instead)")
-
-    failed = False
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Convert SAT-GIFT and generate a lazy-load test manifest')
+    ap.add_argument('source', type=Path, help='one .gift file or directory of .gift files')
+    ap.add_argument('-o', '--output', type=Path, help='output for single input')
+    ap.add_argument('--out-dir', type=Path, help='output directory (default: source parent/data)')
+    ap.add_argument('--format', choices=('js', 'json'), default='js')
+    ap.add_argument('--manifest', type=Path, help='manifest path (default: <out-dir>/tests.js)')
+    ap.add_argument('--no-manifest', action='store_true')
+    ap.add_argument('--validate-only', action='store_true')
+    args = ap.parse_args(argv)
+    if args.source.is_dir(): files = sorted(args.source.glob('*.gift'))
+    elif args.source.is_file(): files = [args.source]
+    else: ap.error('source does not exist')
+    if not files: ap.error('no .gift files found')
+    if args.output and len(files) != 1: ap.error('-o requires one input file')
+    if args.output and args.out_dir: ap.error('use -o or --out-dir, not both')
+    if args.format == 'json' and not args.no_manifest and not args.validate_only:
+        ap.error('JSON is not classic-script lazy-loadable; use --no-manifest or --format js')
+    out_dir = args.out_dir or (args.output.parent if args.output else args.source.parent / 'data' if args.source.is_file() else args.source / 'data')
+    results, failed, used_ids, used_names = [], False, set(), set()
     for file in files:
         try:
             data = parse(file)
-            if not args.validate_only:
-                out = args.output or (args.out_dir or file.parent / "data") / (
-                    file.stem + "." + args.format
-                )
-                write_result(data, out, args.format)
-                print(f"OK {file}: {len(data['questions'])} questions -> {out}")
-            else:
-                print(f"OK {file}: {len(data['questions'])} questions")
+            if data['testId'] in used_ids: raise GiftError(f'{file}: duplicate test-id {data["testId"]}')
+            used_ids.add(data['testId'])
+            dest = args.output or out_dir / (file.stem + '.' + args.format)
+            if dest.name in used_names: raise GiftError(f'{file}: duplicate output filename {dest.name}')
+            used_names.add(dest.name)
+            results.append((file, data, dest))
         except (GiftError, OSError, UnicodeError) as exc:
-            failed = True
-            print(f"ERROR {exc}", file=sys.stderr)
+            print('ERROR '+str(exc), file=sys.stderr); failed = True
+    if failed: return 1  # all-or-nothing: do not publish partial manifest
+    if args.validate_only:
+        for file, data, _ in results: print(f'OK {file}: {data["questionCount"]} questions')
+        return 0
+    manifest = []
+    for file, data, dest in results:
+        output_data(data, dest, args.format)
+        manifest.append({'id': data['testId'], 'title': data['title'],
+                         'file': dest.name, 'questions': data['questionCount'],
+                         'duration': data['durationMinutes'],
+                         'targetScore': data.get('targetScore', ''),
+                         'difficulty': data.get('difficulty', '')})
+        print(f'OK {file}: {data["questionCount"]} questions -> {dest}')
+    if not args.no_manifest:
+        manifest_path = args.manifest or out_dir / 'tests.js'
+        output_manifest(manifest, manifest_path)
+        print(f'Manifest: {len(manifest)} tests -> {manifest_path}')
+    return 0
 
-    return 1 if failed else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == '__main__': sys.exit(main())

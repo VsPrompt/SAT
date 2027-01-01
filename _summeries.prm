@@ -44,7 +44,7 @@ Vue 3 application
 
 
 
-Support multiple practice tests, including Math Practice #7.
+
 Separate question data from the UI.
 Support multiple-choice and student-produced numerical responses.
 Store answers and detailed explanations.

@@ -1,0 +1,312 @@
+// @sat:format-version=1.0
+// @sat:test-id=english-practice-01
+// @sat:title=SAT Reading and Writing Practice #1
+// @sat:section=Reading and Writing
+// @sat:description=Advanced SAT Reading and Writing practice targeting the 740-800 score range. Original questions aligned to the four College Board content domains.
+// @sat:target-score=740-800
+// @sat:difficulty=Hard
+// @sat:duration=32
+// @sat:question-count=20
+// @sat:calculator=Not applicable
+// @sat:version=1.0.0
+// @sat:created=2027-01-01
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+// Note: The SAT Reading and Writing section uses selected-response questions;
+// student-produced numerical responses are not part of this section.
+
+// @sat:id=E01-Q001
+// @sat:domain=Information and Ideas
+// @sat:skill=Central Ideas and Details
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=central-idea,scientific-research,inference
+::E01-Q001::A historian examining nineteenth-century lighthouse records found that the introduction of more powerful lamps did not immediately reduce shipwrecks. In several coastal regions, wrecks increased for a decade after the lamps were installed, partly because shipping traffic also expanded and partly because captains began navigating closer to shore. The historian cautions that the raw wreck totals cannot establish whether the new lamps made navigation safer; the number of voyages and the routes ships traveled must also be considered. Which choice best states the main idea of the text? {
+=Evaluating the safety effect of improved lighthouse lamps requires considering changes in maritime activity, not merely counting shipwrecks.#Correct. The historian argues that wreck totals alone are insufficient because traffic volume and navigation routes changed.
+~The introduction of powerful lighthouse lamps caused captains to take greater risks, making coastal travel more dangerous.#The text mentions closer navigation as one contributing factor but does not establish that the lamps caused riskier behavior or increased danger overall.
+~Nineteenth-century historians generally underestimated the influence of technological improvements on shipping.#The passage makes no claim about historians generally.
+~The expansion of shipping traffic made lighthouse improvements unnecessary in several coastal regions.#The passage does not suggest that the lamps were unnecessary.
+}
+
+// @sat:id=E01-Q002
+// @sat:domain=Craft and Structure
+// @sat:skill=Words in Context
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=vocabulary,context,precision
+::E01-Q002::In describing the poet's revisions, the critic notes that the final version is not simply more concise than the draft; rather, its carefully placed repetitions make the speaker's uncertainty more **palpable**. As a result, the poem's emotional tension is conveyed without explicit statements of doubt. As used in the text, "palpable" most nearly means ____. {
+=perceptible#Correct. The repetitions make the uncertainty readily felt or discernible.
+~physical#The word can refer to something tangible, but here it describes an emotional quality.
+~unavoidable#The passage does not say that uncertainty cannot be escaped.
+~obvious#"Obvious" is too strong: the effect is conveyed indirectly through poetic technique.
+}
+
+// @sat:id=E01-Q003
+// @sat:domain=Expression of Ideas
+// @sat:skill=Transitions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=65
+// @sat:tags=transitions,contrast,logic
+::E01-Q003::Ecologist Mara Velez expected the restored marsh to attract the same bird species recorded there a century ago. The survey did find several historical species, but it also documented a substantial population of birds that had not previously been observed in the area. ____, the restoration appears to have created habitat suitable for both returning species and newer arrivals. Which choice completes the text with the most logical transition? {
+=Taken together,#Correct. This transition draws a conclusion from both findings.
+~By contrast,#No contrast is being introduced; the sentence synthesizes the findings.
+~For example,#The sentence is a conclusion, not an example.
+~Nevertheless,#The second sentence does not concede or oppose the first; it builds on the survey results.
+}
+
+// @sat:id=E01-Q004
+// @sat:domain=Standard English Conventions
+// @sat:skill=Boundaries
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=70
+// @sat:tags=punctuation,independent-clauses,semicolon
+::E01-Q004::The archive's catalog is extensive ____ several boxes of correspondence remain unindexed, limiting researchers' ability to locate relevant documents. Which choice completes the text so that it conforms to the conventions of Standard English? {
+=;#Correct. A semicolon appropriately joins two closely related independent clauses.
+~,#A comma alone would create a comma splice between independent clauses.
+~: although#A colon followed by "although" would not correctly connect the clauses.
+~because#"Because" would create a dependent relationship that does not fit the sentence's structure.
+}
+
+// @sat:id=E01-Q005
+// @sat:domain=Information and Ideas
+// @sat:skill=Command of Evidence
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=100
+// @sat:tags=command-of-evidence,experiment,claim
+::E01-Q005::A researcher claims that urban trees can reduce nearby building energy use even when the trees do not directly shade the buildings. Which finding, if true, would most directly support the claim? {
+=Buildings near clusters of trees used less electricity for cooling than comparable buildings nearby, including buildings that received no direct shade.#Correct. This finding links nearby trees to lower cooling demand while ruling out direct shade as the sole explanation.
+~Buildings directly shaded by mature trees had lower indoor temperatures during the afternoon than unshaded buildings.#This supports a benefit of direct shade, not the claim about trees that do not shade buildings.
+~Residents of neighborhoods with more trees reported spending more time outdoors during summer.#This concerns outdoor behavior, not building energy use.
+~Newly planted trees required several years to develop canopies large enough to provide substantial shade.#This addresses the time needed for shade, not an indirect energy effect.
+}
+
+// @sat:id=E01-Q006
+// @sat:domain=Craft and Structure
+// @sat:skill=Text Structure and Purpose
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=structure,purpose,qualification
+::E01-Q006::Some accounts portray the invention of the mechanical clock as an abrupt break with earlier ways of organizing daily life. Yet records from several medieval towns show that bells, market schedules, and seasonal routines had already coordinated communal activity with considerable precision. The mechanical clock therefore did not introduce timekeeping into these communities; it altered the scale and consistency with which time could be measured. Which choice best describes the function of the second sentence? {
+=It presents historical evidence that complicates the broad claim introduced in the first sentence.#Correct. The records show that organized timekeeping predated mechanical clocks.
+~It offers an example of a community that rejected mechanical clocks entirely.#The sentence describes earlier practices, not rejection of clocks.
+~It explains why mechanical clocks were first developed for commercial use.#No explanation of the invention's motivation is given.
+~It argues that seasonal routines were more precise than mechanical measurements.#The sentence says earlier routines coordinated activity with considerable precision, not that they surpassed clocks.
+}
+
+// @sat:id=E01-Q007
+// @sat:domain=Standard English Conventions
+// @sat:skill=Form, Structure, and Sense
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=subject-verb-agreement,collective-noun
+::E01-Q007::The collection of field notes, many of which ____ observations made during the expedition's final week, is being digitized for public access. Which choice completes the text so that it conforms to the conventions of Standard English? {
+=contain#Correct. The plural pronoun "which" refers to "field notes," so the plural verb "contain" is appropriate.
+~contains#The verb would agree with singular "collection," but the relative clause refers to plural "field notes."
+~has contained#This tense is unnecessary and does not fit the simple description.
+~is containing#This progressive construction is unidiomatic in this context and does not resolve the agreement.
+}
+
+// @sat:id=E01-Q008
+// @sat:domain=Information and Ideas
+// @sat:skill=Inferences
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=inference,policy,causation
+::E01-Q008::A city replaced fixed-route recycling collection with a system in which households could request pickups through an app. Participation initially fell in neighborhoods with limited broadband access, but it later recovered after libraries began helping residents submit requests. Which inference is best supported by the text? {
+=The accessibility of the request process affected participation in the recycling program.#Correct. The decline in low-broadband neighborhoods and subsequent recovery after assistance indicate that access mattered.
+~Residents in neighborhoods with limited broadband access were less interested in recycling than other residents.#The passage points to a logistical barrier, not lower interest.
+~The app-based system collected more recyclable material than the fixed-route system.#No comparison of collected material is provided.
+~Libraries eventually replaced the city as the primary provider of recycling services.#Libraries helped residents request pickups; they did not provide collection services.
+}
+
+// @sat:id=E01-Q009
+// @sat:domain=Expression of Ideas
+// @sat:skill=Rhetorical Synthesis
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=rhetorical-synthesis,notes,conciseness
+::E01-Q009::A student is writing a report about architect Lina Bo Bardi. The student has taken the following notes:
+- Bo Bardi was an Italian-born architect who worked primarily in Brazil.
+- The São Paulo Museum of Art (MASP) opened in 1968.
+- MASP's main exhibition volume is suspended above an open public plaza.
+- Bo Bardi wanted the space beneath the museum to remain available for public gatherings.
+- The building's structural design uses large red support beams.
+The student wants to emphasize how MASP's design reflects Bo Bardi's interest in public life. Which choice most effectively uses relevant information from the notes to accomplish this goal? {
+=By suspending MASP's exhibition volume above an open plaza, Bo Bardi preserved a public gathering space beneath the museum, reflecting her interest in making architecture serve civic life.#Correct. It directly connects a design decision to the stated public-life goal.
+~MASP, which opened in 1968, is a museum in São Paulo designed by Italian-born architect Lina Bo Bardi.#This identifies the building and architect but does not address the requested emphasis.
+~The structural design of MASP includes large red support beams that hold its main exhibition volume above the plaza.#This describes a structural feature without explaining its public purpose.
+~Lina Bo Bardi was an Italian-born architect who worked primarily in Brazil and designed several notable buildings.#This is broad biographical information and omits the relevant design rationale.
+}
+
+// @sat:id=E01-Q010
+// @sat:domain=Craft and Structure
+// @sat:skill=Cross-Text Connections
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=110
+// @sat:tags=cross-text,comparison,interpretation
+::E01-Q010::Text 1: Literary scholar Imani Cole argues that an unreliable narrator can deepen a novel's realism because readers must interpret conflicting details much as they do in everyday life.
+
+Text 2: Critic Peter Hsu contends that unreliable narration often weakens realism: when readers are repeatedly reminded that a narrator may be mistaken, they become more conscious of the author's construction of the story.
+
+How would Cole most likely respond to Hsu's claim? {
+=She would argue that readers' awareness of conflicting accounts can reproduce, rather than undermine, the interpretive uncertainty of real life.#Correct. This applies Cole's view that evaluating conflicting details resembles everyday interpretation.
+~She would agree that unreliable narrators are useful only in novels that avoid realistic settings.#Cole does not restrict the technique to particular settings.
+~She would argue that readers should accept a narrator's account even when details conflict.#Her position depends on readers interpreting conflicting details, not accepting them uncritically.
+~She would claim that authors use unreliable narration primarily to conceal the novel's central theme.#Neither text makes this claim.
+}
+
+// @sat:id=E01-Q011
+// @sat:domain=Standard English Conventions
+// @sat:skill=Boundaries
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=punctuation,nonessential-clause,commas
+::E01-Q011::The observatory's original spectrograph ____ a device designed to separate incoming light into its component wavelengths ____ is now displayed in the university's science museum. Which choice completes the text so that it conforms to the conventions of Standard English? {
+=, a device designed to separate incoming light into its component wavelengths,#Correct. The appositive is nonessential and must be set off with commas.
+~; a device designed to separate incoming light into its component wavelengths;#Semicolons cannot correctly enclose this appositive within the sentence.
+~: a device designed to separate incoming light into its component wavelengths:#A colon would incorrectly interrupt the subject and its verb.
+~ a device designed to separate incoming light into its component wavelengths#Without punctuation, the appositive is not properly set off.
+}
+
+// @sat:id=E01-Q012
+// @sat:domain=Information and Ideas
+// @sat:skill=Data Interpretation
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=100
+// @sat:tags=data,interpretation,comparison
+::E01-Q012::A botanist compared seed germination under three light conditions. After 14 days, 48% of seeds germinated under blue light, 36% under white light, and 24% under red light. The botanist cautions that the experiment measured germination only and did not assess later plant growth. Which statement is best supported by the data and the caution? {
+=Blue light was associated with the highest germination rate in the experiment, but the results do not establish which condition produces the greatest long-term growth.#Correct. It accurately reports the measured outcome and respects the study's limitation.
+~Blue light produced plants that grew faster than plants under the other two conditions.#Growth rate was not measured.
+~White light was less effective than red light at supporting germination.#The reported germination rate was higher under white light than under red light.
+~The difference between blue and white light proves that wavelength alone determines germination.#The data do not isolate wavelength as the only possible cause or establish a universal rule.
+}
+
+// @sat:id=E01-Q013
+// @sat:domain=Expression of Ideas
+// @sat:skill=Transitions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=70
+// @sat:tags=transitions,concession,argument
+::E01-Q013::The proposed archive would require substantial initial funding, and some residents question whether its materials would attract a broad audience. ____, the collection would preserve thousands of locally significant documents that are currently vulnerable to deterioration. Which choice completes the text with the most logical transition? {
+=Even so,#Correct. The transition acknowledges the concerns before presenting a countervailing benefit.
+~Similarly,#The preservation benefit is not similar to the concerns.
+~For instance,#The sentence presents a counterpoint, not an example.
+~Consequently,#The preservation benefit is not presented as a consequence of the funding and audience concerns.
+}
+
+// @sat:id=E01-Q014
+// @sat:domain=Craft and Structure
+// @sat:skill=Words in Context
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=80
+// @sat:tags=vocabulary,context,academic
+::E01-Q014::The engineer's report does not reject the earlier model outright. Instead, it **qualifies** the model's predictions by identifying the narrow range of temperatures in which they remain reliable. As used in the text, "qualifies" most nearly means ____. {
+=limits#Correct. The report specifies conditions that restrict when the predictions are reliable.
+~certifies#The report does not confirm the model's validity without reservation.
+~replaces#The earlier model is not discarded in favor of another.
+~summarizes#The report does more than restate the model; it identifies its limits.
+}
+
+// @sat:id=E01-Q015
+// @sat:domain=Standard English Conventions
+// @sat:skill=Form, Structure, and Sense
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=80
+// @sat:tags=modifier,parallelism,syntax
+::E01-Q015::Having reviewed the excavation records, the discrepancy between the two maps ____ the research team to reexamine its dating assumptions. Which choice completes the text so that it conforms to the conventions of Standard English? {
+=prompted#Correct. "The discrepancy" is the subject of the main clause and takes the singular verb "prompted."
+~prompting#A participle does not provide the needed main verb.
+~were prompting#The plural verb "were" does not agree with singular "discrepancy."
+~have prompted#The plural auxiliary "have" does not agree with singular "discrepancy."
+}
+
+// @sat:id=E01-Q016
+// @sat:domain=Information and Ideas
+// @sat:skill=Inferences
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=inference,scientific-method,limitations
+::E01-Q016::A marine biologist found that a certain coral species survived heat stress more often when neighboring algae populations were diverse. However, the study was observational: the biologist did not manipulate algae diversity, and other environmental factors may have differed among sites. Which conclusion is most warranted? {
+=The observed association suggests that algae diversity may be related to coral heat-stress survival, but an experiment would be needed to establish a causal effect.#Correct. This conclusion reflects the association while acknowledging the observational design.
+~Increasing algae diversity will necessarily improve the heat tolerance of every coral species.#The study concerns one coral species and cannot establish causation or universality.
+~Algae diversity has no relationship to coral survival because the study was not experimental.#Observational evidence can identify associations even when it cannot establish causation.
+~Heat stress was the only environmental factor that differed among the study sites.#The passage explicitly notes that other environmental factors may have differed.
+}
+
+// @sat:id=E01-Q017
+// @sat:domain=Expression of Ideas
+// @sat:skill=Rhetorical Synthesis
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=100
+// @sat:tags=rhetorical-synthesis,notes,comparison
+::E01-Q017::A student is preparing a presentation comparing two approaches to restoring historic buildings. The student has taken the following notes:
+- Adaptive reuse gives an existing building a new function.
+- The approach can preserve much of a building's original material.
+- The Harbor Exchange, a former warehouse, now contains apartments and shops.
+- Reconstruction attempts to reproduce a building that has been substantially lost.
+- The East Gate Pavilion was reconstructed using archival photographs and surviving foundations.
+The student wants to provide one example of each restoration approach. Which choice most effectively accomplishes this goal? {
+=The Harbor Exchange illustrates adaptive reuse as a former warehouse now housing apartments and shops, whereas the reconstructed East Gate Pavilion exemplifies an effort to reproduce a substantially lost building.#Correct. It gives one clearly matched example for each approach.
+~Adaptive reuse can preserve original materials, while reconstruction may rely on archival photographs and surviving foundations.#This describes methods but does not provide the requested examples.
+~The Harbor Exchange and East Gate Pavilion are historic structures that have both undergone significant restoration.#This does not distinguish the two approaches.
+~The Harbor Exchange was once a warehouse, and the East Gate Pavilion was reconstructed from archival photographs.#The details are relevant, but the sentence does not explicitly connect each example to its restoration approach.
+}
+
+// @sat:id=E01-Q018
+// @sat:domain=Craft and Structure
+// @sat:skill=Text Structure and Purpose
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=purpose,argument,qualification
+::E01-Q018::Researchers once assumed that the unusually high mineral content of a lake resulted from nearby volcanic activity. Recent sediment analysis, however, indicates that the lake's watershed has accumulated mineral-rich dust carried by prevailing winds for thousands of years. Volcanic deposits may still contribute, but they appear to be only one part of a more complex process. Which choice best describes the overall structure of the text? {
+=It introduces an earlier explanation, presents evidence for an additional explanation, and then qualifies the revised account.#Correct. The passage moves from a prior assumption to new evidence and a qualified conclusion.
+~It describes two competing experiments and argues that neither produced reliable results.#No experiments are compared, and the new analysis is treated as informative.
+~It presents a widely accepted explanation and then dismisses it in favor of an entirely unrelated theory.#The volcanic explanation is not fully dismissed; it is retained as one contributing factor.
+~It lists several properties of a lake before explaining how each property was measured.#The passage focuses on the explanation for mineral content, not a list of properties or measurement procedures.
+}
+
+// @sat:id=E01-Q019
+// @sat:domain=Standard English Conventions
+// @sat:skill=Boundaries
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=punctuation,colon,explanation
+::E01-Q019::The committee reached an unexpected conclusion ____ the least expensive proposal would require the most extensive maintenance over time. Which choice completes the text so that it conforms to the conventions of Standard English? {
+=:#Correct. A colon introduces an explanation of the unexpected conclusion.
+~; because#A semicolon followed by "because" creates an awkward and structurally incorrect connection here.
+~, and#A comma plus "and" would join clauses but would not signal the explanatory relationship as precisely.
+~ although#"Although" creates a dependent clause and does not correctly connect to the preceding independent clause in this construction.
+}
+
+// @sat:id=E01-Q020
+// @sat:domain=Information and Ideas
+// @sat:skill=Command of Evidence
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=105
+// @sat:tags=command-of-evidence,argument,policy
+::E01-Q020::A policy analyst argues that extending library hours can improve access most substantially when the extension includes evenings, rather than merely opening earlier in the morning. Which finding would provide the strongest support for the analyst's argument? {
+=After a library added evening hours, visits by people who work daytime schedules increased substantially, while an earlier-morning opening produced little change in overall visits.#Correct. This directly compares evening access with earlier opening and identifies the population likely to benefit.
+~A library that extended its morning hours reported increased electricity and staffing costs.#This concerns costs, not comparative access or use.
+~Libraries with longer operating hours generally maintain larger collections than libraries with shorter hours.#Collection size does not establish the effect of evening versus morning access.
+~Some library patrons prefer quiet reading rooms, while others prefer collaborative study spaces.#This describes preferences unrelated to the timing of access.
