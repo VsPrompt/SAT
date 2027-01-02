@@ -1,0 +1,47 @@
+SAT English Practice #3: missed questions
+Taken: 1/1/2027, 5:30:01 PM
+Score: 17/20
+Time used: 7:42
+
+Question 3 (Words in Context)
+Critics once dismissed the composer’s repetitions as a sign of limited invention. Yet each recurrence is subtly altered, so that what seems ______ on first hearing proves to be a process of steady transformation.
+
+Which choice completes the text with the most logical and precise word or phrase?
+A) erratic
+B) ornamental
+C) static
+D) intricate
+
+Your answer: A
+Correct answer: C
+Why: The contrast with “steady transformation” calls for something unchanging: static.
+
+----------
+
+Question 8 (Command of Evidence)
+In a trial, seedlings grown with fungus X in dry soil averaged 14 cm; without it, 9 cm. In moist soil, seedlings averaged 18 cm with the fungus and 18 cm without it. A student concludes that the benefit of fungus X depends on water conditions.
+
+Which choice best uses the data to support the conclusion?
+A) Seedlings in moist soil with the fungus reached 18 cm.
+B) Seedlings without the fungus grew taller in moist soil than in dry soil.
+C) The fungus added 5 cm in dry soil but nothing in moist soil.
+D) Seedlings with the fungus in dry soil were shorter than those in moist soil.
+
+Your answer: D
+Correct answer: C
+Why: Only this compares the fungus’s effect across both conditions.
+
+----------
+
+Question 11 (Boundaries)
+The museum’s new wing opens in ______ its galleries will display textiles that have been in storage for decades.
+
+Which choice completes the text so that it conforms to the conventions of Standard English?
+A) May,
+B) May
+C) May;
+D) May, and,
+
+Your answer: D
+Correct answer: C
+Why: Two independent clauses need a semicolon here. A comma alone makes a comma splice.
