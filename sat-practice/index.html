@@ -1,120 +1,50 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SAT Practice</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<div id="app" v-cloak>
-  <header class="bar">
-    <strong>{{ test ? test.meta.title : 'SAT Practice' }}</strong>
-    <span v-if="view === 'test'" class="timer" :class="{ low: remaining < 300 }">{{ clock }}</span>
-    <button v-if="view !== 'home'" @click="goHome">All tests</button>
-  </header>
-
-  <main v-if="view === 'home'">
-    <h1>Choose a practice test</h1>
-    <p v-for="p in problems" :key="p" role="alert">{{ p }}</p>
-    <div v-if="!tests.length">
-      <p>No tests loaded. Check the files in the data folder, then reload this page.</p>
-      <p v-for="e in loadErrors" :key="e">{{ e }}</p>
-    </div>
-    <article v-for="t in tests" :key="t.meta.testId" class="test-row">
-      <div>
-        <h2>{{ t.meta.title }}</h2>
-        <p>{{ t.meta.description }}</p>
-        <p class="muted">{{ t.meta.section }}, {{ t.meta.difficulty }}. {{ t.questions.length }} questions in {{ t.meta.duration }} minutes. Target {{ t.meta.targetScore }}. Calculator: {{ t.meta.calculator }}.</p>
-      </div>
-      <button class="primary" @click="start(t)">Start test</button>
-    </article>
-  </main>
-
-  <main v-else-if="view === 'test'">
-    <nav class="grid" aria-label="Questions">
-      <button v-for="(q, i) in questions" :key="q.id" @click="index = i"
-        :class="{ current: i === index, done: answers[q.id], marked: marked[q.id] }"
-        :aria-current="i === index">{{ i + 1 }}</button>
-    </nav>
-
-    <section class="question">
-      <div class="q-head">
-        <h2>Question {{ index + 1 }} of {{ questions.length }}</h2>
-        <label><input type="checkbox" v-model="marked[current.id]"> Mark for review</label>
-      </div>
-      <p class="stem">{{ current.stem }}</p>
-
-      <fieldset v-if="current.type === 'mcq'">
-        <legend class="sr-only">Answer choices</legend>
-        <label v-for="(o, i) in current.options" :key="o.key" class="choice">
-          <input type="radio" :name="current.id" :value="o.key" v-model="answers[current.id]">
-          <span class="bubble">{{ letters[i] }}</span>
-          <span>{{ o.text }}</span>
-        </label>
-      </fieldset>
-
-      <div v-else>
-        <label for="spr">Your answer</label>
-        <input id="spr" class="spr" autocomplete="off" inputmode="text"
-          :maxlength="(answers[current.id] || '').startsWith('-') ? 6 : 5"
-          v-model.trim="answers[current.id]">
-        <p class="muted">Enter a whole number, decimal, or fraction such as 7/2.</p>
-      </div>
-
-      <div class="actions">
-        <button @click="index--" :disabled="index === 0">Back</button>
-        <button v-if="index < questions.length - 1" class="primary" @click="index++">Next</button>
-        <button v-else class="primary" @click="confirming = true">Finish test</button>
-      </div>
-
-      <div v-if="confirming" class="confirm" role="alert">
-        <p>{{ unanswered }} unanswered. Submit for grading?</p>
-        <button class="primary" @click="submit">Submit answers</button>
-        <button @click="confirming = false">Keep working</button>
-      </div>
-    </section>
-  </main>
-
-  <main v-else>
-    <h1>{{ score }} of {{ results.length }} correct</h1>
-    <p class="muted">Time used: {{ timeUsed }}</p>
-    <p class="actions">
-      <button @click="exportCsv">Download results (CSV)</button>
-      <button @click="exportMistakes">Download mistake report</button>
-    </p>
-    <table>
-      <thead><tr><th>Skill</th><th>Correct</th></tr></thead>
-      <tbody>
-        <tr v-for="s in bySkill" :key="s.skill"><td>{{ s.skill }}</td><td>{{ s.right }} / {{ s.total }}</td></tr>
-      </tbody>
-    </table>
-    <label><input type="checkbox" v-model="mistakesOnly"> Show mistakes only</label>
-    <article v-for="r in shown" :key="r.q.id" class="review" :class="r.correct ? 'right' : 'wrong'">
-      <h2>Question {{ r.number }}: {{ r.correct ? 'Correct' : 'Incorrect' }}</h2>
-      <p class="stem">{{ r.q.stem }}</p>
-      <ol v-if="r.q.type === 'mcq'" type="A">
-        <li v-for="o in r.q.options" :key="o.key">{{ o.text }}</li>
-      </ol>
-      <p>Your answer: <strong>{{ r.given }}</strong>. Correct answer: <strong>{{ r.expected }}</strong>.</p>
-      <p class="explain">{{ r.explanation }}</p>
-    </article>
-  </main>
-</div>
-
-<!-- Plain scripts (not modules or fetch), so file:// works -->
-<script>
-  // Record scripts that are missing or broken, to show on the home page
-  window.SAT_ERRORS = [];
-  window.addEventListener('error', (e) => {
-    if (e.target.tagName === 'SCRIPT') SAT_ERRORS.push(`Not found: ${e.target.getAttribute('src')}`);
-    else if (e.filename) SAT_ERRORS.push(`${e.message} (${e.filename.split('/').pop()}, line ${e.lineno})`);
-  }, true);
-</script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAT Practice Center</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#192944;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}header{background:#172e56;color:white;padding:20px max(20px,calc((100vw - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}header h1{font-size:1.25rem;margin:0}main{max-width:1050px;margin:24px auto;padding:0 16px}.card{background:white;border:1px solid #dbe3ef;border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 5px 20px #152d5110}h2{margin:0 0 14px}.muted{color:#60728c}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.pill{background:#e6efff;color:#174587;border-radius:30px;padding:6px 12px;font-size:.85rem;font-weight:700}select,input[type=text],button{font:inherit;border-radius:9px;padding:10px 13px;border:1px solid #b9c9df}select{background:white;max-width:100%;min-width:260px}button{background:white;color:#172e56;cursor:pointer;font-weight:650}button.primary{background:#2563eb;border-color:#2563eb;color:white}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6db3ff}.question{font-size:1.18rem;line-height:1.7;white-space:pre-line;margin:24px 0}.choices{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:12px;border:1px solid #d4dfee;border-radius:10px;padding:14px;cursor:pointer}.choice:has(input:checked){background:#eaf2ff;border-color:#2563eb}.choice input{accent-color:#2563eb}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.nav button{min-width:43px}.nav .current{background:#172e56;color:white}.nav .answered{border-color:#22986c}.nav .flagged{box-shadow:inset 0 -4px #efac28}.result{border-left:5px solid #e06666;background:#f7f9fd;padding:14px;margin:14px 0;border-radius:8px}.result p{white-space:pre-line}.timer{font-weight:800;font-variant-numeric:tabular-nums}.warn{color:#b91c1c}.error{background:#fff1f1;color:#a12020;border-radius:8px;padding:12px}.empty{padding:22px;background:#f4f7fc;border-radius:10px}@media(max-width:600px){.card{padding:16px}select{min-width:0;width:100%}}@media(prefers-color-scheme:dark){:root{background:#101b2d;color:#e8eef8}.card{background:#1b2b43;border-color:#3c4d68}.muted{color:#b4c1d4}.choice{border-color:#51617a}.choice:has(input:checked){background:#23436e}.result,.empty{background:#243650}button,select,input[type=text]{background:#253a58;color:#f3f6ff;border-color:#63738c}.pill{background:#2b4775;color:#e0edff}}
+</style></head><body>
+<header><h1>SAT Practice Center</h1><div class="timer" id="headerClock">SAT Math · Practice</div></header>
+<main id="app" v-cloak>
+<section v-if="view==='select'" class="card">
+  <span class="pill">SAT Math</span><h2 style="margin-top:14px">Choose a practice test</h2>
+  <p class="muted">Tests are loaded on demand from the generated manifest. The question files are not preloaded.</p>
+  <label for="testSelect"><strong>Available tests</strong></label><div class="row" style="margin-top:10px"><select id="testSelect" v-model="selectedId"><option disabled value="">Select a test</option><option v-for="t in manifest" :key="t.id" :value="t.id">{{t.title}}</option></select><button class="primary" @click="start" :disabled="loading || !selectedId">{{loading?'Loading…':'Start test'}}</button></div>
+  <p v-if="chosen" class="muted">{{chosen.questions}} questions · {{chosen.duration}} minutes · {{chosen.difficulty || 'SAT Math'}} <span v-if="chosen.targetScore">· Target {{chosen.targetScore}}</span></p>
+  <p v-if="error" class="error" role="alert">{{error}}</p><p v-if="!manifest.length" class="empty">No tests found. Generate <strong>data/tests.js</strong> using the SAT-GIFT parser.</p>
+</section>
+<section v-if="view==='test'" class="card"><div class="row spread"><span class="pill">{{test.title}} · Question {{position+1}} / {{test.questions.length}}</span><span class="muted">{{current.domain}}</span><button @click="flags[position]=!flags[position]">{{flags[position]?'★ Flagged':'☆ Mark for review'}}</button></div>
+<div class="question">{{current.question}}</div>
+<div v-if="current.type==='mcq'" class="choices"><label class="choice" v-for="(opt,i) in current.options" :key="i"><input type="radio" :name="current.id" :value="'ABCD'[i]" v-model="answers[current.id]"><span>{{'ABCD'[i]}}. {{opt}}</span></label></div>
+<label v-else>Numerical answer (decimal or fraction)<br><input type="text" inputmode="decimal" v-model.trim="answers[current.id]" style="margin-top:8px;max-width:100%"></label>
+<div class="nav" aria-label="Question navigation"><button v-for="(q,i) in test.questions" :key="q.id" :class="{current:i===position,answered:answers[q.id]!==undefined&&answers[q.id]!=='',flagged:flags[i]}" @click="position=i" :aria-label="'Question '+(i+1)">{{i+1}}</button></div>
+<div class="row spread" style="margin-top:24px"><button @click="position--" :disabled="position===0">← Previous</button><div class="row"><button @click="position++" :disabled="position===test.questions.length-1">Next →</button><button class="primary" @click="requestFinish">Finish test</button></div></div>
+</section>
+<section v-if="view==='results'" class="card"><h2>Test results</h2><p><strong>{{score}} / {{test.questions.length}} correct ({{Math.round(100*score/test.questions.length)}}%)</strong></p><p class="muted">{{missed.length}} incorrect or unanswered. This is raw practice accuracy, not an official SAT score.</p><div class="row"><button class="primary" @click="downloadReport">Download missed-question report</button><button @click="back">Choose another test</button></div><h3>Review missed questions</h3><div v-if="!missed.length" class="empty">Perfect score. No missed questions!</div><div v-for="item in missed" :key="item.q.id" class="result"><strong>Question {{item.index+1}} · {{item.q.domain}}</strong><p>{{item.q.question}}</p><p><b>Your answer:</b> {{displayAnswer(item.q,item.user)}}</p><p><b>Correct answer:</b> {{displayAnswer(item.q,decode(item.q.answerEncoded))}}</p><p><b>Explanation:</b> {{item.q.explanation}}</p></div></section>
+</main>
+<!-- Keep a local copy of Vue 3's vue.global.prod.js at js/vue.global.prod.js for offline use. -->
 <script src="js/vue.global.prod.js"></script>
 <script src="data/tests.js"></script>
-<script src="js/grading.js"></script>
-<script src="js/export.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+<script>
+(function(){
+const root=document.getElementById('app');const header=document.getElementById('headerClock');
+if(!window.Vue){root.innerHTML='<section class="card error">Vue 3 was not found. Put <b>vue.global.prod.js</b> in the <b>js/</b> folder.</section>';header.textContent='';return;}
+const {createApp,ref,computed,onUnmounted}=Vue;
+createApp({setup(){
+const manifest=ref(Array.isArray(window.SAT_TEST_MANIFEST)?window.SAT_TEST_MANIFEST:[]),selectedId=ref(manifest.value[0]?.id||''),view=ref('select'),loading=ref(false),error=ref(''),test=ref(null),position=ref(0),answers=ref({}),flags=ref([]),remaining=ref(0);let tick=null;const pending=new Map();
+const chosen=computed(()=>manifest.value.find(t=>t.id===selectedId.value));const current=computed(()=>test.value?.questions[position.value]||{});const timerText=computed(()=>view.value==='test'?`${String(Math.floor(remaining.value/60)).padStart(2,'0')}:${String(remaining.value%60).padStart(2,'0')}`:'SAT Math · Practice');
+function load(id){if(window.SAT_TESTS?.[id])return Promise.resolve(window.SAT_TESTS[id]);if(pending.has(id))return pending.get(id);const item=manifest.value.find(x=>x.id===id);if(!item)return Promise.reject(Error('Test not found in manifest.'));if(!/^[\w.-]+\.js$/.test(item.file))return Promise.reject(Error('Invalid test filename.'));const p=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='data/'+item.file;script.onload=()=>{const loaded=window.SAT_TESTS?.[id];loaded?resolve(loaded):reject(Error('Script loaded but did not register '+id));};script.onerror=()=>reject(Error('Could not load data/'+item.file));document.head.appendChild(script)}).finally(()=>pending.delete(id));pending.set(id,p);return p}
+async function start(){loading.value=true;error.value='';try{const data=await load(selectedId.value);if(!Array.isArray(data.questions)||!data.questions.length)throw Error('Selected test has no questions.');clearInterval(tick);test.value=data;position.value=0;answers.value={};flags.value=data.questions.map(()=>false);remaining.value=Math.max(1,Math.floor(Number(data.durationMinutes)||32))*60;view.value='test';header.textContent=timerText.value;tick=setInterval(()=>{remaining.value=Math.max(0,remaining.value-1);header.textContent=timerText.value;if(!remaining.value)finish()},1000)}catch(e){error.value=e.message||String(e)}finally{loading.value=false}}
+function decode(v){try{return atob(v||'')}catch{return ''}}
+function numberValue(v){const s=String(v??'').trim();if(!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*\/\s*[-+]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(s))return null;const parts=s.split('/').map(Number);const n=parts.length===2?parts[0]/parts[1]:parts[0];return Number.isFinite(n)?n:null}
+function correct(q,user){if(user===undefined||user===null||user==='')return false;const expected=decode(q.answerEncoded);if(q.type==='mcq')return user===expected;const a=numberValue(user),b=numberValue(expected);return a!==null&&b!==null&&Math.abs(a-b)<=Number(q.tolerance||0)+1e-9}
+const missed=computed(()=>test.value?.questions.map((q,index)=>({q,index,user:answers.value[q.id]})).filter(x=>!correct(x.q,x.user))||[]);const score=computed(()=>(test.value?.questions.length||0)-missed.value.length);
+function requestFinish(){if(confirm('Finish and grade this test?'))finish()}
+function finish(){if(view.value!=='test')return;clearInterval(tick);view.value='results';header.textContent='Test complete';downloadReport()}
+function displayAnswer(q,a){if(a===undefined||a===null||a==='')return 'Unanswered';if(q.type==='mcq'){const i='ABCD'.indexOf(a);return i>=0?`${a}. ${q.options?.[i]||''}`:String(a)}return String(a)}
+function downloadReport(){if(!test.value)return;const now=new Date(),stamp=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')+'_'+[now.getHours(),now.getMinutes(),now.getSeconds()].map(x=>String(x).padStart(2,'0')).join('-');const lines=[test.value.title+' | Missed Questions','Completed: '+now.toLocaleString(),`Score: ${score.value}/${test.value.questions.length}`,''];for(const {q,index,user} of missed.value){lines.push(`Question ${index+1} | ${q.domain}`,q.question,...(q.options||[]).map((x,i)=>'ABCD'[i]+'. '+x),'Your answer: '+displayAnswer(q,user),'Correct answer: '+displayAnswer(q,decode(q.answerEncoded)),'Explanation: '+q.explanation,'')}if(!missed.value.length)lines.push('No missed questions.');const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${test.value.testId||'SAT_Math'}_Missed_${stamp}.txt`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function back(){clearInterval(tick);view.value='select';test.value=null;header.textContent='SAT Math · Practice'}
+onUnmounted(()=>clearInterval(tick));return{manifest,selectedId,chosen,view,loading,error,test,position,answers,flags,remaining,timerText,current,start,requestFinish,back,decode,missed,score,displayAnswer,downloadReport,Math}
+}}).mount('#app');
+
+})();
+</script></body></html>
