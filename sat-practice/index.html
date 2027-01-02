@@ -20,7 +20,20 @@
 <div class="row spread" style="margin-top:24px"><button @click="position--" :disabled="position===0">← Previous</button><div class="row"><button @click="position++" :disabled="position===test.questions.length-1">Next →</button><button class="primary" @click="requestFinish">Finish test</button></div></div>
 </section>
 <section v-if="view==='results'" class="card"><h2>Test results</h2><p><strong>{{score}} / {{test.questions.length}} correct ({{Math.round(100*score/test.questions.length)}}%)</strong></p><p class="muted">{{missed.length}} incorrect or unanswered. This is raw practice accuracy, not an official SAT score.</p><div class="row"><button class="primary" @click="downloadReport">Download missed-question report</button><button @click="back">Choose another test</button></div><h3>Review missed questions</h3><div v-if="!missed.length" class="empty">Perfect score. No missed questions!</div><div v-for="item in missed" :key="item.q.id" class="result"><strong>Question {{item.index+1}} · {{item.q.domain}}</strong><p>{{item.q.question}}</p><p><b>Your answer:</b> {{displayAnswer(item.q,item.user)}}</p><p><b>Correct answer:</b> {{displayAnswer(item.q,decode(item.q.answerEncoded))}}</p><p><b>Explanation:</b> {{item.q.explanation}}</p></div></section>
-<a href="claude.ai_Vocabulary 500.html">Vocabulary 500</a>
+	<section v-if="view==='select'" class="card" aria-label="Study guides">
+		<span class="pill">Reading &amp; Writing</span>
+		<h2 style="margin-top:14px">Study Guides</h2>
+		<div class="resources">
+			<a class="resource-link" href="claude.ai_grammar.html">
+				<span>Grammar Rules</span>
+				<span class="arrow">→</span>
+			</a>
+			<a class="resource-link" href="claude.ai_Vocabulary 500.html">
+				<span>Vocabulary 500</span>
+				<span class="arrow">→</span>
+			</a>
+		</div>
+	</section>
 </main>
 <!-- Keep a local copy of Vue 3's vue.global.prod.js at js/vue.global.prod.js for offline use. -->
 <script src="js/vue.global.prod.js"></script>
