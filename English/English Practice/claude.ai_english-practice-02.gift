@@ -1,0 +1,314 @@
+// @sat:format-version=1.0
+// @sat:test-id=english-practice-02
+// @sat:title=SAT English Practice #2
+// @sat:section=Reading and Writing
+// @sat:description=Advanced SAT Reading and Writing practice with original passages. Names and studies are illustrative.
+// @sat:target-score=740-800
+// @sat:difficulty=Hard
+// @sat:duration=25
+// @sat:question-count=20
+// @sat:calculator=Not Allowed
+// @sat:version=1.0.0
+// @sat:created=2027-01-01
+// @sat:shuffle-questions=false
+// @sat:shuffle-options=false
+
+// @sat:id=E02-Q001
+// @sat:domain=Craft and Structure
+// @sat:skill=Words in Context
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=60
+// @sat:tags=vocabulary,science
+::E02-Q001::Although the biologist Nadia Ferreira's colleagues had expected her findings to overturn the prevailing model of coral symbiosis, her data proved far more ______\: they refined one assumption of the model while leaving its central claims intact.\n\nWhich choice completes the text with the most logical and precise word or phrase? {
+~subversive
+~equivocal
+=circumscribed
+~redundant
+####The colon explains the blank\: the data changed one assumption and left the central claims alone, so their effect was limited, or 'circumscribed'. 'Subversive' is what colleagues expected, not what happened. 'Equivocal' means ambiguous, but the result is clear. 'Redundant' fails because the data did add a refinement.
+}
+
+// @sat:id=E02-Q002
+// @sat:domain=Craft and Structure
+// @sat:skill=Words in Context
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=65
+// @sat:tags=vocabulary,history
+::E02-Q002::The historian argues that the guild's charter should not be read as a description of how medieval dyers actually worked. Its rules are largely ______\: they record what the guild's officers wished members would do, and the frequency with which the same prohibitions were reissued suggests that those wishes often went unmet.\n\nWhich choice completes the text with the most logical and precise word or phrase? {
+=prescriptive
+~anecdotal
+~obsolete
+~conciliatory
+####Rules stating what members ought to do, as opposed to what they did, are 'prescriptive'. 'Anecdotal' refers to informal individual accounts. 'Obsolete' would mean no longer in use, yet the rules kept being reissued. 'Conciliatory' means intended to placate, which nothing in the text suggests.
+}
+
+// @sat:id=E02-Q003
+// @sat:domain=Craft and Structure
+// @sat:skill=Words in Context
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=65
+// @sat:tags=vocabulary,literature
+::E02-Q003::In her later novels, Ines Calloway does not so much reject the conventions of the detective story as ______ them\: the clues, the suspects, and the final revelation all appear, but each is turned to the purpose of showing how little a solution can explain.\n\nWhich choice completes the text with the most logical and precise word or phrase? {
+~repudiate
+~venerate
+~parody
+=repurpose
+####The conventions all remain but serve a new end, which is to 'repurpose' them. 'Repudiate' repeats the rejection the sentence rules out. 'Venerate' ignores that their purpose has changed. 'Parody' implies comic imitation, and the text gives no sign of humor or mockery.
+}
+
+// @sat:id=E02-Q004
+// @sat:domain=Craft and Structure
+// @sat:skill=Text Structure and Purpose
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=structure,science
+::E02-Q004::For decades, the long-distance navigation of certain seabirds was attributed chiefly to vision. That account struggled, however, to explain how the birds found their colonies across featureless ocean at night. Experiments in which researchers temporarily impaired the birds' sense of smell, leaving their sight untouched, produced marked disorientation over open water. Smell, it now appears, supplies a map where the eyes find none.\n\nWhich choice best describes the overall structure of the text? {
+~It describes an experiment, questions the reliability of its results, and then proposes a better method.
+=It presents an established explanation, identifies a limitation of it, and then offers evidence supporting an alternative.
+~It compares two competing explanations and concludes that neither accounts for the observations.
+~It introduces a puzzling behavior, traces its evolutionary origin, and then predicts how it may change.
+####The text moves from the vision account, to its weakness (night flights over featureless ocean), to evidence for smell. The experiment's reliability is never questioned, one explanation is clearly favored, and evolutionary origins are not discussed.
+}
+
+// @sat:id=E02-Q005
+// @sat:domain=Craft and Structure
+// @sat:skill=Text Structure and Purpose
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=75
+// @sat:tags=function,literature
+::E02-Q005::The following text is from an original short story.\n\nMr. Adebayo kept the shop exactly as his father had left it, down to the calendar, which had not been turned in nine years. Customers sometimes remarked on it. He would agree that it was certainly out of date, thank them, and go on weighing nails.\n\nWhich choice best states the function of the last sentence in the text as a whole? {
+~It indicates that Mr. Adebayo is too absorbed in his work to understand what his customers are telling him.
+~It reveals that Mr. Adebayo resents his customers for intruding on a private matter.
+=It suggests that Mr. Adebayo's preservation of the calendar is deliberate by showing him acknowledge the remarks without acting on them.
+~It shows that Mr. Adebayo intends to update the shop once business becomes less demanding.
+####He agrees the calendar is out of date, so he understands the remark, yet changes nothing. Together with the first sentence, this implies a conscious choice. He thanks the customers, which gives no sign of resentment, and nothing points to future plans.
+}
+
+// @sat:id=E02-Q006
+// @sat:domain=Craft and Structure
+// @sat:skill=Cross-Text Connections
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=paired-texts,economics
+::E02-Q006::Text 1\nEconomist Rhea Lindqvist contends that towns that abolish bus fares see ridership rise chiefly because residents who once drove switch to the bus. Fare-free transit, she concludes, is an effective tool for reducing car traffic.\n\nText 2\nIn a survey of riders in a town that recently eliminated fares, Tomás Ibarra found that most new bus trips replaced journeys previously made on foot or by bicycle, or were trips that would not otherwise have been made at all. Car traffic in the town was essentially unchanged.\n\nBased on the texts, how would Ibarra most likely respond to Lindqvist's conclusion? {
+=By arguing that a rise in ridership does not by itself show that fewer car journeys are being made
+~By agreeing that fare-free transit reduces traffic but only in towns where few residents walk
+~By disputing the claim that eliminating fares leads to any increase in bus ridership
+~By suggesting that fare-free transit increases car traffic by discouraging walking and cycling
+####Ibarra found new trips but unchanged car traffic, so higher ridership need not mean fewer cars. He does not dispute the ridership increase, reports no rise in car traffic, and offers no evidence about towns with few walkers.
+}
+
+// @sat:id=E02-Q007
+// @sat:domain=Information and Ideas
+// @sat:skill=Central Ideas and Details
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=70
+// @sat:tags=main-idea,art
+::E02-Q007::Restorers once removed every trace of earlier repairs from damaged ceramics, treating the original object as the only thing worth preserving. Many conservators now hesitate to do so. A staple driven into a cracked bowl in the eighteenth century, they note, is evidence that someone valued the bowl enough to mend it, and removing the staple erases that chapter of the object's life. The decision to keep or remove a repair therefore depends on what history the conservator means the object to tell.\n\nWhich choice best states the main idea of the text? {
+~Eighteenth-century repair methods were more durable than the techniques that conservators use today.
+~Conservators now agree that no earlier repair should ever be removed from a ceramic object.
+~Restorers of the past damaged many ceramics because they lacked proper training.
+=Earlier repairs are now often regarded as part of an object's history, which complicates the decision to remove them.
+####The text describes a shift toward seeing old repairs as historical evidence and says the choice depends on the history to be told. Durability and training are never discussed. 'Should never be removed' overstates the text, which says many conservators hesitate and that the decision depends on circumstances.
+}
+
+// @sat:id=E02-Q008
+// @sat:domain=Information and Ideas
+// @sat:skill=Command of Evidence (Textual)
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=evidence,science
+::E02-Q008::Ecologist Priya Raman hypothesizes that a certain desert shrub benefits neighboring seedlings mainly by shading them, not by enriching the soil beneath it with nutrients.\n\nWhich finding, if true, would most directly support Raman's hypothesis? {
+~Soil collected beneath the shrubs contained more nitrogen than soil collected from open ground.
+=Seedlings under artificial shade screens in open ground survived about as well as seedlings under the shrubs.
+~Seedlings grown in pots of soil from beneath the shrubs, in full sun, grew taller than those in open-ground soil.
+~Shrubs with wider canopies tended to have both more fertile soil and more surviving seedlings beneath them.
+####Screens supply shade without any change to the soil. If they match the shrubs' effect, shade alone can explain the benefit. Higher nitrogen and better potted growth point toward soil. Wider canopies bring both more shade and richer soil, so that finding cannot separate the two causes.
+}
+
+// @sat:id=E02-Q009
+// @sat:domain=Information and Ideas
+// @sat:skill=Command of Evidence (Quantitative)
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=data,table
+::E02-Q009::Seed Germination by Pretreatment (percent germinated)\nSpecies | Untreated | Cold only | Scarified only | Cold and scarified\nP | 12 | 48 | 15 | 51\nQ | 10 | 13 | 46 | 49\nR | 8 | 11 | 12 | 57\n\nA student claims that for one of these species, neither cold treatment nor scarification (abrading the seed coat) has much effect alone, but the two together greatly increase germination.\n\nWhich choice most effectively uses data from the table to support the claim? {
+~For species P, germination was 12% when untreated but 51% with both treatments.
+~For species Q, germination was 13% with cold only but 49% with both treatments.
+=For species R, germination was 11% with cold only and 12% with scarification only but 57% with both.
+~For species R, germination was 8% when untreated, lower than that of species P or Q.
+####The claim needs each single treatment to be weak and the combination to be strong. Only species R shows this. For P, cold alone does most of the work, and for Q, scarification does. R's low untreated value says nothing about the treatments.
+}
+
+// @sat:id=E02-Q010
+// @sat:domain=Information and Ideas
+// @sat:skill=Inferences
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=90
+// @sat:tags=inference,archaeology
+::E02-Q010::Archaeologists excavating an inland settlement found thousands of marine shell beads but no unworked shells, broken blanks, or drilling tools, even though such debris is abundant at coastal sites where beads of the same style were made. Since bead making reliably leaves this kind of waste behind, the researchers concluded that ______\n\nWhich choice most logically completes the text? {
+=the inhabitants of the inland settlement most likely obtained the beads already finished from elsewhere.
+~the inhabitants of the inland settlement valued the beads more highly than coastal bead makers did.
+~bead making at coastal sites must have begun only after the inland settlement was abandoned.
+~the inland settlement's bead makers used shells from local rivers in place of marine shells.
+####Production leaves debris, and none was found inland, so the beads were probably made elsewhere. The text gives no information about relative value or dates. River shells cannot explain beads identified as marine, and local production would still leave waste.
+}
+
+// @sat:id=E02-Q011
+// @sat:domain=Information and Ideas
+// @sat:skill=Inferences
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=inference,psychology
+::E02-Q011::In a study of memory, participants who expected to be able to look up a list of facts later recalled fewer of the facts than did participants told the list would be deleted. However, the first group was better at recalling which folder each fact had been saved in. These results suggest that expecting future access to information may ______\n\nWhich choice most logically completes the text? {
+~impair people's ability to remember any details connected with that information.
+~improve recall of information only when it has been organized into folders.
+~lead people to doubt the accuracy of the information that they have saved.
+=shift what people remember from the information itself toward where it can be found.
+####The group expecting access recalled fewer facts but more locations, which is a shift in what was retained. 'Any details' contradicts the better folder memory. Recall of the information did not improve, and accuracy was never tested.
+}
+
+// @sat:id=E02-Q012
+// @sat:domain=Standard English Conventions
+// @sat:skill=Boundaries
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=60
+// @sat:tags=punctuation,semicolon
+::E02-Q012::The observatory's new detector is sensitive enough to register a single ______ the challenge now lies in distinguishing genuine signals from the noise produced by the instrument itself.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English? {
+~photon,
+=photon;
+~photon
+~photon, therefore,
+####Both sides of the blank are independent clauses, and a semicolon joins them correctly. A comma alone creates a comma splice, no punctuation creates a run-on, and adding 'therefore' between commas still leaves a comma splice.
+}
+
+// @sat:id=E02-Q013
+// @sat:domain=Standard English Conventions
+// @sat:skill=Boundaries
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=65
+// @sat:tags=punctuation,appositive
+::E02-Q013::The composer's most ambitious work ______ a ninety-minute oratorio for two choirs and an orchestra of period instruments, was not performed in full until long after her death.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English? {
+~of that decade
+~of that decade\:
+=of that decade,
+~of that decade;
+####The phrase beginning 'a ninety-minute oratorio' renames the work and is closed by a comma after 'instruments', so it must also open with a comma. A colon or semicolon cannot pair with that closing comma.
+}
+
+// @sat:id=E02-Q014
+// @sat:domain=Standard English Conventions
+// @sat:skill=Form, Structure, and Sense
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=60
+// @sat:tags=subject-verb-agreement
+::E02-Q014::The collection of letters that the two mathematicians exchanged over nearly three decades, many of them filled with half-finished proofs, ______ how gradually their most famous theorem took shape.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English? {
+=reveals
+~reveal
+~have revealed
+~are revealing
+####The subject is the singular noun 'collection'. The plural nouns 'letters', 'mathematicians', 'decades', and 'proofs' are distractors. Only 'reveals' is singular.
+}
+
+// @sat:id=E02-Q015
+// @sat:domain=Standard English Conventions
+// @sat:skill=Form, Structure, and Sense
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=70
+// @sat:tags=modifiers
+::E02-Q015::Having spent six years cataloguing the calls of nocturnal frogs, ______\n\nWhich choice completes the text so that it conforms to the conventions of Standard English? {
+~the ability to identify more than forty species by ear is now Dr. Mensah's.
+~more than forty species can now be identified by ear by Dr. Mensah.
+~Dr. Mensah's ear can now identify more than forty species.
+=Dr. Mensah can now identify more than forty species by ear.
+####The opening modifier describes the person who spent six years cataloguing, so that person must come immediately after the comma. The other choices attach it to an ability, to species, or to an ear.
+}
+
+// @sat:id=E02-Q016
+// @sat:domain=Standard English Conventions
+// @sat:skill=Form, Structure, and Sense
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=65
+// @sat:tags=verb-tense
+::E02-Q016::By the time the expedition reached the glacier in 2019, much of the ice that earlier surveyors had mapped ______, leaving bare rock where their charts showed a frozen slope.\n\nWhich choice completes the text so that it conforms to the conventions of Standard English? {
+~has disappeared
+=had disappeared
+~will have disappeared
+~disappears
+####The ice vanished before another past event, the expedition's arrival, so the past perfect is required. The other forms place the action in the present or future.
+}
+
+// @sat:id=E02-Q017
+// @sat:domain=Expression of Ideas
+// @sat:skill=Transitions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=55
+// @sat:tags=transitions,contrast
+::E02-Q017::Urban planners often assume that widening a congested road will ease traffic. ______ added lanes tend to attract new drivers, so that congestion frequently returns to its earlier level within a few years.\n\nWhich choice completes the text with the most logical transition? {
+~Accordingly,
+~Similarly,
+=In practice, however,
+~For instance,
+####The second sentence contradicts the planners' assumption, which calls for a contrast. 'Accordingly' signals a result, 'Similarly' a parallel, and 'For instance' an example supporting the assumption.
+}
+
+// @sat:id=E02-Q018
+// @sat:domain=Expression of Ideas
+// @sat:skill=Transitions
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=60
+// @sat:tags=transitions,concession
+::E02-Q018::The translator could not reproduce the poem's rhyme scheme in English without distorting its meaning. She did not, ______ abandon sound altogether\: her version relies on repeated consonants to bind the lines together.\n\nWhich choice completes the text with the most logical transition? {
+=for all that,
+~consequently,
+~in other words,
+~likewise,
+####Despite giving up rhyme, she still used sound. 'For all that' means 'even so' and marks this concession. The other choices signal a result, a restatement, or a similarity.
+}
+
+// @sat:id=E02-Q019
+// @sat:domain=Expression of Ideas
+// @sat:skill=Rhetorical Synthesis
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=synthesis,notes
+::E02-Q019::While researching a topic, a student has taken the following notes\:\n• Tardigrades are microscopic animals.\n• Many species can survive almost complete drying by entering a dormant state called a tun.\n• Some species produce proteins that form a gel-like matrix as water is lost.\n• Researchers think this matrix may help protect cell structures.\n• Scientists are studying whether similar proteins could help preserve medicines without refrigeration.\n\nThe student wants to emphasize a potential practical application of research on tardigrades. Which choice most effectively uses relevant information from the notes to accomplish this goal? {
+~Many tardigrade species survive drying by entering a dormant state known as a tun.
+~As some tardigrades lose water, they produce proteins that form a gel-like matrix, which may protect their cells.
+~Tardigrades, which are microscopic animals, have attracted the interest of many scientists.
+=Proteins like those that some tardigrades produce when drying are being studied as a possible way to store medicines without refrigeration.
+####The goal is a practical application, and only the choice about storing medicines gives one. The others describe survival, mechanism, or general interest.
+}
+
+// @sat:id=E02-Q020
+// @sat:domain=Expression of Ideas
+// @sat:skill=Rhetorical Synthesis
+// @sat:difficulty=Hard
+// @sat:type=mcq
+// @sat:estimated-time=95
+// @sat:tags=synthesis,comparison
+::E02-Q020::While researching a topic, a student has taken the following notes\:\n• The Lantern Footbridge and the Mill Footbridge are pedestrian bridges in the same (fictional) city.\n• The Lantern Footbridge opened in 1911 and is built of wrought iron.\n• The Mill Footbridge opened in 1987 and is built of laminated timber.\n• The Lantern Footbridge spans 40 meters.\n• The Mill Footbridge spans 40 meters.\n\nThe student wants to emphasize a similarity between the two bridges. Which choice most effectively uses relevant information from the notes to accomplish this goal? {
+~The Lantern Footbridge, which opened in 1911, is older than the 40-meter Mill Footbridge.
+=Though built decades apart from different materials, the Lantern and Mill footbridges both span 40 meters.
+~The Lantern Footbridge is built of wrought iron, whereas the Mill Footbridge is built of laminated timber.
+~The Mill Footbridge, a pedestrian bridge made of laminated timber, spans 40 meters.
+####Only the choice stating that both span 40 meters presents a shared feature. The others stress differences or describe one bridge.
+}

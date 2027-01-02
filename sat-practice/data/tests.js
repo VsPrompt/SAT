@@ -1,5 +1,14 @@
 window.SAT_TEST_MANIFEST = [
   {
+    "id": "english-practice-02",
+    "title": "SAT English Practice #2",
+    "file": "english-practice-02.js",
+    "questions": 20,
+    "duration": 25,
+    "targetScore": "740-800",
+    "difficulty": "Hard"
+  },
+  {
     "id": "english-practice-04",
     "title": "SAT English Practice #4",
     "file": "english-practice-04.js",
