@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Grammar Rules in Priority Order</title>
+<style>
+:root{color-scheme:light;--bg:#fbfcfe;--ink:#172447;--muted:#56607a;--line:#d5dbe8;--red:#c22f2f;--green:#18704a;--wash:#eef2fa}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121a2e;--ink:#e8ecf7;--muted:#a5aec8;--line:#303b59;--red:#ff8a82;--green:#72d3a4;--wash:#1b2540}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.page{max-width:1040px;margin:auto;padding:32px 20px 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+header{grid-column:1/-1;border-bottom:3px double var(--red);padding-bottom:20px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 12px}
+header p{max-width:68ch;margin:0;color:var(--muted)}
+nav{position:sticky;top:20px;align-self:start;font-size:.92rem;max-height:calc(100vh - 40px);overflow:auto}
+nav b{display:block;margin-top:14px}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}
+nav a:hover,nav a:focus-visible{color:var(--red);text-decoration:underline}
+h2{font-size:1.6rem;margin:0 0 4px;border-bottom:1px solid var(--line);padding-bottom:8px}
+section{margin-bottom:48px}
+article{display:grid;grid-template-columns:48px minmax(0,1fr);padding:24px 0;border-bottom:1px solid var(--line)}
+.n{font:italic 2rem/1 Georgia,serif;color:var(--red)}
+h3{margin:0 0 8px;font-size:1.25rem}
+article p,article ul{margin:0 0 10px}
+ul{padding-left:20px}
+.x,.ok{margin:6px 0;padding:6px 12px;background:var(--wash);border-left:3px solid var(--green)}
+.x{border-color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.x::before{content:"✗ ";color:var(--red)}
+.ok::before{content:"✓ ";color:var(--green)}
+.tip{font-size:.93rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:760px){.page{display:block}nav{position:static;max-height:none;margin:20px 0 32px}article{grid-template-columns:36px minmax(0,1fr)}.n{font-size:1.5rem}}
+@media print{nav{display:none}.page{display:block}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>SAT grammar, ranked</h1>
+<p>The rules tested in Standard English Conventions (about 26% of Reading and Writing, or 11–15 questions), plus the transition questions that often feel like grammar. The ranking is a study-priority estimate based on common question patterns. College Board doesn’t publish a frequency for each rule.</p>
+</header>
+
+<nav aria-label="Rules">
+<b>Learn first</b>
+<a href="#r1">1. Sentence boundaries</a><a href="#r2">2. Extra information</a><a href="#r3">3. Verb tense and form</a><a href="#r4">4. Subject–verb agreement</a><a href="#r5">5. Unneeded punctuation</a>
+<b>Learn next</b>
+<a href="#r6">6. Colons and dashes</a><a href="#r7">7. Modifiers</a><a href="#r8">8. Pronouns</a><a href="#r9">9. Apostrophes</a>
+<b>Finish with</b>
+<a href="#r10">10. Lists</a><a href="#r11">11. Questions</a><a href="#r12">12. Parallelism and comparisons</a>
+<b>Also useful</b>
+<a href="#t">Transitions</a><a href="#c">Test-day method</a>
+</nav>
+
+<main>
+<section>
+<h2>Learn first</h2>
+
+<article id="r1"><span class="n">1</span><div>
+<h3>Join or separate complete sentences correctly</h3>
+<p>An independent clause (IC) has a subject and a verb and can stand alone. Two ICs can be joined these ways:</p>
+<ul><li>IC<b>.</b> IC</li><li>IC<b>;</b> IC</li><li>IC<b>, and</b> IC (or <i>for, nor, but, or, yet, so</i>)</li><li>IC<b>:</b> IC, when the second explains the first</li></ul>
+<p class="x">The study ended, the results were surprising.</p>
+<p class="ok">The study ended; the results were surprising.</p>
+<p class="tip">Words like <i>however</i> and <i>therefore</i> can’t join sentences with commas alone. A dependent clause takes a comma when it comes first: “Although it rained, we left.”</p>
+</div></article>
+
+<article id="r2"><span class="n">2</span><div>
+<h3>Fence off nonessential information with a matching pair</h3>
+<p>If you can remove a phrase and keep the sentence’s core meaning, set it off with two commas, two dashes, or parentheses. Don’t mix them.</p>
+<p class="x">Curie, a physicist and chemist—won two Nobel Prizes.</p>
+<p class="ok">Curie, a physicist and chemist, won two Nobel Prizes.</p>
+<p>Essential information takes no commas. This includes most <i>that</i> clauses and names that identify which one you mean.</p>
+<p class="ok">The novelist Toni Morrison wrote <i>Beloved</i>.</p>
+</div></article>
+
+<article id="r3"><span class="n">3</span><div>
+<h3>Choose the right verb tense and form</h3>
+<ul><li>Match the timeline set by dates and nearby verbs.</li><li>Use <i>had</i> + past participle for the earlier of two past events.</li><li>An <i>-ing</i> form or <i>to</i> form can’t be a sentence’s main verb by itself.</li></ul>
+<p class="x">The team analyzing the samples last year.</p>
+<p class="ok">The team analyzed the samples last year.</p>
+</div></article>
+
+<article id="r4"><span class="n">4</span><div>
+<h3>Make the subject and verb agree</h3>
+<p>Find the true subject and cross out the phrases between it and the verb. <i>Each, every, one</i> and <i>-ing</i> subjects are singular. Subjects joined by <i>and</i> are usually plural.</p>
+<p class="x">The collection of rare maps are on display.</p>
+<p class="ok">The collection of rare maps is on display.</p>
+<p class="tip">Watch for inverted order: “Behind the house <b>stand</b> two oaks.”</p>
+</div></article>
+
+<article id="r5"><span class="n">5</span><div>
+<h3>Don’t add punctuation without a reason</h3>
+<p>Don’t separate a subject from its verb, a verb from its object, or a preposition from what follows it.</p>
+<p class="x">The bright colors of the mural, attract visitors.</p>
+<p class="ok">The bright colors of the mural attract visitors.</p>
+</div></article>
+</section>
+
+<section>
+<h2>Learn next</h2>
+
+<article id="r6"><span class="n">6</span><div>
+<h3>Use colons and single dashes after a complete sentence</h3>
+<p>Both can introduce an explanation, example, or list. What comes before must be an IC.</p>
+<p class="x">The kit includes: a map, a compass, and a flare.</p>
+<p class="ok">The kit includes three items: a map, a compass, and a flare.</p>
+</div></article>
+
+<article id="r7"><span class="n">7</span><div>
+<h3>Put modifiers next to what they describe</h3>
+<p>After an opening descriptive phrase and comma, name the person or thing described right away.</p>
+<p class="x">Walking through the museum, the statue amazed Ana.</p>
+<p class="ok">Walking through the museum, Ana was amazed by the statue.</p>
+</div></article>
+
+<article id="r8"><span class="n">8</span><div>
+<h3>Match pronouns to clear antecedents</h3>
+<p>A pronoun must agree in number with the noun it replaces: <i>it/its</i> for one thing, <i>they/their</i> for several. Replace vague pronouns with a noun.</p>
+<p class="x">The committee members gave its approval.</p>
+<p class="ok">The committee members gave their approval.</p>
+</div></article>
+
+<article id="r9"><span class="n">9</span><div>
+<h3>Separate plurals, possessives, and contractions</h3>
+<div class="scroll"><table>
+<tr><th>Meaning</th><th>Form</th></tr>
+<tr><td>More than one student</td><td>students</td></tr>
+<tr><td>Belonging to one student</td><td>student’s</td></tr>
+<tr><td>Belonging to several students</td><td>students’</td></tr>
+<tr><td>Possessive / “it is” or “it has”</td><td>its / it’s</td></tr>
+<tr><td>Possessive / “they are” / place</td><td>their / they’re / there</td></tr>
+</table></div>
+</div></article>
+</section>
+
+<section>
+<h2>Finish with</h2>
+
+<article id="r10"><span class="n">10</span><div>
+<h3>Punctuate lists consistently</h3>
+<p>Separate three or more items with commas. Use semicolons when the items already contain commas.</p>
+<p class="ok">We visited Paris, France; Rome, Italy; and Cairo, Egypt.</p>
+</div></article>
+
+<article id="r11"><span class="n">11</span><div>
+<h3>End direct and indirect questions correctly</h3>
+<p>A direct question takes question word order and a question mark. An indirect question takes statement order and a period.</p>
+<p class="x">Researchers asked why do birds migrate?</p>
+<p class="ok">Researchers asked why birds migrate.</p>
+</div></article>
+
+<article id="r12"><span class="n">12</span><div>
+<h3>Keep lists and comparisons parallel</h3>
+<p>Use the same grammatical form for paired items, and compare like with like.</p>
+<p class="x">Mars’s gravity is weaker than Earth.</p>
+<p class="ok">Mars’s gravity is weaker than Earth’s.</p>
+<p class="ok">She likes hiking, swimming, and cycling.</p>
+</div></article>
+</section>
+
+<section id="t">
+<h2>Transitions</h2>
+<p>These belong to Expression of Ideas. Decide how the two ideas relate before you read the choices.</p>
+<div class="scroll"><table>
+<tr><th>Relationship</th><th>Common transitions</th></tr>
+<tr><td>Addition</td><td>moreover, furthermore, in addition</td></tr>
+<tr><td>Contrast</td><td>however, by contrast, nevertheless</td></tr>
+<tr><td>Cause and effect</td><td>therefore, consequently, thus</td></tr>
+<tr><td>Example</td><td>for instance, specifically</td></tr>
+<tr><td>Similarity</td><td>likewise, similarly</td></tr>
+<tr><td>Sequence</td><td>subsequently, meanwhile, finally</td></tr>
+<tr><td>Emphasis or restatement</td><td>indeed, in other words</td></tr>
+</table></div>
+</section>
+
+<section id="c">
+<h2>Test-day method</h2>
+<ol>
+<li>Compare the answer choices to see which rule is being tested.</li>
+<li>Find the main subject and verb.</li>
+<li>Check whether each side of the punctuation is a complete sentence.</li>
+<li>Cross out extra phrases to expose the sentence’s core.</li>
+<li>Reread the whole sentence with your choice in place.</li>
+</ol>
+<p class="tip">Don’t choose by ear alone, and don’t assume more punctuation is better. A period and a semicolon usually do the same job, so if two choices differ only in that way, both are likely wrong.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
